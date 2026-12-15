@@ -1,0 +1,534 @@
+# KANBAN.md — Proyecto «App de estudio de oposiciones» (v1.0)
+
+> **Entrega:** commit con tag `v1.0` en `main` **antes de las 11:00 del 23-12-2026**. Objetivo interno: tag creado a las 10:00.
+> **Equipo:** Juan (Team Leader) · Fran · Chema · Marta
+> **Repositorio:** monorepo con `/api` (Spring Boot) y `/web` (Angular). Detalles en `INSTRUCCIONES_EQUIPO.md` y `ENTIDADES.md`.
+
+## 1. Reglas del tablero
+
+| Columna       | Equivalente en GitHub Projects | Límite WIP                             |
+| ------------- | ------------------------------ | -------------------------------------- |
+| `Por hacer`   | Todo                           | —                                      |
+| `En progreso` | In Progress                    | **2 por persona** (8 en total)         |
+| `En revisión` | In Review                      | **2 en total** (1 por cada 2 miembros) |
+| `Terminado`   | Done                           | —                                      |
+
+- Una tarjeta = una issue de GitHub (título `[T-xx] ...`) = una rama `feature/T-xx-...` = una PR.
+- Si una columna está llena, no se empuja una tarjeta nueva: primero se desbloquea lo que hay (revisar antes que empezar).
+- Para saber cuándo se mueve cada tarjeta, ver `INSTRUCCIONES_EQUIPO.md`, sección 5.
+- **Prioridad:** `Alta` (bloquea o es requisito mínimo del PDF), `Media`, `Baja` (extras opcionales).
+- **Etiquetas:** `api`, `web`, `db`, `devops`, `qa`, `docs`, `diseño`, `ia`.
+- Las estimaciones son en horas netas, orientativas.
+
+## 2. Hitos
+
+| Hito                         | Fechas                                                                           | Contenido                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **H0 Fundación**             | lun 14 – mar 15 dic                                                              | Repo, protección de ramas, esqueletos, Figma                                      |
+| **H1 Núcleo API**            | 15 – 17 dic                                                                      | Entidades, seguridad, CRUD base                                                   |
+| **H2 Flujo completo**        | 17 – 19 dic                                                                      | Pantallas de gestión y realización de test                                        |
+| **H3 Cierre funcional**      | 19 – 21 dic                                                                      | Resultados, estadísticas, datos de prueba, prod, QA (el fin de semana es colchón) |
+| **H4 Congelación y entrega** | mar 22 dic 18:00 _feature freeze_; mié 23 dic hasta las 10:00 verificación y tag | `develop` → `main`, tag `v1.0`                                                    |
+
+## 3. Tablero
+
+### Por hacer
+
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-01 | Monorepo y estructura base                                  | Juan     | Alta      | `devops` `docs`     | 1,5 h | H0   |
+| T-02 | Protección de ramas, plantillas y GitHub Project            | Juan     | Alta      | `devops`            | 1,5 h | H0   |
+| T-03 | Esqueleto API Spring Boot con perfiles dev/prod             | Fran     | Alta      | `api` `db` `devops` | 3 h   | H0   |
+| T-04 | Esqueleto Angular con environments dev/prod                 | Chema    | Alta      | `web`               | 3 h   | H0   |
+| T-05 | Figma: acceso, layout y menús por rol                       | Juan     | Alta      | `diseño`            | 2 h   | H0   |
+| T-06 | Figma: gestión de tests y etiquetas                         | Fran     | Alta      | `diseño`            | 2 h   | H0   |
+| T-07 | Figma: gestión de preguntas                                 | Chema    | Alta      | `diseño`            | 2 h   | H0   |
+| T-08 | Figma: realización, resultados y estadísticas               | Marta    | Alta      | `diseño`            | 2 h   | H0   |
+| T-09 | Entidad Usuario y enum Rol                                  | Juan     | Alta      | `api` `db`          | 2,5 h | H1   |
+| T-10 | Registro de usuarios (API + Web)                            | Juan     | Alta      | `api` `web`         | 5 h   | H1   |
+| T-11 | Login y emisión de JWT (API + Web)                          | Juan     | Alta      | `api` `web`         | 7 h   | H1   |
+| T-12 | Interceptor JWT, AuthGuard y menú por rol                   | Chema    | Alta      | `web`               | 4 h   | H2   |
+| T-13 | Cambio de contraseña (API + Web)                            | Juan     | Alta      | `api` `web`         | 4 h   | H2   |
+| T-14 | Gestión unificada de errores con Problem Details            | Chema    | Alta      | `api`               | 3 h   | H1   |
+| T-15 | Entidades Etiqueta, Test y TestPregunta                     | Fran     | Alta      | `api` `db`          | 2,5 h | H1   |
+| T-16 | CRUD de etiquetas (API + Web)                               | Fran     | Alta      | `api` `web`         | 4,5 h | H1   |
+| T-17 | API CRUD de tests con paginación y filtros                  | Fran     | Alta      | `api`               | 5 h   | H1   |
+| T-18 | Web: gestión de tests                                       | Fran     | Alta      | `web`               | 6 h   | H2   |
+| T-19 | Asociar preguntas a un test con puntuación (API + Web)      | Fran     | Alta      | `api` `web`         | 6 h   | H2   |
+| T-20 | Entidades Pregunta y Respuesta                              | Chema    | Alta      | `api` `db`          | 3 h   | H1   |
+| T-21 | API CRUD de preguntas con respuestas                        | Chema    | Alta      | `api`               | 5 h   | H1   |
+| T-22 | Web: gestión de preguntas                                   | Chema    | Alta      | `web`               | 6 h   | H2   |
+| T-23 | Entidades RealizacionTest y RespuestaRealizacion            | Marta    | Alta      | `api` `db`          | 3 h   | H1   |
+| T-24 | API: iniciar una realización                                | Marta    | Alta      | `api`               | 4 h   | H2   |
+| T-25 | API: enviar respuestas y calcular resultado                 | Marta    | Alta      | `api`               | 5 h   | H2   |
+| T-26 | Web: catálogo de tests y pantalla de realización            | Marta    | Alta      | `web`               | 6 h   | H2   |
+| T-27 | Resultado e historial de realizaciones (API + Web)          | Marta    | Alta      | `api` `web`         | 5 h   | H3   |
+| T-28 | API de estadísticas del usuario                             | Marta    | Alta      | `api`               | 3,5 h | H3   |
+| T-29 | Web: estadísticas con librería de gráficos                  | Marta    | Alta      | `web`               | 5 h   | H3   |
+| T-30 | Datos de prueba para el perfil dev                          | Chema    | Media     | `db` `api`          | 3 h   | H2   |
+| T-31 | Verificación del perfil prod con PostgreSQL y admin inicial | Fran     | Alta      | `devops` `db`       | 3 h   | H3   |
+| T-32 | Tests de integración API (auth, roles, cálculo)             | Juan     | Media     | `qa` `api`          | 4 h   | H3   |
+| T-33 | README de arranque y entornos                               | Chema    | Media     | `docs`              | 2,5 h | H3   |
+| T-34 | Exportar sesiones de IA a `/ia/juan/`                       | Juan     | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-35 | Exportar sesiones de IA a `/ia/fran/`                       | Fran     | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-36 | Exportar sesiones de IA a `/ia/chema/`                      | Chema    | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-37 | Exportar sesiones de IA a `/ia/marta/`                      | Marta    | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-38 | Congelación, verificación final y tag `v1.0`                | Juan     | Alta      | `devops` `qa`       | 1,5 h | H4   |
+| T-39 | Brainstorming de funcionalidades extra                      | Juan     | Baja      | `docs`              | 1 h   | H3   |
+| T-40 | Extra: barajar preguntas y respuestas al realizar           | Chema    | Baja      | `api` `web`         | 3 h   | H3   |
+| T-41 | Extra: repetir solo las preguntas falladas                  | Marta    | Baja      | `api` `web`         | 4 h   | H3   |
+| T-42 | Extra: CI con GitHub Actions (build y tests)                | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
+
+### En progreso
+
+_(vacío — máx. 2 por persona, 8 en total)_
+
+### En revisión
+
+_(vacío — máx. 2 en total)_
+
+### Terminado
+
+_(vacío)_
+
+### Carga por persona
+
+| Miembro | Núcleo (T-01…T-38) | Extras Baja | Foco vertical                           |
+| ------- | ------------------ | ----------- | --------------------------------------- |
+| Juan    | 29,5 h             | 1 h         | Usuarios, seguridad y autenticación     |
+| Fran    | 32,5 h             | 2,5 h       | Tests y etiquetas, perfil prod          |
+| Chema   | 32 h               | 3 h         | Preguntas y respuestas, errores, guards |
+| Marta   | 34 h               | 4 h         | Realización, resultados y estadísticas  |
+
+Cada miembro construye sus funcionalidades completas (entidad → endpoint → validación → servicio Angular → pantalla), como pide el PDF. Si alguien termina antes, coge la tarjeta de `Por hacer` con más prioridad respetando el WIP.
+
+---
+
+## 4. Detalle de tarjetas
+
+### EPIC 0 — Fundación y DevOps
+
+#### T-01 · Monorepo y estructura base
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `devops` `docs` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** Crear el repositorio con las carpetas `/api`, `/web` y `/ia/<nombre>/` (una por miembro), más `.gitignore`, `.editorconfig`, `README.md` mínimo y los tres ficheros de documentación en la raíz. Crear las ramas `main` y `develop`.
+**Criterios de aceptación:**
+
+- [ ] Los 4 miembros tienen acceso con permisos de escritura.
+- [ ] Existen `/api`, `/web` e `/ia/juan|fran|chema|marta` (con `.gitkeep`).
+- [ ] `KANBAN.md`, `ENTIDADES.md` e `INSTRUCCIONES_EQUIPO.md` están en la raíz.
+- [ ] `.gitignore` excluye `target/`, `node_modules/`, `.env` y ficheros de IDE.
+
+#### T-02 · Protección de ramas, plantillas y GitHub Project
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `devops` · **Est.:** 1,5 h · **Depende de:** T-01
+**Descripción:** Proteger `develop` (PR obligatoria + 2 aprobaciones, sin push directo, ramas actualizadas antes de fusionar) y `main` (solo PR desde `develop`). Crear plantillas de PR e issue, las etiquetas y el GitHub Project con las 4 columnas.
+**Criterios de aceptación:**
+
+- [ ] Un push directo a `develop` o `main` es rechazado.
+- [ ] Una PR no se puede fusionar con menos de 2 aprobaciones.
+- [ ] Hay plantilla de PR (checklist de `INSTRUCCIONES_EQUIPO.md`) y de issue (descripción + criterios).
+- [ ] El Project tiene las columnas `Por hacer`, `En progreso`, `En revisión`, `Terminado` y los límites WIP anotados.
+- [ ] Las 42 tarjetas están creadas como issues y asignadas.
+
+#### T-03 · Esqueleto API Spring Boot con perfiles dev/prod
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` `db` `devops` · **Est.:** 3 h · **Depende de:** T-01
+**Descripción:** Crear el proyecto Spring Boot en `/api` con Web, Data JPA, Validation, Security, H2 y PostgreSQL. Configurar `application-dev` (H2 en memoria, consola H2, datos de prueba) y `application-prod` (PostgreSQL persistente, credenciales por variables de entorno). `spring.jpa.open-in-view=false`.
+**Criterios de aceptación:**
+
+- [ ] `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` arranca con H2 en memoria.
+- [ ] El perfil `prod` lee URL, usuario, contraseña y secreto JWT de variables de entorno (nada sensible en el repo).
+- [ ] Estructura de paquetes por funcionalidad acordada en `INSTRUCCIONES_EQUIPO.md`.
+- [ ] Un endpoint de salud responde 200 en ambos perfiles.
+
+#### T-04 · Esqueleto Angular con environments dev/prod
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 3 h · **Depende de:** T-01
+**Descripción:** Crear la app Angular en `/web` con estructura `core/` (servicios globales, interceptores, guards), `shared/`, `pages/` y `components/`. Declarar `environment.ts` (dev) y `environment.prod.ts` (prod) con la URL base de la API, y dejar el routing configurado.
+**Criterios de aceptación:**
+
+- [ ] `ng serve` arranca y usa el entorno dev; `ng build --configuration production` usa el de prod.
+- [ ] La URL de la API sale solo de los environments.
+- [ ] Existe la estructura de carpetas y el routing con una página de ejemplo.
+
+### EPIC 1 — Prototipado en Figma
+
+#### T-05 · Figma: acceso, layout y menús por rol
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `diseño` · **Est.:** 2 h · **Depende de:** T-01
+**Descripción:** Diseñar login, registro (rol USER), cambio de contraseña, layout general y los menús diferenciados USER/ADMIN. Establecer en el fichero de Figma los estilos base (colores, tipografía, componentes) que reutilizarán T-06, T-07 y T-08.
+**Criterios de aceptación:**
+
+- [ ] Pantallas de login, registro y cambio de contraseña con estados de error.
+- [ ] Layout con menú para USER y menú para ADMIN.
+- [ ] Enlace al fichero de Figma añadido al README.
+
+#### T-06 · Figma: gestión de tests y etiquetas
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `diseño` · **Est.:** 2 h · **Depende de:** T-05 (estilos base)
+**Descripción:** Prototipar el listado paginado de tests con filtros, el formulario de alta/edición de test (incluye etiquetas y asociación de preguntas con puntuación) y la gestión de etiquetas.
+**Criterios de aceptación:**
+
+- [ ] Listado, formulario y pantalla de etiquetas prototipados con navegación entre ellos.
+- [ ] Coherentes con los estilos de T-05.
+
+#### T-07 · Figma: gestión de preguntas
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `diseño` · **Est.:** 2 h · **Depende de:** T-05
+**Descripción:** Prototipar el listado paginado de preguntas y el formulario de pregunta con lista dinámica de respuestas y marca de correcta (una o varias).
+**Criterios de aceptación:**
+
+- [ ] Listado y formulario prototipados, con mensajes de validación (mín. 2 respuestas, ≥ 1 correcta).
+
+#### T-08 · Figma: realización, resultados y estadísticas
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `diseño` · **Est.:** 2 h · **Depende de:** T-05
+**Descripción:** Prototipar el catálogo de tests para el usuario, la pantalla de realización, el resultado, el historial y el panel de estadísticas con gráficos.
+**Criterios de aceptación:**
+
+- [ ] Flujo completo: elegir test → responder → ver resultado → ver estadísticas.
+- [ ] Se indica qué tipo de gráfico se usará en cada estadística.
+
+### EPIC 2 — Usuarios y seguridad
+
+#### T-09 · Entidad Usuario y enum Rol
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 2,5 h · **Depende de:** T-03
+**Descripción:** Implementar `Usuario` y `Rol` (`USER`, `ADMIN`) según `ENTIDADES.md`, con su repositorio y restricciones de unicidad.
+**Criterios de aceptación:**
+
+- [ ] La tabla se genera con las restricciones de `ENTIDADES.md` (unicidad de `username` y `email`).
+- [ ] La contraseña se guarda siempre como hash BCrypt.
+- [ ] Ninguna entidad `Usuario` sale por la API (solo DTO).
+
+#### T-10 · Registro de usuarios (API + Web)
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 5 h · **Depende de:** T-09, T-14, T-04
+**Descripción:** `POST /api/auth/register` crea un usuario con rol `USER` (el rol nunca viene del cliente). Pantalla de registro con Reactive Forms y mensajes de error.
+**Criterios de aceptación:**
+
+- [ ] Validación con Bean Validation (campos obligatorios, formato de email, contraseña mínima).
+- [ ] `username` o `email` duplicado → 409 con Problem Details.
+- [ ] Formulario con validaciones equivalentes en el cliente y errores del servidor mostrados.
+- [ ] Tras registrarse se redirige al login.
+
+#### T-11 · Login y emisión de JWT (API + Web)
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 7 h · **Depende de:** T-09, T-04
+**Descripción:** `POST /api/auth/login` devuelve un JWT firmado con los roles. Configurar Spring Security sin estado con filtro JWT y reglas por rol (rutas de gestión → `ADMIN`; realización y estadísticas → `USER`). Pantalla de login y `AuthService` en Angular que guarda el token y el rol.
+**Criterios de aceptación:**
+
+- [ ] Credenciales válidas → 200 con token; inválidas → 401 Problem Details.
+- [ ] Sin token → 401; con rol insuficiente → 403 (ambos con Problem Details).
+- [ ] Secreto y caducidad del JWT por configuración, no fijos en el código.
+- [ ] Login funcional en Angular para ambos roles.
+
+#### T-12 · Interceptor JWT, AuthGuard y menú por rol
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 4 h · **Depende de:** T-11
+**Descripción:** Interceptor que añade `Authorization: Bearer` a las peticiones a la API, `AuthGuard` por rol en las rutas privadas y menú que solo muestra las opciones permitidas. Manejo de 401 (cierre de sesión y redirección al login).
+**Criterios de aceptación:**
+
+- [ ] Las peticiones a la API llevan el token; las rutas públicas no lo requieren.
+- [ ] Un USER que accede por URL a una página de ADMIN es redirigido.
+- [ ] El menú de cada rol muestra solo sus opciones.
+- [ ] Un 401 limpia la sesión y lleva al login.
+
+#### T-13 · Cambio de contraseña (API + Web)
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 4 h · **Depende de:** T-11, T-12
+**Descripción:** `PUT /api/auth/password` exige la contraseña actual y la nueva. Pantalla con Reactive Forms (confirmación de nueva contraseña).
+**Criterios de aceptación:**
+
+- [ ] Contraseña actual incorrecta → 400/401 con Problem Details.
+- [ ] La nueva contraseña cumple la validación y se guarda hasheada.
+- [ ] El formulario valida que nueva y confirmación coinciden.
+
+### EPIC 3 — Transversal API
+
+#### T-14 · Gestión unificada de errores con Problem Details
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 3 h · **Depende de:** T-03
+**Descripción:** `@RestControllerAdvice` que devuelva siempre `ProblemDetail` (RFC 7807/9457) y excepciones de dominio comunes (`NotFound`, `Conflict`, `BusinessRule`).
+**Criterios de aceptación:**
+
+- [ ] Validación (400, con lista de campos y mensajes), 401, 403, 404, 409 y 500 devuelven Problem Details.
+- [ ] Ningún error expone trazas ni detalles internos.
+- [ ] Las excepciones de dominio están documentadas para el resto del equipo.
+
+### EPIC 4 — Tests y etiquetas
+
+#### T-15 · Entidades Etiqueta, Test y TestPregunta
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 2,5 h · **Depende de:** T-09
+**Descripción:** Implementar `Etiqueta`, `Test` y `TestPregunta` con la relación N:M `Test`–`Etiqueta`, siempre en modo `LAZY`.
+**Criterios de aceptación:**
+
+- [ ] Mapeo y restricciones iguales a `ENTIDADES.md`.
+- [ ] Todas las asociaciones en `LAZY`.
+- [ ] `ENTIDADES.md` actualizado en la misma PR si algo cambia.
+
+#### T-16 · CRUD de etiquetas (API + Web)
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 4,5 h · **Depende de:** T-15, T-12
+**Descripción:** Endpoints y pantalla de gestión de etiquetas (solo `ADMIN`). Listado de lectura para todos los usuarios autenticados.
+**Criterios de aceptación:**
+
+- [ ] Nombre único (sin distinguir mayúsculas); duplicado → 409.
+- [ ] Solo `ADMIN` crea, edita o borra; `USER` solo lista.
+- [ ] Pantalla con Reactive Forms y manejo de errores.
+
+#### T-17 · API CRUD de tests con paginación y filtros
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 5 h · **Depende de:** T-15, T-14, T-11
+**Descripción:** Alta, edición, consulta y borrado lógico de tests (solo `ADMIN` gestiona; `USER` consulta los activos). Listado paginado con filtro por nombre y etiqueta. Usar grafo de entidad para cargar etiquetas en el listado y otra estrategia en el detalle.
+**Criterios de aceptación:**
+
+- [ ] Devuelve DTOs, nunca entidades; listado con `Pageable`.
+- [ ] El listado no genera el problema N+1 (verificado en el log SQL).
+- [ ] Borrar un test lo marca como inactivo y deja de aparecer para los USER.
+- [ ] Validación con Bean Validation y errores con Problem Details.
+
+#### T-18 · Web: gestión de tests
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 6 h · **Depende de:** T-17, T-06, T-12
+**Descripción:** Páginas de listado paginado con filtros y formulario de alta/edición con selección de etiquetas (solo `ADMIN`).
+**Criterios de aceptación:**
+
+- [ ] Listado con paginación y filtros conectado a la API.
+- [ ] Formulario con Reactive Forms y errores del servidor mostrados.
+- [ ] Rutas protegidas por `AuthGuard` (rol ADMIN).
+
+#### T-19 · Asociar preguntas a un test con puntuación (API + Web)
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 6 h · **Depende de:** T-17, T-21
+**Descripción:** Añadir, quitar y reordenar preguntas de un test y fijar su puntuación dentro de ese test. Si el test ya tiene realizaciones, la composición queda bloqueada.
+**Criterios de aceptación:**
+
+- [ ] Puntuación mayor que 0; una pregunta no se repite dentro del mismo test.
+- [ ] Modificar la composición de un test con realizaciones → 409 con Problem Details.
+- [ ] La pantalla muestra la puntuación total del test.
+
+### EPIC 5 — Preguntas y respuestas
+
+#### T-20 · Entidades Pregunta y Respuesta
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 3 h · **Depende de:** T-09
+**Descripción:** Implementar `Pregunta` y `Respuesta` (1:N, cascada y `orphanRemoval`) con la validación de negocio: mínimo 2 respuestas y al menos 1 correcta.
+**Criterios de aceptación:**
+
+- [ ] Una pregunta sin respuesta correcta o con menos de 2 respuestas no se puede guardar.
+- [ ] Una pregunta puede tener varias respuestas correctas.
+- [ ] Asociaciones en `LAZY`.
+
+#### T-21 · API CRUD de preguntas con respuestas
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 5 h · **Depende de:** T-20, T-14, T-11
+**Descripción:** CRUD de preguntas con sus respuestas en un único DTO (solo `ADMIN`). Listado paginado y detalle con grafo de entidad que cargue las respuestas en una consulta.
+**Criterios de aceptación:**
+
+- [ ] DTOs de entrada y salida separados; nunca se devuelve la entidad.
+- [ ] Listado paginado y detalle sin N+1.
+- [ ] No se puede borrar una pregunta asociada a un test (409).
+- [ ] No se pueden eliminar respuestas de una pregunta que ya tiene respuestas registradas (409).
+
+#### T-22 · Web: gestión de preguntas
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 6 h · **Depende de:** T-21, T-07, T-12
+**Descripción:** Listado paginado y formulario con `FormArray` para respuestas dinámicas (añadir, quitar, marcar correcta).
+**Criterios de aceptación:**
+
+- [ ] Reactive Forms con validación de mínimo 2 respuestas y al menos 1 correcta.
+- [ ] Alta, edición y borrado funcionan contra la API y muestran los errores.
+
+### EPIC 6 — Realización de tests
+
+#### T-23 · Entidades RealizacionTest y RespuestaRealizacion
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 3 h · **Depende de:** T-15, T-20
+**Descripción:** Implementar `RealizacionTest`, `RespuestaRealizacion` y la tabla de selección `respuesta_seleccionada`, con el enum `EstadoRealizacion`.
+**Criterios de aceptación:**
+
+- [ ] Mapeo y restricciones iguales a `ENTIDADES.md` (incluida la unicidad `realizacion`+`pregunta`).
+- [ ] Asociaciones en `LAZY`.
+
+#### T-24 · API: iniciar una realización
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 4 h · **Depende de:** T-23, T-17, T-19
+**Descripción:** `POST /api/tests/{id}/realizaciones` crea una realización `EN_CURSO` y devuelve las preguntas y respuestas **sin** indicar cuáles son correctas. Si ya hay una `EN_CURSO` del mismo usuario y test, la devuelve.
+**Criterios de aceptación:**
+
+- [ ] El DTO de preguntas no contiene el campo `correcta`.
+- [ ] No se puede iniciar un test inactivo o sin preguntas (409).
+- [ ] Solo para usuarios autenticados.
+
+#### T-25 · API: enviar respuestas y calcular resultado
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 5 h · **Depende de:** T-24
+**Descripción:** `PUT /api/realizaciones/{id}/finalizar` recibe las respuestas seleccionadas, calcula la puntuación por pregunta y total, fija `FINALIZADA` y devuelve el resultado.
+**Criterios de aceptación:**
+
+- [ ] Regla de corrección de `ENTIDADES.md` (RN-09) implementada y probada con casos de respuesta única y múltiple.
+- [ ] Las preguntas sin responder puntúan 0 y se registran igualmente.
+- [ ] Solo el dueño de la realización puede finalizarla; una `FINALIZADA` no se puede reenviar (409).
+- [ ] Las puntuaciones obtenidas quedan guardadas.
+
+#### T-26 · Web: catálogo de tests y pantalla de realización
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 6 h · **Depende de:** T-24, T-25, T-08, T-12
+**Descripción:** Catálogo paginado con filtro por etiqueta y pantalla para responder (casillas, navegación entre preguntas, envío con confirmación).
+**Criterios de aceptación:**
+
+- [ ] Reactive Forms con la selección de cada pregunta.
+- [ ] Se puede navegar entre preguntas y se avisa de las no respondidas antes de enviar.
+- [ ] Tras enviar se navega al resultado.
+
+#### T-27 · Resultado e historial de realizaciones (API + Web)
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 5 h · **Depende de:** T-25, T-26
+**Descripción:** Endpoint de detalle del resultado (con aciertos y respuestas correctas) y de historial paginado del usuario, más sus pantallas.
+**Criterios de aceptación:**
+
+- [ ] Un usuario solo ve sus propias realizaciones (otro usuario → 404/403).
+- [ ] Historial paginado y detalle sin N+1 (grafo de entidad).
+- [ ] El detalle muestra respuestas elegidas, correctas y puntuación.
+
+### EPIC 7 — Estadísticas
+
+#### T-28 · API de estadísticas del usuario
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 3,5 h · **Depende de:** T-25
+**Descripción:** Endpoints con datos agregados del usuario: evolución de la nota por fecha, media por etiqueta y número de realizaciones por test.
+**Criterios de aceptación:**
+
+- [ ] Consultas agregadas en repositorio (no se cargan todas las realizaciones en memoria).
+- [ ] Solo cuenta realizaciones `FINALIZADA` del usuario autenticado.
+- [ ] Respuestas en DTO.
+
+#### T-29 · Web: estadísticas con librería de gráficos
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 5 h · **Depende de:** T-28, T-08
+**Descripción:** Panel con al menos dos gráficos (evolución de notas y media por etiqueta). El equipo elige la librería (candidatas: `ngx-charts`, `ng2-charts`) y la documenta en el README.
+**Criterios de aceptación:**
+
+- [ ] Mínimo dos gráficos con datos reales de la API.
+- [ ] Estado vacío cuando el usuario no tiene realizaciones.
+- [ ] Librería elegida anotada en el README.
+
+### EPIC 8 — Entornos, calidad y entrega
+
+#### T-30 · Datos de prueba para el perfil dev
+
+**Asignado:** Chema · **Prioridad:** Media · **Etiquetas:** `db` `api` · **Est.:** 3 h · **Depende de:** T-20, T-23
+**Descripción:** Cargador de datos solo activo en `dev`: usuarios `admin` y `user` de prueba, etiquetas, preguntas, varios tests y realizaciones de ejemplo.
+**Criterios de aceptación:**
+
+- [ ] Al arrancar en `dev` hay datos suficientes para probar todas las pantallas.
+- [ ] El cargador **no** se ejecuta en `prod`.
+- [ ] Credenciales de prueba documentadas en el README.
+
+#### T-31 · Verificación del perfil prod con PostgreSQL y admin inicial
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `devops` `db` · **Est.:** 3 h · **Depende de:** T-03, T-09
+**Descripción:** Levantar PostgreSQL en local (por ejemplo con Docker), arrancar la API con el perfil `prod` y comprobar que parte de una base limpia y conserva los datos entre reinicios. Crear un mecanismo para el primer `ADMIN` en `prod` mediante variables de entorno.
+**Criterios de aceptación:**
+
+- [ ] `prod` arranca con base de datos vacía y sin datos de prueba.
+- [ ] Los datos persisten tras reiniciar la API.
+- [ ] Existe un `ADMIN` inicial creado desde variables de entorno (sin contraseña en el repo).
+- [ ] Pasos documentados en el README.
+
+#### T-32 · Tests de integración API (auth, roles, cálculo)
+
+**Asignado:** Juan · **Prioridad:** Media · **Etiquetas:** `qa` `api` · **Est.:** 4 h · **Depende de:** T-11, T-25
+**Descripción:** Tests de integración sobre registro, login, acceso por rol y cálculo del resultado.
+**Criterios de aceptación:**
+
+- [ ] Cubren 401, 403 y flujo feliz de autenticación.
+- [ ] Cubren al menos un caso de pregunta de respuesta múltiple (todo o nada).
+- [ ] Se ejecutan con `./mvnw test` en verde.
+
+#### T-33 · README de arranque y entornos
+
+**Asignado:** Chema · **Prioridad:** Media · **Etiquetas:** `docs` · **Est.:** 2,5 h · **Depende de:** T-31, T-04
+**Descripción:** README con requisitos, arranque de `api` y `web` en `dev` y `prod`, variables de entorno, usuarios de prueba, enlace a Figma, librería de gráficos y estructura del repo.
+**Criterios de aceptación:**
+
+- [ ] Un compañero sin contexto levanta el proyecto siguiendo solo el README.
+
+#### T-34 – T-37 · Exportar sesiones de IA a `/ia/<nombre>/`
+
+**Asignados:** T-34 Juan · T-35 Fran · T-36 Chema · T-37 Marta · **Prioridad:** Alta · **Etiquetas:** `ia` `docs` · **Est.:** 0,5 h c/u · **Depende de:** —
+**Descripción:** Cada miembro sube a su subcarpeta la exportación de la última conversación completa con su asistente de IA, nombrada `<tarea>_<fecha>` en `.md` o `.pdf` (por ejemplo `T-12_2026-12-17.md`). Recomendable ir subiendo exportaciones durante el proyecto, no solo al final.
+**Criterios de aceptación:**
+
+- [ ] Hay al menos una exportación por miembro en su carpeta.
+- [ ] Nombres con el patrón acordado.
+- [ ] Sin secretos ni credenciales en los textos exportados.
+
+#### T-38 · Congelación, verificación final y tag `v1.0`
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `devops` `qa` · **Est.:** 1,5 h · **Depende de:** todas las tarjetas Alta
+**Descripción:** El mar 22-12 a las 18:00 se congela `develop`. Se abre la PR `develop` → `main`, el equipo hace la verificación final y se crea el tag `v1.0` sobre el commit de `main` que se entrega.
+**Criterios de aceptación:**
+
+- [ ] `main` arranca limpio en `dev` y `prod`; el front compila en producción.
+- [ ] Checklist de la sección 7 de `INSTRUCCIONES_EQUIPO.md` completada.
+- [ ] Tag `v1.0` creado y subido al remoto **antes de las 11:00 del 23-12-2026**.
+
+### EPIC 9 — Extras opcionales (solo si el núcleo va en plazo)
+
+#### T-39 · Brainstorming de funcionalidades extra
+
+**Asignado:** Juan · **Prioridad:** Baja · **Etiquetas:** `docs` · **Est.:** 1 h · **Depende de:** —
+**Descripción:** Sesión de equipo, apoyada en la IA que prefiráis, para analizar apps similares y proponer funcionalidades que destaquen. Se recogen en una sección «Ideas» del README, y la sesión se incluye en `/ia`.
+**Criterios de aceptación:**
+
+- [ ] Lista priorizada de ideas con una línea de justificación cada una.
+
+#### T-40 · Extra: barajar preguntas y respuestas al realizar
+
+**Asignado:** Chema · **Prioridad:** Baja · **Etiquetas:** `api` `web` · **Est.:** 3 h · **Depende de:** T-24, T-26
+**Criterios de aceptación:**
+
+- [ ] El usuario puede activar orden aleatorio al iniciar y el resultado se calcula igual.
+
+#### T-41 · Extra: repetir solo las preguntas falladas
+
+**Asignado:** Marta · **Prioridad:** Baja · **Etiquetas:** `api` `web` · **Est.:** 4 h · **Depende de:** T-27
+**Criterios de aceptación:**
+
+- [ ] Desde un resultado se puede iniciar un repaso con las preguntas falladas, sin alterar las estadísticas del test original.
+
+#### T-42 · Extra: CI con GitHub Actions
+
+**Asignado:** Fran · **Prioridad:** Baja · **Etiquetas:** `devops` `qa` · **Est.:** 2,5 h · **Depende de:** T-03, T-04
+**Criterios de aceptación:**
+
+- [ ] Cada PR ejecuta build y tests de `api` y build de `web`; el resultado aparece en la PR.
+
+---
+
+## 5. Cobertura de requisitos del PDF
+
+| Requisito del PDF                                             | Tarjetas                                             |
+| ------------------------------------------------------------- | ---------------------------------------------------- |
+| API REST con DTO (nunca entidades)                            | Todas las `api` (regla en `INSTRUCCIONES_EQUIPO.md`) |
+| Seguridad JWT, roles USER y ADMIN                             | T-09, T-11                                           |
+| Registro, login y cambio de contraseña                        | T-10, T-11, T-13                                     |
+| Bean Validation                                               | Todas las `api`                                      |
+| Problem Details                                               | T-14                                                 |
+| LAZY, grafos de entidad y paginación                          | T-15, T-17, T-20, T-21, T-27                         |
+| Entornos dev y prod (datos de prueba / BD limpia persistente) | T-03, T-30, T-31                                     |
+| Prototipado en Figma                                          | T-05 – T-08                                          |
+| Angular: pages, components, services, interceptores           | T-04, T-12 y todas las `web`                         |
+| Login (todos) y registro (USER), pantallas privadas           | T-10, T-11 y resto de `web`                          |
+| Menús y acceso por rol con AuthGuard                          | T-12                                                 |
+| Reactive Forms                                                | Todas las `web` con formulario                       |
+| Environments Angular, interceptor JWT                         | T-04, T-12                                           |
+| Gráficos con estadísticas del usuario                         | T-28, T-29                                           |
+| Team Leader, reparto vertical, Kanban con WIP                 | Cabecera, T-02, tabla de carga                       |
+| Flujo issue → rama → PR, rama protegida con 2 aprobaciones    | T-02                                                 |
+| Carpeta `ia` por miembro con exportaciones `tarea_fecha`      | T-34 – T-37                                          |
+| Entrega: commit con tag `v1.0` antes del 23-12-2026 11:00     | T-38                                                 |
