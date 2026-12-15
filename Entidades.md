@@ -209,6 +209,16 @@ erDiagram
 
 Tablas intermedias (no son entidades JPA propias): `test_etiqueta` y `respuesta_seleccionada`.
 
+### Notas de mapeo (T-15: `Etiqueta`, `Test`, `TestPregunta`)
+
+- **N:M `Test`–`Etiqueta`:** la entidad dueña es `Test` (`@JoinTable` `test_etiqueta`, columnas `test_id` y `etiqueta_id`; la PK compuesta resulta de usar `Set`). `Etiqueta.tests` es el lado inverso (`mappedBy`, `LAZY`). Las colecciones se exponen en solo lectura y se modifican con `Test.agregarEtiqueta/quitarEtiqueta`, que sincronizan ambos lados.
+- **Borrar una etiqueta:** al ser `Test` el lado dueño, hay que llamar antes a `EtiquetaRepository.desvincularDeTests(id)`, que borra solo las filas de `test_etiqueta`.
+- **`etiquetas.nombre`:** la restricción `UNIQUE` de la BD distingue mayúsculas; la unicidad sin distinguirlas la comprueba el servicio (`existsByNombreIgnoreCase`, y `...AndIdNot` al editar).
+- **Fechas:** `Instant` mapeado explícitamente a `TIMESTAMP` (sin zona). `fecha_creacion` se rellena en `@PrePersist` y `fecha_modificacion` en `@PreUpdate`; si solo cambian las colecciones, el servicio llama a `Test.marcarComoModificado()`.
+- **`tests.creado_por` / `test_preguntas.test_id` / `test_preguntas.pregunta_id`:** no actualizables tras la creación. Que el creador sea `ADMIN` (y RN-07, RN-08) lo valida el servicio, no el mapeo.
+- **`TestPregunta`:** solo se crea desde `Test.agregarPregunta(...)`; `Test.preguntas` lleva `cascade=ALL` + `orphanRemoval` y `@OrderBy("orden")`.
+
+
 ## 6. Reglas de negocio
 
 **Usuarios y roles**
