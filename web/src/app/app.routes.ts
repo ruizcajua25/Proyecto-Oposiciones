@@ -17,4 +17,21 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/etiquetas-page/etiquetas-page').then((m) => m.EtiquetasPage),
   },
+  {
+    path: 'tests',
+    loadComponent: () => import('./pages/tests-page/tests-page').then((m) => m.TestsPage),
+    // TODO(T-12): canActivate con el AuthGuard (cualquier usuario autenticado).
+  },
+  {
+    path: 'tests/nuevo',
+    loadComponent: () =>
+      import('./pages/test-form-page/test-form-page').then((m) => m.TestFormPage),
+    // TODO(T-12): canActivate con el AuthGuard exigiendo rol ADMIN.
+  },
+  {
+    path: 'tests/:id/editar',
+    loadComponent: () =>
+      import('./pages/test-form-page/test-form-page').then((m) => m.TestFormPage),
+    // TODO(T-12): canActivate con el AuthGuard exigiendo rol ADMIN.
+  },
 ];

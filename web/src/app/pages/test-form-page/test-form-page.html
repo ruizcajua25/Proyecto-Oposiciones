@@ -1,0 +1,149 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">Administración / Tests</p>
+        <h1>{{ esEdicion() ? 'Editar test' : 'Crear test' }}</h1>
+        <p>
+          {{
+            esEdicion() ? 'Actualiza los datos de este test.' : 'Configura los datos del test.'
+          }}
+        </p>
+      </div>
+      <a class="btn btn-aula-claro" routerLink="/tests">← Volver a tests</a>
+    </header>
+
+    @if (!esAdmin()) {
+      <div class="alert alert-warning" role="alert">
+        Solo los administradores pueden gestionar tests.
+      </div>
+    } @else if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando…
+      </div>
+    } @else if (errorCarga(); as mensaje) {
+      <div
+        class="alert alert-danger d-flex justify-content-between align-items-center"
+        role="alert"
+      >
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargarDatos()">
+          Reintentar
+        </button>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <section class="aula-superficie p-4 mb-3" aria-labelledby="datos-titulo">
+          <h2 id="datos-titulo" class="h4 mb-3">Datos del test</h2>
+
+          <div class="mb-3">
+            <label for="test-nombre" class="form-label fw-semibold">Título del test</label>
+            <input
+              id="test-nombre"
+              type="text"
+              class="form-control"
+              placeholder="Escribe el título del test"
+              formControlName="nombre"
+              autocomplete="off"
+              [class.is-invalid]="nombre.invalid && nombre.touched"
+              [attr.aria-invalid]="nombre.invalid && nombre.touched"
+              aria-describedby="test-nombre-error"
+            />
+            <div id="test-nombre-error" class="invalid-feedback" role="alert">
+              @if (nombre.touched && nombre.errors; as errores) {
+                @if (errores['servidor']) {
+                  {{ errores['servidor'] }}
+                } @else if (errores['required']) {
+                  El título es obligatorio.
+                } @else if (errores['minlength']) {
+                  El título debe tener al menos 3 caracteres.
+                } @else if (errores['maxlength']) {
+                  El título no puede superar los {{ nombreMax }} caracteres.
+                }
+              }
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="test-descripcion" class="form-label fw-semibold">
+              Descripción (opcional)
+            </label>
+            <textarea
+              id="test-descripcion"
+              class="form-control"
+              rows="3"
+              formControlName="descripcion"
+              [attr.maxlength]="descripcionMax"
+              [class.is-invalid]="descripcion.invalid && descripcion.touched"
+              aria-describedby="test-descripcion-error"
+            ></textarea>
+            <div id="test-descripcion-error" class="invalid-feedback" role="alert">
+              @if (descripcion.touched && descripcion.errors?.['servidor']; as mensaje) {
+                {{ mensaje }}
+              }
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="test-estado" class="form-label fw-semibold">Estado</label>
+            <select id="test-estado" class="form-select" formControlName="estado">
+              <option value="borrador">Borrador</option>
+              <option value="publicado">Publicado</option>
+            </select>
+            <div class="form-text">
+              @if (estado.value === 'borrador') {
+                Los borradores no aparecen en el área de práctica.
+              } @else {
+                Los cambios en un test publicado se reflejan en el área de práctica.
+              }
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="form-label fw-semibold fs-6">Etiquetas</legend>
+            <p class="form-text mt-0">Puedes añadir más de una.</p>
+            @if (etiquetas().length === 0) {
+              <p class="small mb-0">Todavía no hay etiquetas.</p>
+            }
+            <div class="d-flex flex-wrap gap-2">
+              @for (etiqueta of etiquetas(); track etiqueta.id) {
+                <input
+                  type="checkbox"
+                  class="btn-check"
+                  [id]="'test-etiqueta-' + etiqueta.id"
+                  [checked]="estaMarcada(etiqueta)"
+                  (change)="alternarEtiqueta(etiqueta, $any($event.target).checked)"
+                />
+                <label class="btn btn-sm btn-aula-claro" [for]="'test-etiqueta-' + etiqueta.id">
+                  {{ etiqueta.nombre }}
+                </label>
+              }
+            </div>
+          </fieldset>
+        </section>
+
+        @if (errorGeneral(); as mensaje) {
+          <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+        }
+
+        <div
+          class="aula-superficie p-3 d-flex justify-content-between align-items-center flex-wrap gap-2"
+        >
+          <span class="small">El campo título es obligatorio.</span>
+          <span class="d-flex gap-2">
+            <a class="btn btn-aula-claro" routerLink="/tests">Cancelar</a>
+            <button type="submit" class="btn btn-aula" [disabled]="guardando()">
+              @if (guardando()) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                Guardando…
+              } @else {
+                {{ esEdicion() ? 'Guardar cambios' : 'Crear test' }}
+              }
+            </button>
+          </span>
+        </div>
+      </form>
+    }
+  </div>
+</main>
