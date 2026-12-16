@@ -1,5 +1,6 @@
 package com.example.proyecto_oposiciones_api.pregunta.domain;
 
+import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

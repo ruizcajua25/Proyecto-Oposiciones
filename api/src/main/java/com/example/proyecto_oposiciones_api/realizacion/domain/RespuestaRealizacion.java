@@ -1,5 +1,7 @@
 package com.example.proyecto_oposiciones_api.realizacion.domain;
 
+import com.example.proyecto_oposiciones_api.pregunta.domain.Pregunta;
+import com.example.proyecto_oposiciones_api.pregunta.domain.Respuesta;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
