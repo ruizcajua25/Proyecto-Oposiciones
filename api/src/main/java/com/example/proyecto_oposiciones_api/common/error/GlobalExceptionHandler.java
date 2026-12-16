@@ -1,13 +1,21 @@
 package com.example.proyecto_oposiciones_api.common.error;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Path;
+import java.util.List;
+import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.Nullable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,41 +23,119 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /**
- * Traduce las excepciones a {@link ProblemDetail} (RFC 9457). Versión mínima necesaria para T-16;
- * T-14 la ampliará (500, etc.).
+ * Único punto donde se convierten las excepciones en respuestas HTTP. Todo error sale como
+ * {@link ProblemDetail} (RFC 9457). Los errores propios de Spring MVC (405, 415, JSON mal
+ * formado...) ya los resuelve la clase padre en ese mismo formato.
  */
+@Slf4j
 @RestControllerAdvice
-public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
 
-  @ExceptionHandler(NotFoundException.class)
-  ProblemDetail handleNotFound(NotFoundException ex) {
-    ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-    problema.setTitle("Recurso no encontrado");
-    return problema;
-  }
-
-  @ExceptionHandler(ConflictException.class)
-  ProblemDetail handleConflict(ConflictException ex) {
-    ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
-    problema.setTitle("Conflicto");
-    return problema;
-  }
-
-  /** 400 con el mapa campo → mensaje en la propiedad {@code errors}. */
-  @Override
-  protected ResponseEntity<Object> handleMethodArgumentNotValid(
-      MethodArgumentNotValidException ex,
-      HttpHeaders headers,
-      HttpStatusCode status,
-      WebRequest request) {
-    Map<String, String> errores = new LinkedHashMap<>();
-    for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-      errores.putIfAbsent(error.getField(), error.getDefaultMessage());
+    /** Un campo inválido: lo que recibe el front dentro de {@code invalid-params}. */
+    public record CampoInvalido(String campo, String mensaje) {
     }
-    ProblemDetail problema =
-        ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "La petición no es válida");
-    problema.setTitle("Error de validación");
-    problema.setProperty("errors", errores);
-    return handleExceptionInternal(ex, problema, headers, status, request);
-  }
+
+    // ---------- Excepciones de dominio ----------
+
+    @ExceptionHandler(NotFoundException.class)
+    public ProblemDetail handleNotFound(NotFoundException ex) {
+        return problema(HttpStatus.NOT_FOUND, "Recurso no encontrado", ex.getMessage());
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ProblemDetail handleConflict(ConflictException ex) {
+        return problema(HttpStatus.CONFLICT, "Conflicto", ex.getMessage());
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public ProblemDetail handleBusinessRule(BusinessRuleException ex) {
+        // 422: la petición está bien formada pero no se puede procesar por una regla de negocio
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(422),
+                ex.getMessage());
+        problema.setTitle("Regla de negocio incumplida");
+        return problema;
+    }
+
+    // ---------- Validación (400) ----------
+
+    @Override
+    protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status,
+            WebRequest request) {
+        List<CampoInvalido> campos = ex.getBindingResult().getAllErrors().stream()
+                .map(GlobalExceptionHandler::aCampoInvalido)
+                .toList();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problemaValidacion(campos));
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ProblemDetail handleConstraintViolation(ConstraintViolationException ex) {
+        List<CampoInvalido> campos = ex.getConstraintViolations().stream()
+                .map(GlobalExceptionHandler::aCampoInvalido)
+                .toList();
+        return problemaValidacion(campos);
+    }
+
+    // ---------- Seguridad (401 / 403) ----------
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ProblemDetail handleAuthentication(AuthenticationException ex) {
+        return problema(HttpStatus.UNAUTHORIZED, "No autenticado",
+                "Autenticación requerida o credenciales no válidas.");
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail handleAccessDenied(AccessDeniedException ex) {
+        return problema(HttpStatus.FORBIDDEN, "Acceso denegado",
+                "No tienes permisos para realizar esta acción.");
+    }
+
+    // ---------- Base de datos y errores inesperados ----------
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
+        log.warn("Violación de integridad de datos", ex);
+        return problema(HttpStatus.CONFLICT, "Conflicto",
+                "La operación entra en conflicto con los datos existentes.");
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleUnexpected(Exception ex) {
+        // La causa real solo va al log del servidor, nunca al cliente
+        log.error("Error interno no controlado", ex);
+        return problema(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno",
+                "Se ha producido un error interno. Inténtalo de nuevo más tarde.");
+    }
+
+    // ---------- Utilidades ----------
+
+    private static ProblemDetail problema(HttpStatus status, String titulo, String detalle) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(status, detalle);
+        problema.setTitle(titulo);
+        return problema;
+    }
+
+    private static ProblemDetail problemaValidacion(List<CampoInvalido> campos) {
+        ProblemDetail problema = problema(HttpStatus.BAD_REQUEST, "Error de validación",
+                "La petición contiene datos no válidos.");
+        problema.setProperty("invalid-params", campos);
+        return problema;
+    }
+
+    // No se devuelve el valor rechazado: podría ser una contraseña u otro dato sensible
+    private static CampoInvalido aCampoInvalido(ObjectError error) {
+        String campo = error instanceof FieldError fieldError
+                ? fieldError.getField()
+                : error.getObjectName();
+        return new CampoInvalido(campo, error.getDefaultMessage());
+    }
+
+    private static CampoInvalido aCampoInvalido(ConstraintViolation<?> violacion) {
+        String campo = null;
+        for (Path.Node nodo : violacion.getPropertyPath()) {
+            campo = nodo.getName();
+        }
+        return new CampoInvalido(campo, violacion.getMessage());
+    }
 }
+
