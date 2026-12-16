@@ -2,5 +2,13 @@ import { Routes } from '@angular/router';
 import { HomePage } from './pages/home-page/home-page';
 
 export const routes: Routes = [
-    {path: '', pathMatch: 'full', component: HomePage},
+  { path: '', pathMatch: 'full', component: HomePage },
+  {
+    path: 'registro',
+    loadComponent: () => import('./pages/registro-page/registro-page').then((m) => m.RegistroPage),
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login-page/login-page').then((m) => m.LoginPage),
+  },
 ];

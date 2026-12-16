@@ -18,6 +18,7 @@ import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -25,6 +26,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+/** Usuario (Entidades.md §3.1). Los usuarios no se borran: se desactivan. */
 @Entity
 @Table(
     name = "usuarios",
@@ -44,6 +46,7 @@ public class Usuario {
 
   @NotBlank
   @Size(min = 3, max = 50)
+  @Pattern(regexp = "[A-Za-z0-9._-]+", message = "solo letras, números, '.', '_' y '-'")
   @Column(nullable = false, length = 50)
   @Setter
   @ToString.Include
@@ -51,42 +54,43 @@ public class Usuario {
 
   @NotBlank
   @Email
-  @Size(max = 150)
-  @Column(nullable = false, length = 150)
+  @Size(max = 120)
+  @Column(nullable = false, length = 120)
   @Setter
   private String email;
 
+  /** Hash BCrypt; nunca aparece en un DTO de salida. */
   @NotBlank
-  @Column(name = "password_hash", nullable = false, length = 100)
+  @Column(nullable = false, length = 255)
   @Setter
-  private String passwordHash;
+  private String password;
 
   @NotNull
   @Enumerated(EnumType.STRING)
   @Column(nullable = false, length = 20)
   @Setter
   @ToString.Include
-  private Rol rol = Rol.ESTUDIANTE;
+  private Rol rol = Rol.USER;
 
   @Column(nullable = false)
   @Setter
   private boolean activo = true;
 
-  @Column(name = "fecha_registro", nullable = false, updatable = false)
+  @Column(name = "fecha_creacion", nullable = false, updatable = false)
   @JdbcTypeCode(SqlTypes.TIMESTAMP)
-  private Instant fechaRegistro;
+  private Instant fechaCreacion;
 
-  public Usuario(String username, String email, String passwordHash, Rol rol) {
+  public Usuario(String username, String email, String password, Rol rol) {
     this.username = username;
     this.email = email;
-    this.passwordHash = passwordHash;
+    this.password = password;
     this.rol = rol;
   }
 
   @PrePersist
   void alCrear() {
-    if (this.fechaRegistro == null) {
-      this.fechaRegistro = Instant.now();
+    if (this.fechaCreacion == null) {
+      this.fechaCreacion = Instant.now();
     }
   }
 
