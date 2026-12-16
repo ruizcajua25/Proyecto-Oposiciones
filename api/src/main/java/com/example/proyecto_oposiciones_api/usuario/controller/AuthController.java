@@ -1,5 +1,9 @@
 package com.example.proyecto_oposiciones_api.usuario.controller;
 
+import com.example.proyecto_oposiciones_api.security.JwtService;
+import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
+import com.example.proyecto_oposiciones_api.usuario.dto.LoginRequest;
+import com.example.proyecto_oposiciones_api.usuario.dto.LoginResponse;
 import com.example.proyecto_oposiciones_api.usuario.dto.RegistroRequest;
 import com.example.proyecto_oposiciones_api.usuario.dto.UsuarioResponse;
 import com.example.proyecto_oposiciones_api.usuario.service.UsuarioService;
@@ -16,14 +20,22 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
   private final UsuarioService usuarioService;
+  private final JwtService jwtService;
 
-  public AuthController(UsuarioService usuarioService) {
+  public AuthController(UsuarioService usuarioService, JwtService jwtService) {
     this.usuarioService = usuarioService;
+    this.jwtService = jwtService;
   }
 
   @PostMapping("/register")
   @ResponseStatus(HttpStatus.CREATED)
   public UsuarioResponse registrar(@Valid @RequestBody RegistroRequest request) {
     return UsuarioResponse.de(usuarioService.registrar(request));
+  }
+
+  @PostMapping("/login")
+  public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+    Usuario usuario = usuarioService.autenticar(request);
+    return LoginResponse.de(jwtService.emitir(usuario), usuario);
   }
 }
