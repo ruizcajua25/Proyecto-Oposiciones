@@ -1,0 +1,50 @@
+<main class="container py-5" style="max-width: 480px">
+  <h1 class="h3 mb-4">Iniciar sesión</h1>
+
+  @if (registrado) {
+    <div class="alert alert-success" role="status">
+      Cuenta creada correctamente. Ya puedes iniciar sesión.
+    </div>
+  }
+  @if (errorServidor(); as mensaje) {
+    <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <div class="mb-3">
+      <label for="username" class="form-label">Usuario o correo electrónico</label>
+      <input
+        id="username"
+        type="text"
+        class="form-control"
+        formControlName="username"
+        autocomplete="username"
+        [class.is-invalid]="invalido('username')"
+        [attr.aria-invalid]="invalido('username')"
+        aria-describedby="username-error"
+      />
+      <div id="username-error" class="invalid-feedback">Introduce tu usuario o correo.</div>
+    </div>
+
+    <div class="mb-4">
+      <label for="password" class="form-label">Contraseña</label>
+      <input
+        id="password"
+        type="password"
+        class="form-control"
+        formControlName="password"
+        autocomplete="current-password"
+        [class.is-invalid]="invalido('password')"
+        [attr.aria-invalid]="invalido('password')"
+        aria-describedby="password-error"
+      />
+      <div id="password-error" class="invalid-feedback">Introduce tu contraseña.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="enviando()">
+      {{ enviando() ? 'Entrando…' : 'Entrar' }}
+    </button>
+  </form>
+
+  <p class="mt-3 text-center">¿No tienes cuenta? <a routerLink="/registro">Crear cuenta</a></p>
+</main>
