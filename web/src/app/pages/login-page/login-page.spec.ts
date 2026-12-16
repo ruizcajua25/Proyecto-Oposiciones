@@ -32,7 +32,7 @@ describe('LoginPage', () => {
     fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit'));
     fixture.detectChanges();
     http.expectNone(() => true);
-    expect(fixture.nativeElement.querySelector('.invalid-feedback').textContent).toContain('Introduce');
+    expect(fixture.nativeElement.querySelector('.acceso-error').textContent).toContain('Introduce');
   });
 
   it('inicia sesión, guarda token y rol y navega', () => {

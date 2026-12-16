@@ -8,6 +8,7 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-login-page',
   templateUrl: './login-page.html',
+  styleUrl: './login-page.css',
 })
 export class LoginPage {
   private readonly fb = inject(FormBuilder).nonNullable;
@@ -21,6 +22,7 @@ export class LoginPage {
     password: ['', [Validators.required, Validators.maxLength(72)]],
   });
 
+  protected readonly verPassword = signal(false);
   protected readonly enviando = signal(false);
   protected readonly errorServidor = signal<string | null>(null);
 
