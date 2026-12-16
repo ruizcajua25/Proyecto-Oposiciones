@@ -175,3 +175,23 @@
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
 }
+
+/* Cabecera y pie del sitio (Figma «Aula Opositora»), reutilizables en el layout general */
+.sitio-cabecera,
+.sitio-pie { background: #fffdfb;}
+.sitio-cabecera { border-bottom: 1px solid #dac1b5;}
+.sitio-pie { border-top: 1px solid #dac1b5;}
+.sitio-barra,
+.sitio-pie > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0 84px;}
+.sitio-barra { min-height: 71px;}
+.sitio-identidad { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #521c0d;}
+.sitio-monograma { background: #521c0d; color: #fff; border-radius: 9px; padding: 4px 10px; font-size: 22px; line-height: 31px;}
+.sitio-nombre { font-size: 20px; font-weight: 700; line-height: 28px;}
+.sitio-contexto { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; color: #71483c;}
+.sitio-pildora { background: #ffe5cd; color: #521c0d; border-radius: 100px; padding: 5px 10px; font-size: 12px; line-height: 17px;}
+.sitio-pie > div { min-height: 55px; font-size: 12px; line-height: 17px; color: #71483c;}
+.sitio-pie-marca { font-weight: 600;}
+@media (max-width: 991.98px) {
+  .sitio-barra,
+  .sitio-pie > div { padding: 12px 24px; }
+}

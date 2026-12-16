@@ -140,7 +140,7 @@ class EtiquetaControllerTest {
     mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(json("   ")))
         .andExpect(status().isBadRequest())
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
-        .andExpect(jsonPath("$.errors.nombre").exists());
+        .andExpect(jsonPath("$.invalid-params[?(@.campo=='nombre')]").exists());
 
     mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(json("a")))
         .andExpect(status().isBadRequest());

@@ -1,0 +1,85 @@
+:host { --marca: #521c0d; --texto-suave: #71483c; --linea: #dac1b5; --campo: #a37868; --naranja: #ff9b45; display: block; font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif; color: var(--marca);}
+
+
+.acceso { min-height: 100vh; display: flex; flex-direction: column; background: #f4e7e1;}
+
+
+.acceso-area { flex: 1; display: flex; align-items: center; gap: 24px; padding: 40px 84px;}
+
+
+.acceso-presentacion { flex: 1 1 0; min-width: 0; min-height: 506px; align-self: center; background: var(--marca); border-radius: 18px; padding: 38px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;}
+
+.acceso-sobretitulo { margin: 0; font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; text-transform: uppercase;}
+
+.acceso-sobretitulo--naranja { color: var(--naranja); margin-bottom: 16px;}
+
+.acceso-lema { margin: 0 0 16px; font-size: 48px; font-weight: 600; line-height: 55px; color: #fff;}
+
+.acceso-texto { margin: 0; font-size: 16px; line-height: 24px; color: #f4e7e1;}
+
+.acceso-pasos { border-top: 1px solid #ab6952; padding-top: 15px;}
+
+.acceso-pasos ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px;}
+
+.acceso-pasos li { flex: 1 1 0; display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 600; line-height: 20px; color: #f4e7e1;}
+
+.acceso-pasos li span { font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; color: var(--naranja);}
+
+
+.acceso-formulario { flex: 0 0 526px; max-width: 100%; min-height: 502px; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 32px 36px; display: flex; flex-direction: column; justify-content: center; gap: 24px;}
+
+.acceso-formulario .acceso-sobretitulo { margin-bottom: 7px;}
+
+.acceso-titulo { margin: 0 0 7px; font-size: 37px; font-weight: 600; line-height: 45px;}
+
+.acceso-subtitulo { margin: 0; font-size: 14px; line-height: 20px; color: var(--texto-suave);}
+
+
+form { display: flex; flex-direction: column; gap: 15px;}
+
+.acceso-campo { display: flex; flex-direction: column; gap: 7px;}
+
+.acceso-campo label { font-size: 14px; font-weight: 600; line-height: 20px;}
+
+.acceso-campo input,
+.acceso-password { width: 100%; background: #fff; border: 1px solid var(--campo); border-radius: 8px; padding: 12px 14px; font: inherit; font-size: 14px; line-height: 20px; color: var(--marca);}
+
+.acceso-campo input::placeholder { color: var(--texto-suave);}
+
+.acceso-campo input:focus-visible,
+.acceso-password:focus-within { outline: 2px solid var(--naranja); outline-offset: 1px;}
+
+.acceso-campo input.is-invalid,
+.acceso-password.is-invalid { border-color: #9b2522;}
+
+.acceso-password { display: flex; align-items: center; gap: 10px;}
+
+.acceso-password input { flex: 1; min-width: 0; border: 0; padding: 0; border-radius: 0; outline: 0 !important;}
+
+.acceso-password button { border: 0; background: none; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; color: var(--marca); cursor: pointer;}
+
+.acceso-error { margin: 0; font-size: 13px; color: #9b2522;}
+
+
+.acceso-enviar { margin-top: 9px; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; border: 0; border-radius: 8px; padding: 13px 16px; background: var(--naranja); color: var(--marca); font: inherit; font-size: 14px; font-weight: 600; line-height: 20px; cursor: pointer;}
+
+.acceso-enviar span { font-size: 15px;}
+
+.acceso-enviar:hover:not(:disabled) { background: #f08a30;}
+
+.acceso-enviar:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px;}
+
+.acceso-enviar:disabled { opacity: 0.7; cursor: progress;}
+
+
+.acceso-registro hr { margin: 0 0 14px; border: 0; border-top: 1px solid var(--linea); opacity: 1;}
+
+.acceso-registro p { margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--texto-suave);}
+
+.acceso-registro a { margin-left: 6px; font-weight: 600; color: var(--marca); text-decoration: none;}
+
+.acceso-registro a:hover { text-decoration: underline;}@media (max-width: 991.98px) {
+  .acceso-area { flex-direction: column; align-items: stretch; padding: 24px;}
+  .acceso-presentacion { min-height: 0;}
+  .acceso-lema { font-size: 36px; line-height: 42px;}
+  .acceso-formulario { flex-basis: auto; min-height: 0; padding: 28px 24px;}}
