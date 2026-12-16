@@ -1,0 +1,90 @@
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Etiquetas</h1>
+    @if (esAdmin() && !formAbierto()) {
+      <button type="button" class="btn btn-primary" (click)="nueva()">Nueva etiqueta</button>
+    }
+  </div>
+
+  @if (exito(); as mensaje) {
+    <div class="alert alert-success" role="status">{{ mensaje }}</div>
+  }
+  @if (errorAccion(); as mensaje) {
+    <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+  }
+
+  @if (esAdmin() && formAbierto()) {
+    <app-etiqueta-form
+      [etiqueta]="enEdicion()"
+      (guardada)="alGuardar($event)"
+      (cancelada)="cerrarForm()"
+    />
+  }
+
+  @if (cargando()) {
+    <div class="d-flex align-items-center gap-2" role="status">
+      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+      Cargando etiquetas…
+    </div>
+  } @else if (errorCarga(); as mensaje) {
+    <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+      <span>{{ mensaje }}</span>
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+        Reintentar
+      </button>
+    </div>
+  } @else if (vacio()) {
+    <p class="text-body-secondary">Todavía no hay etiquetas.</p>
+  } @else {
+    <ul class="list-group">
+      @for (etiqueta of etiquetas(); track etiqueta.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          @if (confirmandoId() === etiqueta.id) {
+            <span role="alert">
+              ¿Eliminar «{{ etiqueta.nombre }}»? Se quitará de los tests que la usan.
+            </span>
+            <span class="d-flex gap-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-danger"
+                [disabled]="borrandoId() === etiqueta.id"
+                (click)="borrar(etiqueta)"
+              >
+                Confirmar
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                (click)="cancelarConfirmacion()"
+              >
+                Cancelar
+              </button>
+            </span>
+          } @else {
+            <span>{{ etiqueta.nombre }}</span>
+            @if (esAdmin()) {
+              <span class="d-flex gap-2">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  [attr.aria-label]="'Editar ' + etiqueta.nombre"
+                  (click)="editar(etiqueta)"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  [attr.aria-label]="'Eliminar ' + etiqueta.nombre"
+                  (click)="pedirConfirmacion(etiqueta)"
+                >
+                  Eliminar
+                </button>
+              </span>
+            }
+          }
+        </li>
+      }
+    </ul>
+  }
+</main>

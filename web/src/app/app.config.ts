@@ -12,7 +12,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(), // T-12 añadirá withInterceptors([...]) para el JWT
     importProvidersFrom(NgbModule),
   ],
 };

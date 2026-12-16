@@ -10,5 +10,11 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./pages/login-page/login-page').then((m) => m.LoginPage),
+    // TODO(T-12): añadir canActivate con el AuthGuard (cualquier usuario autenticado).
+  },
+  {
+    path: 'etiquetas',
+    loadComponent: () =>
+      import('./pages/etiquetas-page/etiquetas-page').then((m) => m.EtiquetasPage),
   },
 ];
