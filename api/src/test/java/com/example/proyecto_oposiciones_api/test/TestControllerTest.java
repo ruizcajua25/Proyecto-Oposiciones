@@ -288,6 +288,88 @@ class TestControllerTest {
         .andExpect(jsonPath("$.content[*].nombre", containsInAnyOrder("Inactivo")));
   }
 
+  // ---------- Estado (publicado / borrador) ----------
+
+  @org.junit.jupiter.api.Test
+  @WithMockUser(username = ADMIN, roles = "ADMIN")
+  void altaPuedeCrearUnBorrador() throws Exception {
+    mockMvc
+        .perform(
+            post(URL)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nombre\":\"Un borrador\",\"activo\":false}"))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.activo").value(false));
+  }
+
+  @org.junit.jupiter.api.Test
+  @WithMockUser(username = ADMIN, roles = "ADMIN")
+  void editarCambiaElEstadoSoloSiSeIndica() throws Exception {
+    Test t = test("Con estado");
+    entityManager.clear();
+
+    mockMvc
+        .perform(
+            put(URL + "/" + t.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nombre\":\"Con estado\",\"activo\":false}"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.activo").value(false));
+
+    // sin el campo, el estado se conserva
+    mockMvc
+        .perform(
+            put(URL + "/" + t.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nombre\":\"Con estado v2\"}"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.activo").value(false));
+
+    mockMvc
+        .perform(
+            put(URL + "/" + t.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nombre\":\"Con estado v2\",\"activo\":true}"))
+        .andExpect(jsonPath("$.activo").value(true));
+  }
+
+  @org.junit.jupiter.api.Test
+  @WithMockUser(username = ADMIN, roles = "ADMIN")
+  void estadoCuentaPublicadosYBorradores() throws Exception {
+    testRepository.deleteAll();
+    test("Uno");
+    test("Dos");
+    Test borrador = test("Tres");
+    borrador.setActivo(false);
+    testRepository.saveAndFlush(borrador);
+    entityManager.clear();
+
+    mockMvc
+        .perform(get(URL + "/estado"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.total").value(3))
+        .andExpect(jsonPath("$.publicados").value(2))
+        .andExpect(jsonPath("$.borradores").value(1));
+  }
+
+  @org.junit.jupiter.api.Test
+  @WithMockUser(username = "alumno", roles = "USER")
+  void userNoPuedeVerElRecuentoPorEstado() throws Exception {
+    mockMvc.perform(get(URL + "/estado")).andExpect(status().isForbidden());
+  }
+
+  @org.junit.jupiter.api.Test
+  @WithMockUser(username = "alumno", roles = "USER")
+  void elListadoIncluyeLaFechaDeEdicion() throws Exception {
+    test("Con fecha");
+    entityManager.clear();
+
+    mockMvc
+        .perform(get(URL))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.content[0].fechaEdicion").isNotEmpty());
+  }
+
   // ---------- Rendimiento ----------
 
   @org.junit.jupiter.api.Test

@@ -17,6 +17,8 @@ public interface TestRepository extends JpaRepository<Test, Long>, JpaSpecificat
    * entidad. Se hace aparte de la paginación porque paginar sobre un fetch de colección obliga a
    * Hibernate a paginar en memoria.
    */
+  long countByActivo(boolean activo);
+
   @EntityGraph(attributePaths = "etiquetas")
   List<Test> findByIdIn(Collection<Long> ids);
 

@@ -6,6 +6,7 @@ import com.example.proyecto_oposiciones_api.etiqueta.domain.Etiqueta;
 import com.example.proyecto_oposiciones_api.etiqueta.repository.EtiquetaRepository;
 import com.example.proyecto_oposiciones_api.test.domain.Test;
 import com.example.proyecto_oposiciones_api.test.dto.TestDetalleResponse;
+import com.example.proyecto_oposiciones_api.test.dto.TestEstadoResponse;
 import com.example.proyecto_oposiciones_api.test.dto.TestRequest;
 import com.example.proyecto_oposiciones_api.test.dto.TestResumenResponse;
 import com.example.proyecto_oposiciones_api.test.repository.TestRepository;
@@ -70,6 +71,14 @@ public class TestService {
     return new PageImpl<>(contenido, pageable, pagina.getTotalElements());
   }
 
+  /** Recuento global por estado, sin filtros (para el resumen del listado de administración). */
+  @Transactional(readOnly = true)
+  public TestEstadoResponse contarPorEstado() {
+    long publicados = testRepository.countByActivo(true);
+    long borradores = testRepository.countByActivo(false);
+    return new TestEstadoResponse(publicados + borradores, publicados, borradores);
+  }
+
   @Transactional(readOnly = true)
   public TestDetalleResponse obtener(Long id, boolean esAdmin) {
     Test test = testRepository.findDetalleById(id).orElseThrow(() -> noEncontrado(id));
@@ -89,6 +98,9 @@ public class TestService {
       throw new BusinessRuleException("Solo un administrador puede crear tests");
     }
     Test test = new Test(request.nombre(), request.descripcion(), creador);
+    if (request.activo() != null) {
+      test.setActivo(request.activo());
+    }
     resolverEtiquetas(request.etiquetaIds()).forEach(test::agregarEtiqueta);
     testRepository.saveAndFlush(test);
     return TestDetalleResponse.from(test);
@@ -99,6 +111,9 @@ public class TestService {
     Test test = testRepository.findDetalleById(id).orElseThrow(() -> noEncontrado(id));
     test.setNombre(request.nombre());
     test.setDescripcion(request.descripcion());
+    if (request.activo() != null) {
+      test.setActivo(request.activo());
+    }
     sincronizarEtiquetas(test, resolverEtiquetas(request.etiquetaIds()));
     test.marcarComoModificado();
     testRepository.saveAndFlush(test);
