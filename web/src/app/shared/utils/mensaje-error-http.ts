@@ -6,6 +6,18 @@ export interface ProblemDetail {
   title?: string;
   detail?: string;
   errors?: Record<string, string>;
+  /** Lista de campos inválidos que envía el backend en los 400 de validación. */
+  'invalid-params'?: { campo: string; mensaje: string }[];
+}
+
+/** Errores de validación por campo, vengan como `invalid-params` o como `errors`. */
+export function erroresPorCampo(error: unknown): Record<string, string> {
+  const detalle = problemDetail(error);
+  const resultado: Record<string, string> = { ...(detalle?.errors ?? {}) };
+  for (const { campo, mensaje } of detalle?.['invalid-params'] ?? []) {
+    resultado[campo] ??= mensaje;
+  }
+  return resultado;
 }
 
 export function problemDetail(error: unknown): ProblemDetail | null {

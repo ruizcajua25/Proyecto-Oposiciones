@@ -1,1 +1,177 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales. Tokens tomados del diseño de Figma (área de administración «Aula Opositora»). */
+:root {
+  --aula-marca: #501c0d;
+  --aula-marca-oscuro: #42170d;
+  --aula-fondo: #f4e7e1;
+  --aula-superficie: #fffdfb;
+  --aula-crema: #fff0e0;
+  --aula-naranja: #ff9b45;
+  --aula-borde: #e3d2ca;
+  --aula-peligro: #9b2522;
+  --aula-peligro-fondo: #fbe7e2;
+  --aula-ok-fondo: #eaf1e5;
+  --aula-ok-texto: #2f5a24;
+}
+
+.aula-pagina {
+  background: var(--aula-fondo);
+  color: var(--aula-marca);
+  min-height: 100vh;
+}
+
+/* Cabecera oscura de las pantallas de administración */
+.aula-cabecera {
+  background: var(--aula-marca);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.aula-cabecera .aula-migas {
+  color: var(--aula-naranja);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.25rem;
+}
+.aula-cabecera h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+.aula-cabecera p {
+  margin: 0.25rem 0 0;
+}
+
+.aula-superficie {
+  background: var(--aula-superficie);
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.75rem;
+}
+
+.btn-aula {
+  --bs-btn-bg: var(--aula-naranja);
+  --bs-btn-border-color: var(--aula-naranja);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #f08a30;
+  --bs-btn-hover-border-color: #f08a30;
+  --bs-btn-disabled-bg: var(--aula-naranja);
+  --bs-btn-disabled-border-color: var(--aula-naranja);
+  --bs-btn-color: var(--aula-marca);
+  --bs-btn-hover-color: var(--aula-marca);
+  font-weight: 600;
+}
+.btn-aula-claro {
+  --bs-btn-color: var(--aula-marca);
+  --bs-btn-bg: var(--aula-superficie);
+  --bs-btn-border-color: var(--aula-borde);
+  --bs-btn-hover-color: var(--aula-marca);
+  --bs-btn-hover-bg: var(--aula-crema);
+  --bs-btn-hover-border-color: var(--aula-borde);
+  font-weight: 600;
+}
+/* Etiqueta seleccionada (casilla oculta + botón): relleno naranja suave y borde marcado */
+.btn-check:checked + .btn-aula-claro {
+  background: var(--aula-crema);
+  border-color: var(--aula-naranja);
+  box-shadow: inset 0 0 0 1px var(--aula-naranja);
+}
+.btn-check:checked + .btn-aula-claro::before {
+  content: '✓ ';
+}
+.btn-check:focus-visible + .btn-aula-claro {
+  outline: 2px solid var(--aula-marca);
+  outline-offset: 2px;
+}
+
+.btn-aula-peligro {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--aula-peligro);
+  --bs-btn-border-color: var(--aula-peligro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #7f1d1b;
+  --bs-btn-hover-border-color: #7f1d1b;
+  font-weight: 600;
+}
+.btn-aula-eliminar {
+  --bs-btn-color: var(--aula-peligro);
+  --bs-btn-bg: var(--aula-superficie);
+  --bs-btn-border-color: #e4bdb8;
+  --bs-btn-hover-color: var(--aula-peligro);
+  --bs-btn-hover-bg: var(--aula-peligro-fondo);
+  --bs-btn-hover-border-color: #e4bdb8;
+  font-weight: 600;
+}
+
+/* Tabla de gestión */
+.aula-tabla {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+.aula-tabla th {
+  background: var(--aula-crema);
+  color: var(--aula-marca);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.aula-tabla td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--aula-borde);
+  vertical-align: middle;
+}
+.aula-tabla .aula-num {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.2rem 0.4rem;
+  margin-right: 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--aula-crema);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Alineada con el título, que va tras el número de fila */
+.aula-tabla .aula-descripcion {
+  margin-left: 2.75rem;
+}
+
+.aula-estado {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.aula-estado-publicado {
+  background: var(--aula-ok-fondo);
+  color: var(--aula-ok-texto);
+}
+.aula-estado-borrador {
+  background: var(--aula-crema);
+  color: var(--aula-marca);
+}
+
+.aula-eyebrow-peligro {
+  color: var(--aula-peligro);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.25rem;
+}
+
+.aula-aviso-peligro {
+  background: var(--aula-peligro-fondo);
+  color: var(--aula-peligro);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}

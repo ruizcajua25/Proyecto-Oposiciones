@@ -1,6 +1,7 @@
 package com.example.proyecto_oposiciones_api.test.controller;
 
 import com.example.proyecto_oposiciones_api.test.dto.TestDetalleResponse;
+import com.example.proyecto_oposiciones_api.test.dto.TestEstadoResponse;
 import com.example.proyecto_oposiciones_api.test.dto.TestRequest;
 import com.example.proyecto_oposiciones_api.test.dto.TestResumenResponse;
 import com.example.proyecto_oposiciones_api.test.service.TestService;
@@ -54,6 +55,13 @@ public class TestController {
       Authentication authentication) {
     return new PagedModel<>(
         testService.listar(nombre, etiquetaId, activo, esAdmin(authentication), acotar(pageable)));
+  }
+
+  /** Recuento por estado para la cabecera del listado de administración. */
+  @GetMapping("/estado")
+  @PreAuthorize("hasRole('ADMIN')")
+  public TestEstadoResponse estado() {
+    return testService.contarPorEstado();
   }
 
   @GetMapping("/{id}")
