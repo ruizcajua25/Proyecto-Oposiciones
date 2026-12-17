@@ -24,8 +24,9 @@ public class PreguntaController {
 
     @GetMapping
     public ResponseEntity<Page<PreguntaResponse>> listar(
+            @RequestParam(required = false) String texto,
             @PageableDefault(size = 10, sort = "id") Pageable pageable) {
-        return ResponseEntity.ok(preguntaService.listar(pageable));
+        return ResponseEntity.ok(preguntaService.listar(texto,pageable));
     }
 
     @GetMapping("/{id}")
