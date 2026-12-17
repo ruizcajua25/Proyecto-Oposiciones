@@ -1,29 +1,6 @@
-import { CanActivateFn, Router, Routes } from '@angular/router';
-import { inject } from '@angular/core';
+import { Routes } from '@angular/router';
 import { HomePage } from './pages/home-page/home-page';
-
-const authGuard: CanActivateFn = (route) => {
-  const router = inject(Router);
-  const storedUser = localStorage.getItem('user');
-
-  if (!storedUser) {
-    return router.createUrlTree(['/login']);
-  }
-
-  try {
-    const user = JSON.parse(storedUser);
-    const roles = route.data['roles'] as string[] | undefined;
-
-    if (roles?.length && !roles.includes(user.role)) {
-      return router.createUrlTree(['/']);
-    }
-
-    return true;
-  } catch {
-    localStorage.removeItem('user');
-    return router.createUrlTree(['/login']);
-  }
-};
+import { authGuard } from './core/guards/auth.guard/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', component: HomePage },
@@ -36,6 +13,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login-page/login-page').then((m) => m.LoginPage),
   },
   {
+    path: 'cuenta/password',
+    loadComponent: () =>
+      import('./pages/cambiar-password-page/cambiar-password-page').then(
+        (m) => m.CambiarPasswordPage,
+      ),
+    canActivate: [authGuard], // cualquier usuario con sesión
+  },
+  {
     path: 'etiquetas',
     loadComponent: () =>
       import('./pages/etiquetas-page/etiquetas-page').then((m) => m.EtiquetasPage),
@@ -46,7 +31,7 @@ export const routes: Routes = [
     path: 'tests',
     loadComponent: () => import('./pages/tests-page/tests-page').then((m) => m.TestsPage),
     canActivate: [authGuard],
-    data: { roles: ['ADMIN'] },
+    data: { roles: ['USER', 'ADMIN'] },
   },
   {
     path: 'tests/nuevo',
@@ -66,6 +51,7 @@ export const routes: Routes = [
     path: 'admin/tests/:id/preguntas',
     loadComponent: () =>
       import('./pages/test-preguntas/test-preguntas').then((m) => m.TestPreguntasPage),
-    canActivate: [adminGuard],
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
   },
 ];
