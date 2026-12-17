@@ -166,6 +166,13 @@
                         >
                           Editar
                         </a>
+                        <a
+                          class="btn btn-sm btn-aula-claro"
+                          [routerLink]="['/admin/tests', test.id, 'preguntas']"
+                          [attr.aria-label]="'Preguntas de ' + test.nombre"
+                        >
+                          Preguntas
+                        </a>
                         @if (test.activo) {
                           <button
                             type="button"
@@ -239,3 +246,4 @@
     </div>
   </div>
 </ng-template>
+

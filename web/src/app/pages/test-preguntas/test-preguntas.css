@@ -1,0 +1,77 @@
+.linea {
+  border-bottom: 1px solid var(--aula-borde);
+}
+.linea-arriba {
+  border-top: 1px solid var(--aula-borde);
+}
+.banco,
+.pregunta {
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.6rem;
+}
+.banco {
+  background: var(--aula-crema);
+}
+.resultados {
+  max-height: 16rem;
+  overflow-y: auto;
+}
+.resultados li + li {
+  border-top: 1px solid var(--aula-borde);
+}
+.numero {
+  min-width: 2rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.4rem;
+  background: var(--aula-crema);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.puntuacion {
+  background: #ffebda;
+  border-top: 1px solid var(--aula-borde);
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+.paso {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.puntos {
+  width: 6.5rem;
+  color: var(--aula-marca);
+}
+.error {
+  color: var(--aula-peligro);
+}
+.error:empty {
+  display: none;
+}
+.total {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.total small {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+@media (min-width: 992px) {
+  aside > div {
+    position: sticky;
+    top: 1rem;
+  }
+}
+/* Los botones aula-* no definen su estado deshabilitado: sin esto el borde sale oscuro. */
+.btn:disabled {
+  --bs-btn-disabled-color: var(--aula-marca);
+  --bs-btn-disabled-bg: var(--aula-superficie);
+  --bs-btn-disabled-border-color: var(--aula-borde);
+}
+.btn-aula:disabled {
+  --bs-btn-disabled-bg: var(--aula-naranja);
+  --bs-btn-disabled-border-color: var(--aula-naranja);
+}
+.enunciado {
+  flex: 1 1 12rem;
+}
