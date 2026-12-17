@@ -23,5 +23,9 @@ public record ResultadoRealizacionResponse(
       BigDecimal puntuacionObtenida,
       BigDecimal puntuacionMaxima,
       List<Long> respuestasSeleccionadas,
-      List<Long> respuestasCorrectas) {}
+      List<Long> respuestasCorrectas,
+      List<Opcion> opciones) {}
+
+  /** Opción de una pregunta con lo que marcó el usuario y si era correcta. */
+  public record Opcion(Long id, String texto, boolean seleccionada, boolean correcta) {}
 }
