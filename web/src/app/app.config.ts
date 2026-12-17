@@ -18,7 +18,7 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'es' }, // fechas en español («12 jun»)
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()), // el id de la ruta llega como input()
-    provideHttpClient(), // T-12 añadirá withInterceptors([...]) para el JWT
+    provideHttpClient(),
     importProvidersFrom(NgbModule),
   ],
 };
