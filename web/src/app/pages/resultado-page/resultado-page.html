@@ -1,0 +1,70 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">Mi actividad / Historial</p>
+        <h1>Resultado</h1>
+        @if (resultado(); as r) {
+          <p>
+            Puntuación: <strong>{{ r.puntuacionObtenida | number: '1.0-2' }}</strong> /
+            {{ r.puntuacionMaxima | number: '1.0-2' }}
+            @if (r.fechaFin) {
+              · {{ r.fechaFin | date: 'd MMM y, HH:mm' }}
+            }
+          </p>
+        }
+      </div>
+      <a class="btn btn-aula-claro" routerLink="/historial">Volver al historial</a>
+    </header>
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando resultado…
+      </div>
+    } @else if (error(); as mensaje) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+          Reintentar
+        </button>
+      </div>
+    } @else if (resultado(); as r) {
+      <ol class="list-unstyled d-grid gap-3">
+        @for (p of r.preguntas; track p.preguntaId; let i = $index) {
+          <li class="aula-superficie p-3">
+            <div class="d-flex justify-content-between gap-3">
+              <h2 class="h5 mb-2">{{ i + 1 }}. {{ p.enunciado }}</h2>
+              <span class="fw-semibold text-nowrap">
+                {{ p.correcta ? 'Acierto' : 'Fallo' }} ·
+                {{ p.puntuacionObtenida | number: '1.0-2' }} /
+                {{ p.puntuacionMaxima | number: '1.0-2' }}
+              </span>
+            </div>
+            @if (p.respuestasSeleccionadas.length === 0) {
+              <p class="small fst-italic mb-2">Sin responder</p>
+            }
+            <ul class="list-unstyled mb-0">
+              @for (o of p.opciones; track o.id) {
+                <li
+                  [class.fw-semibold]="o.correcta || o.seleccionada"
+                  [class.text-success]="o.correcta"
+                  [class.text-danger]="o.seleccionada && !o.correcta"
+                >
+                  <span aria-hidden="true">{{ o.seleccionada ? '☑' : '☐' }}</span>
+                  {{ o.texto }}
+                  @if (o.seleccionada) {
+                    <span class="visually-hidden">(tu respuesta)</span>
+                  }
+                  @if (o.correcta) {
+                    <span class="small">— correcta</span>
+                  }
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+    }
+  </div>
+</main>

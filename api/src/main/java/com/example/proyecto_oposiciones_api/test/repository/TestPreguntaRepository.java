@@ -1,6 +1,7 @@
 package com.example.proyecto_oposiciones_api.test.repository;
 
 import com.example.proyecto_oposiciones_api.test.domain.TestPregunta;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface TestPreguntaRepository extends JpaRepository<TestPregunta, Long> {
@@ -9,4 +10,7 @@ public interface TestPreguntaRepository extends JpaRepository<TestPregunta, Long
   boolean existsByTestIdAndPreguntaId(Long testId, Long preguntaId);
 
   boolean existsByPreguntaId(Long preguntaId);
+
+  /** Preguntas de un test con su puntuación, en el orden del test. */
+  List<TestPregunta> findByTestIdOrderByOrdenAsc(Long testId);
 }
