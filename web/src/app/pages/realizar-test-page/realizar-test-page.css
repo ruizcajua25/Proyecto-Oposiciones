@@ -1,0 +1,96 @@
+.progress {
+  --bs-progress-bar-bg: #d4401a;
+  --bs-progress-bg: var(--aula-fondo);
+  height: 0.5rem;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Opción de respuesta: el input queda oculto (visually-hidden) y la etiqueta hace de tarjeta */
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.75rem;
+  background: var(--aula-superficie);
+  cursor: pointer;
+}
+.opcion:hover {
+  background: var(--aula-crema);
+}
+.opcion:has(input:checked) {
+  background: #ffe5cd;
+  border-color: #d4401a;
+  font-weight: 600;
+}
+.opcion:has(input:checked)::after {
+  content: '✓';
+  margin-left: auto;
+}
+.opcion:has(input:focus-visible) {
+  outline: 2px solid var(--aula-marca);
+  outline-offset: 2px;
+}
+.letra {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--aula-crema);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.opcion:has(input:checked) .letra {
+  background: var(--aula-marca);
+  color: #fff;
+}
+
+/* Panel de preguntas: pendiente (blanca), respondida (crema) y actual (oscura) */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+.casilla {
+  aspect-ratio: 1;
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.5rem;
+  background: var(--aula-superficie);
+  color: var(--aula-marca);
+  font-weight: 600;
+}
+.casilla.respondida,
+.muestra.respondida {
+  background: #ffe5cd;
+}
+.casilla.actual,
+.muestra.actual {
+  background: var(--aula-marca);
+  border-color: var(--aula-marca);
+  color: #fff;
+}
+.casilla:focus-visible {
+  outline: 2px solid var(--aula-marca);
+  outline-offset: 2px;
+}
+.muestra {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.25rem;
+  background: var(--aula-superficie);
+}
+.aviso-pendientes {
+  background: #ffe5cd;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}

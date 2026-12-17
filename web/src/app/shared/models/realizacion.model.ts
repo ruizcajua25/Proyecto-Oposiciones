@@ -1,22 +1,44 @@
 export type EstadoRealizacion = 'EN_CURSO' | 'FINALIZADA';
 
-/** Fila del historial (GET /api/realizaciones). */
-export interface RealizacionResumen {
+/** Opción de respuesta tal y como llega al realizar el test: nunca incluye `correcta` (RN-11). */
+export interface OpcionRespuesta {
+  id: number;
+  texto: string;
+  orden: number;
+}
+
+/**
+ * Pregunta de una realización en curso.
+ * TODO (T-26): `multiple` es el contrato propuesto para T-24 (true si la pregunta tiene varias
+ * correctas). Si el backend no lo envía, se trata como respuesta única (radio).
+ */
+export interface PreguntaRealizacion {
+  id: number;
+  enunciado: string;
+  orden: number;
+  puntuacion: number;
+  multiple?: boolean;
+  respuestas: OpcionRespuesta[];
+}
+
+/** POST /api/tests/{id}/realizaciones (T-24). TODO (T-26): confirmar los nombres con el DTO real. */
+export interface RealizacionIniciada {
   id: number;
   testId: number;
   testNombre: string;
   estado: EstadoRealizacion;
   fechaInicio: string;
-  fechaFin: string | null;
-  puntuacionObtenida: number | null;
-  puntuacionMaxima: number | null;
+  preguntas: PreguntaRealizacion[];
 }
 
-export interface OpcionResultado {
-  id: number;
-  texto: string;
-  seleccionada: boolean;
-  correcta: boolean;
+/** Cuerpo de PUT /api/realizaciones/{id}/finalizar. Lista vacía = pregunta en blanco. */
+export interface RespuestaPreguntaRequest {
+  preguntaId: number;
+  respuestaIds: number[];
+}
+
+export interface FinalizarRealizacionRequest {
+  respuestas: RespuestaPreguntaRequest[];
 }
 
 export interface ResultadoPregunta {
@@ -27,16 +49,15 @@ export interface ResultadoPregunta {
   puntuacionMaxima: number;
   respuestasSeleccionadas: number[];
   respuestasCorrectas: number[];
-  opciones: OpcionResultado[];
 }
 
-/** Detalle del resultado (GET /api/realizaciones/{id}). */
+/** Respuesta de PUT /api/realizaciones/{id}/finalizar (ResultadoRealizacionResponse). */
 export interface ResultadoRealizacion {
   id: number;
   testId: number;
   estado: EstadoRealizacion;
   fechaInicio: string;
-  fechaFin: string | null;
+  fechaFin: string;
   puntuacionObtenida: number;
   puntuacionMaxima: number;
   preguntas: ResultadoPregunta[];
