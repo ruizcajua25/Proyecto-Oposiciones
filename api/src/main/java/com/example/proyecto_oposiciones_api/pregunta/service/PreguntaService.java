@@ -21,10 +21,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -37,9 +34,15 @@ public class PreguntaService {
     private final TestPreguntaRepository testPreguntaRepository;
     private final RespuestaRealizacionRepository respuestaRealizacionRepository;
 
-    public Page<PreguntaResponse> listar(Pageable pageable) {
-        return preguntaRepository.findAll(pageable)
-                .map(PreguntaResponse::from);
+    public Page<PreguntaResponse> listar(String texto, Pageable pageable) {
+        Page<Pregunta> pagina = texto == null || texto.isBlank()
+                ? preguntaRepository.findAll(pageable)
+                : preguntaRepository.findByEnunciadoContainingIgnoreCase(texto.strip(), pageable);
+
+        // Inicializa las respuestas de toda la página en una sola consulta
+        preguntaRepository.findByIdIn(pagina.map(Pregunta::getId).getContent());
+
+        return pagina.map(PreguntaResponse::from);
     }
 
     public PreguntaResponse obtenerPorId(Long id) {
@@ -73,10 +76,22 @@ public class PreguntaService {
         Pregunta pregunta = preguntaRepository.findWithDetalleById(id)
                 .orElseThrow(() -> new NotFoundException("Pregunta no encontrada con id: " + id));
 
-        Set<Long> idsEntrantes = request.respuestas().stream()
-                .map(RespuestaRequest::id)
-                .filter(Objects::nonNull)
+        Set<Long> idsActuales = pregunta.getRespuestas().stream()
+                .map(Respuesta::getId)
                 .collect(Collectors.toSet());
+
+        Set<Long> idsEntrantes = new HashSet<>();
+        for (RespuestaRequest respReq : request.respuestas()) {
+            if (respReq.id() == null) {
+                continue;
+            }
+            if (!idsActuales.contains(respReq.id())) {
+                throw new BusinessRuleException("La respuesta con id " + respReq.id() + " no pertenece a esta pregunta");
+            }
+            if (!idsEntrantes.add(respReq.id())) {
+                throw new BusinessRuleException("La respuesta con id " + respReq.id() + " está repetida");
+            }
+        }
 
         // 1. Comprobar que ninguna respuesta a eliminar tenga realizaciones registradas (409)
         List<Respuesta> respuestasAEliminar = pregunta.getRespuestas().stream()

@@ -19,6 +19,11 @@ export interface Usuario {
   fechaCreacion: string;
 }
 
+export interface CambioPasswordRequest {
+  passwordActual: string;
+  passwordNueva: string;
+}
+
 export interface LoginRequest {
   username: string;
   password: string;
@@ -67,6 +72,11 @@ export class AuthService {
     return this.http
       .post<LoginResponse>(`${environment.apiUrl}/auth/login`, credenciales)
       .pipe(tap((r) => this.iniciarSesion(r)));
+  }
+
+  /** Requiere sesión (el interceptor añade el token). Responde 204 sin cuerpo. */
+  cambiarPassword(datos: CambioPasswordRequest): Observable<void> {
+    return this.http.put<void>(`${environment.apiUrl}/auth/password`, datos);
   }
 
   logout(): void {

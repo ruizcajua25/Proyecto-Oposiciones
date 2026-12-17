@@ -60,9 +60,7 @@
 | T-22 | Web: gestión de preguntas                                   | Chema    | Alta      | `web`               | 6 h   | H2   |
 | T-23 | Entidades RealizacionTest y RespuestaRealizacion            | Marta    | Alta      | `api` `db`          | 3 h   | H1   |
 | T-24 | API: iniciar una realización                                | Marta    | Alta      | `api`               | 4 h   | H2   |
-| T-25 | API: enviar respuestas y calcular resultado                 | Marta    | Alta      | `api`               | 5 h   | H2   |
 | T-26 | Web: catálogo de tests y pantalla de realización            | Marta    | Alta      | `web`               | 6 h   | H2   |
-| T-27 | Resultado e historial de realizaciones (API + Web)          | Marta    | Alta      | `api` `web`         | 5 h   | H3   |
 | T-28 | API de estadísticas del usuario                             | Marta    | Alta      | `api`               | 3,5 h | H3   |
 | T-29 | Web: estadísticas con librería de gráficos                  | Marta    | Alta      | `web`               | 5 h   | H3   |
 | T-30 | Datos de prueba para el perfil dev                          | Chema    | Media     | `db` `api`          | 3 h   | H2   |
@@ -85,7 +83,10 @@ _(vacío — máx. 2 por persona, 8 en total)_
 
 ### En revisión
 
-_(vacío — máx. 2 en total)_
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-25 | API: enviar respuestas y calcular resultado                 | Marta    | Alta      | `api`               | 5 h   | H2   |
+| T-27 | Resultado e historial de realizaciones (API + Web)          | Marta    | Alta      | `api` `web`         | 5 h   | H3   |
 
 ### Terminado
 
@@ -369,10 +370,10 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Descripción:** `PUT /api/realizaciones/{id}/finalizar` recibe las respuestas seleccionadas, calcula la puntuación por pregunta y total, fija `FINALIZADA` y devuelve el resultado.
 **Criterios de aceptación:**
 
-- [ ] Regla de corrección de `ENTIDADES.md` (RN-09) implementada y probada con casos de respuesta única y múltiple.
-- [ ] Las preguntas sin responder puntúan 0 y se registran igualmente.
-- [ ] Solo el dueño de la realización puede finalizarla; una `FINALIZADA` no se puede reenviar (409).
-- [ ] Las puntuaciones obtenidas quedan guardadas.
+- [x] Regla de corrección de `ENTIDADES.md` (RN-09) implementada y probada con casos de respuesta única y múltiple.
+- [x] Las preguntas sin responder puntúan 0 y se registran igualmente.
+- [x] Solo el dueño de la realización puede finalizarla; una `FINALIZADA` no se puede reenviar (409).
+- [x] Las puntuaciones obtenidas quedan guardadas.
 
 #### T-26 · Web: catálogo de tests y pantalla de realización
 
@@ -390,9 +391,9 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Descripción:** Endpoint de detalle del resultado (con aciertos y respuestas correctas) y de historial paginado del usuario, más sus pantallas.
 **Criterios de aceptación:**
 
-- [ ] Un usuario solo ve sus propias realizaciones (otro usuario → 404/403).
-- [ ] Historial paginado y detalle sin N+1 (grafo de entidad).
-- [ ] El detalle muestra respuestas elegidas, correctas y puntuación.
+- [x] Un usuario solo ve sus propias realizaciones (otro usuario → 404/403).
+- [x] Historial paginado y detalle sin N+1 (grafo de entidad).
+- [x] El detalle muestra respuestas elegidas, correctas y puntuación.
 
 ### EPIC 7 — Estadísticas
 

@@ -2,6 +2,7 @@ package com.example.proyecto_oposiciones_api.usuario.service;
 
 import com.example.proyecto_oposiciones_api.usuario.domain.Rol;
 import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
+import com.example.proyecto_oposiciones_api.usuario.dto.CambioPasswordRequest;
 import com.example.proyecto_oposiciones_api.usuario.dto.LoginRequest;
 import com.example.proyecto_oposiciones_api.usuario.dto.RegistroRequest;
 import com.example.proyecto_oposiciones_api.usuario.repository.UsuarioRepository;
@@ -64,5 +65,25 @@ public class UsuarioService {
       throw new BadCredentialsException("Credenciales no válidas");
     }
     return usuario;
+  }
+
+  /**
+   * Cambia la contraseña del usuario identificado por su username (el del token). Exige la
+   * actual; la nueva debe ser distinta. Se guarda siempre como hash BCrypt.
+   */
+  @Transactional
+  public void cambiarPassword(String username, CambioPasswordRequest req) {
+    Usuario usuario =
+        usuarios
+            .findByUsernameIgnoreCase(username)
+            .filter(Usuario::isActivo)
+            .orElseThrow(() -> new BadCredentialsException("Usuario no válido"));
+    if (!passwordEncoder.matches(req.passwordActual(), usuario.getPassword())) {
+      throw new PasswordIncorrectaException("La contraseña actual no es correcta");
+    }
+    if (req.passwordActual().equals(req.passwordNueva())) {
+      throw new PasswordIncorrectaException("La nueva contraseña debe ser distinta de la actual");
+    }
+    usuario.setPassword(passwordEncoder.encode(req.passwordNueva()));
   }
 }

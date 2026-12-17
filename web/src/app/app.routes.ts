@@ -13,6 +13,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login-page/login-page').then((m) => m.LoginPage),
   },
   {
+    path: 'cuenta/password',
+    loadComponent: () =>
+      import('./pages/cambiar-password-page/cambiar-password-page').then(
+        (m) => m.CambiarPasswordPage,
+      ),
+    canActivate: [authGuard], // cualquier usuario con sesión
+  },
+  {
     path: 'etiquetas',
     loadComponent: () =>
       import('./pages/etiquetas-page/etiquetas-page').then((m) => m.EtiquetasPage),
@@ -44,7 +52,7 @@ export const routes: Routes = [
     path: 'tests',
     loadComponent: () => import('./pages/tests-page/tests-page').then((m) => m.TestsPage),
     canActivate: [authGuard],
-    data: { roles: ['ADMIN'] },
+    data: { roles: ['USER', 'ADMIN'] },
   },
   {
     path: 'tests/nuevo',
