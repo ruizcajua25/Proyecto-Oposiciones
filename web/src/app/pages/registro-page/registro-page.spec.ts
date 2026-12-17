@@ -32,7 +32,7 @@ describe('RegistroPage', () => {
     fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit'));
     fixture.detectChanges();
     http.expectNone(() => true);
-    expect(fixture.nativeElement.querySelector('.invalid-feedback').textContent).toContain(
+    expect(fixture.nativeElement.querySelector('.acceso-error').textContent).toContain(
       'obligatorio',
     );
   });

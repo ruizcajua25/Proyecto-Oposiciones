@@ -8,7 +8,6 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-login-page',
   templateUrl: './login-page.html',
-  styleUrl: './login-page.css',
 })
 export class LoginPage {
   private readonly fb = inject(FormBuilder).nonNullable;

@@ -37,6 +37,7 @@ export class RegistroPage {
     ],
   });
 
+  protected readonly verPassword = signal(false);
   protected readonly enviando = signal(false);
   protected readonly errorServidor = signal<string | null>(null);
 

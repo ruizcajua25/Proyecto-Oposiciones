@@ -1,5 +1,7 @@
 /* Estilos globales. Tokens tomados del diseño de Figma (área de administración «Aula Opositora»). */
 :root {
+  --bs-body-font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --bs-body-color: #521c0d;
   --aula-marca: #501c0d;
   --aula-marca-oscuro: #42170d;
   --aula-fondo: #f4e7e1;
@@ -195,3 +197,145 @@
   .sitio-barra,
   .sitio-pie > div { padding: 12px 24px; }
 }
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: #521c0d;
+  background: #f4e7e1;
+}
+
+/* Pantallas de acceso (login y registro), Figma «00 · Iniciar sesión» / «00b · Crear una cuenta» */
+.acceso { --marca: #521c0d; --texto-suave: #71483c; --linea: #dac1b5; --campo: #a37868; --naranja: #ff9b45; display: flex; font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif; color: var(--marca);}
+
+.acceso { min-height: 100vh; flex-direction: column; background: #f4e7e1;}
+
+
+.acceso-area { flex: 1; display: flex; align-items: center; gap: 24px; padding: 40px 84px;}
+
+
+.acceso-presentacion { flex: 1 1 0; min-width: 0; min-height: 506px; align-self: center; background: var(--marca); border-radius: 18px; padding: 38px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;}
+
+.acceso-sobretitulo { margin: 0; font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; text-transform: uppercase;}
+
+.acceso-sobretitulo--naranja { color: var(--naranja); margin-bottom: 16px;}
+
+.acceso-lema { margin: 0 0 16px; font-size: 48px; font-weight: 600; line-height: 55px; color: #fff;}
+
+.acceso-texto { margin: 0; font-size: 16px; line-height: 24px; color: #f4e7e1;}
+
+.acceso-pasos { border-top: 1px solid #ab6952; padding-top: 15px;}
+
+.acceso-pasos ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px;}
+
+.acceso-pasos li { flex: 1 1 0; display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 600; line-height: 20px; color: #f4e7e1;}
+
+.acceso-pasos li span { font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; color: var(--naranja);}
+
+
+.acceso-formulario { flex: 0 0 526px; max-width: 100%; min-height: 502px; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 32px 36px; display: flex; flex-direction: column; justify-content: center; gap: 24px;}
+
+.acceso-formulario .acceso-sobretitulo { margin-bottom: 7px;}
+
+.acceso-titulo { margin: 0 0 7px; font-size: 37px; font-weight: 600; line-height: 45px;}
+
+.acceso-subtitulo { margin: 0; font-size: 14px; line-height: 20px; color: var(--texto-suave);}
+
+
+.acceso form { display: flex; flex-direction: column; gap: 15px;}
+
+.acceso-campo { display: flex; flex-direction: column; gap: 7px;}
+
+.acceso-campo label { font-size: 14px; font-weight: 600; line-height: 20px;}
+
+.acceso-campo input,
+.acceso-password { width: 100%; background: #fff; border: 1px solid var(--campo); border-radius: 8px; padding: 12px 14px; font: inherit; font-size: 14px; line-height: 20px; color: var(--marca);}
+
+.acceso-campo input::placeholder { color: var(--texto-suave);}
+
+.acceso-campo input:focus-visible,
+.acceso-password:focus-within { outline: 2px solid var(--naranja); outline-offset: 1px;}
+
+.acceso-campo input.is-invalid,
+.acceso-password.is-invalid { border-color: #9b2522;}
+
+.acceso-password { display: flex; align-items: center; gap: 10px;}
+
+.acceso-password input { flex: 1; min-width: 0; border: 0; padding: 0; border-radius: 0; outline: 0 !important;}
+
+.acceso-password button { border: 0; background: none; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; color: var(--marca); cursor: pointer;}
+
+.acceso-error { margin: 0; font-size: 13px; color: #9b2522;}
+
+
+.acceso-enviar { margin-top: 9px; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; border: 0; border-radius: 8px; padding: 13px 16px; background: var(--naranja); color: var(--marca); font: inherit; font-size: 14px; font-weight: 600; line-height: 20px; cursor: pointer;}
+
+.acceso-enviar span { font-size: 15px;}
+
+.acceso-enviar:hover:not(:disabled) { background: #f08a30;}
+
+.acceso-enviar:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px;}
+
+.acceso-enviar:disabled { opacity: 0.7; cursor: progress;}
+
+
+.acceso-registro hr { margin: 0 0 14px; border: 0; border-top: 1px solid var(--linea); opacity: 1;}
+
+.acceso-registro p { margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--texto-suave);}
+
+.acceso-registro a { margin-left: 6px; font-weight: 600; color: var(--marca); text-decoration: none;}
+
+.acceso-registro a:hover { text-decoration: underline;}
+@media (max-width: 991.98px) {
+  .acceso-area { flex-direction: column; align-items: stretch; padding: 24px;}
+  .acceso-presentacion { min-height: 0;}
+  .acceso-lema { font-size: 36px; line-height: 42px;}
+  .acceso-formulario { flex-basis: auto; min-height: 0; padding: 28px 24px;}}
+
+.acceso-ayuda { margin: 0; font-size: 13px; color: #71483c;}
+
+/* Campos de formulario de las pantallas internas (cambiar contraseña, etiquetas, tests) */
+.form-control, .form-select {
+  border-color: #a37868;
+  border-radius: 8px;
+  color: #521c0d;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #ff9b45;
+  box-shadow: 0 0 0 0.2rem rgba(255, 155, 69, 0.35);
+}
+.form-label { font-weight: 600; }
+.btn-primary {
+  --bs-btn-bg: #ff9b45;
+  --bs-btn-border-color: #ff9b45;
+  --bs-btn-color: #521c0d;
+  --bs-btn-hover-bg: #f08a30;
+  --bs-btn-hover-border-color: #f08a30;
+  --bs-btn-hover-color: #521c0d;
+  --bs-btn-active-bg: #f08a30;
+  --bs-btn-active-border-color: #f08a30;
+  --bs-btn-active-color: #521c0d;
+  --bs-btn-disabled-bg: #ff9b45;
+  --bs-btn-disabled-border-color: #ff9b45;
+  --bs-btn-disabled-color: #521c0d;
+  font-weight: 600;
+}
+.btn-outline-secondary, .btn-outline-primary {
+  --bs-btn-color: #521c0d;
+  --bs-btn-border-color: #e3d2ca;
+  --bs-btn-hover-color: #521c0d;
+  --bs-btn-hover-bg: #fff0e0;
+  --bs-btn-hover-border-color: #e3d2ca;
+  --bs-btn-active-color: #521c0d;
+  --bs-btn-active-bg: #fff0e0;
+  --bs-btn-active-border-color: #e3d2ca;
+  --bs-btn-bg: #fffdfb;
+  font-weight: 600;
+}
+.card { background: #fffdfb; border-color: #e3d2ca; border-radius: 12px; }
+
+/* Ancho y respiro de las pantallas internas dentro del layout */
+.aula-pagina > .container { max-width: none; padding-inline: 36px; }
+@media (max-width: 767.98px) { .aula-pagina > .container { padding-inline: 16px; } }
+
+.etiquetas-lista { gap: 8px; }
+.etiquetas-lista .list-group-item { border: 1px solid #e3d2ca; border-radius: 8px !important; background: #fffdfb; color: #521c0d; font-weight: 600; padding: 12px 16px; }

@@ -1,8 +1,22 @@
-<main class="container py-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Etiquetas</h1>
+<main class="aula-pagina">
+  <div class="container py-4">
+  <header class="aula-cabecera mb-4">
+    <div>
+      <p class="aula-migas">Administración / Contenidos</p>
+      <h1>Gestión de etiquetas</h1>
+      <p>Crea, renombra o elimina etiquetas del catálogo de tests.</p>
+    </div>
+    <a class="btn btn-aula-claro" routerLink="/tests">← Volver a tests</a>
+  </header>
+
+  <div class="aula-superficie p-3 p-md-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+      <h2 class="h4 mb-0">Etiquetas disponibles</h2>
+      <p class="mb-0 small">Organiza las etiquetas que se pueden asociar a los tests.</p>
+    </div>
     @if (esAdmin() && !formAbierto()) {
-      <button type="button" class="btn btn-primary" (click)="nueva()">Nueva etiqueta</button>
+      <button type="button" class="btn btn-aula" (click)="nueva()">+ Nueva etiqueta</button>
     }
   </div>
 
@@ -36,7 +50,7 @@
   } @else if (vacio()) {
     <p class="text-body-secondary">Todavía no hay etiquetas.</p>
   } @else {
-    <ul class="list-group">
+    <ul class="list-group etiquetas-lista">
       @for (etiqueta of etiquetas(); track etiqueta.id) {
         <li class="list-group-item d-flex justify-content-between align-items-center">
           @if (confirmandoId() === etiqueta.id) {
@@ -46,7 +60,7 @@
             <span class="d-flex gap-2">
               <button
                 type="button"
-                class="btn btn-sm btn-danger"
+                class="btn btn-sm btn-aula-peligro"
                 [disabled]="borrandoId() === etiqueta.id"
                 (click)="borrar(etiqueta)"
               >
@@ -66,7 +80,7 @@
               <span class="d-flex gap-2">
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-primary"
+                  class="btn btn-sm btn-aula-claro"
                   [attr.aria-label]="'Editar ' + etiqueta.nombre"
                   (click)="editar(etiqueta)"
                 >
@@ -74,7 +88,7 @@
                 </button>
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn btn-sm btn-aula-eliminar"
                   [attr.aria-label]="'Eliminar ' + etiqueta.nombre"
                   (click)="pedirConfirmacion(etiqueta)"
                 >
@@ -87,4 +101,6 @@
       }
     </ul>
   }
+  </div>
+  </div>
 </main>
