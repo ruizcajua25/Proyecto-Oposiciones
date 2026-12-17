@@ -62,4 +62,10 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: { roles: ['ADMIN'] },
   },
+    {
+    path: 'admin/tests/:id/preguntas',
+    loadComponent: () =>
+      import('./pages/test-preguntas/test-preguntas').then((m) => m.TestPreguntasPage),
+    canActivate: [adminGuard],
+  },
 ];
