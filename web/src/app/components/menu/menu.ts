@@ -12,6 +12,7 @@ interface Opcion {
 // Mantener los roles de cada opción alineados con `data.roles` de la ruta en app.routes.ts.
 const OPCIONES: Opcion[] = [
   { texto: 'Tests', ruta: '/tests', roles: ['USER', 'ADMIN'] },
+  { texto: 'Historial', ruta: '/historial', roles: ['USER', 'ADMIN'] },
   { texto: 'Etiquetas', ruta: '/etiquetas', roles: ['ADMIN'] },
 ];
 
