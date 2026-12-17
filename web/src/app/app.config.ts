@@ -6,9 +6,10 @@ import {
   provideBrowserGlobalErrorListeners,
   importProvidersFrom,
 } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
+import { authInterceptor } from './core/interceptors/auth.interceptor/auth.interceptor';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 registerLocaleData(localeEs);
@@ -18,7 +19,7 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'es' }, // fechas en español («12 jun»)
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()), // el id de la ruta llega como input()
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor])), // añade el JWT y cierra sesión en 401
     importProvidersFrom(NgbModule),
   ],
 };

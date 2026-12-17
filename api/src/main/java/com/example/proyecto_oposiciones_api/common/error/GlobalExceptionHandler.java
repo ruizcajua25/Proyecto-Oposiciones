@@ -1,5 +1,6 @@
 package com.example.proyecto_oposiciones_api.common.error;
 
+import com.example.proyecto_oposiciones_api.usuario.service.PasswordIncorrectaException;
 import com.example.proyecto_oposiciones_api.usuario.service.UsuarioDuplicadoException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -46,6 +47,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
     @ExceptionHandler(UsuarioDuplicadoException.class)
     public ProblemDetail handleUsuarioDuplicado(UsuarioDuplicadoException ex) {
         return problema(HttpStatus.CONFLICT, "Usuario duplicado", ex.getMessage());
+    }
+
+    @ExceptionHandler(PasswordIncorrectaException.class)
+    public ProblemDetail handlePasswordIncorrecta(PasswordIncorrectaException ex) {
+        return problema(HttpStatus.BAD_REQUEST, "Contraseña incorrecta", ex.getMessage());
     }
 
     @ExceptionHandler(ConflictException.class)
