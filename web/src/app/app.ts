@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { Menu } from './components/menu/menu';
 
 @Component({
-  imports: [Menu, RouterOutlet],
+  imports: [RouterOutlet, Menu],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -1,0 +1,9 @@
+.aula-nav {
+	border-bottom: 1px solid var(--aula-borde);
+	background: var(--aula-superficie);
+}
+
+.aula-nav .nav-link.active {
+	color: var(--aula-marca);
+	font-weight: 700;
+}

@@ -12,7 +12,7 @@ interface Opcion {
 // Mantener los roles de cada opción alineados con `data.roles` de la ruta en app.routes.ts.
 const OPCIONES: Opcion[] = [
   { texto: 'Tests', ruta: '/tests', roles: ['USER', 'ADMIN'] },
-  { texto: 'Historial', ruta: '/historial', roles: ['USER', 'ADMIN'] },
+  { texto: 'Preguntas', ruta: '/preguntas', roles: ['ADMIN'] },
   { texto: 'Etiquetas', ruta: '/etiquetas', roles: ['ADMIN'] },
 ];
 
@@ -20,6 +20,7 @@ const OPCIONES: Opcion[] = [
   imports: [RouterLink, RouterLinkActive, NgbCollapse],
   selector: 'app-menu',
   templateUrl: './menu.html',
+  styleUrl: './menu.css',
 })
 export class Menu {
   protected readonly auth = inject(AuthService);
