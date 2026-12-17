@@ -1,0 +1,64 @@
+export type EstadoRealizacion = 'EN_CURSO' | 'FINALIZADA';
+
+/** Opción de respuesta tal y como llega al realizar el test: nunca incluye `correcta` (RN-11). */
+export interface OpcionRespuesta {
+  id: number;
+  texto: string;
+  orden: number;
+}
+
+/**
+ * Pregunta de una realización en curso.
+ * TODO (T-26): `multiple` es el contrato propuesto para T-24 (true si la pregunta tiene varias
+ * correctas). Si el backend no lo envía, se trata como respuesta única (radio).
+ */
+export interface PreguntaRealizacion {
+  id: number;
+  enunciado: string;
+  orden: number;
+  puntuacion: number;
+  multiple?: boolean;
+  respuestas: OpcionRespuesta[];
+}
+
+/** POST /api/tests/{id}/realizaciones (T-24). TODO (T-26): confirmar los nombres con el DTO real. */
+export interface RealizacionIniciada {
+  id: number;
+  testId: number;
+  testNombre: string;
+  estado: EstadoRealizacion;
+  fechaInicio: string;
+  preguntas: PreguntaRealizacion[];
+}
+
+/** Cuerpo de PUT /api/realizaciones/{id}/finalizar. Lista vacía = pregunta en blanco. */
+export interface RespuestaPreguntaRequest {
+  preguntaId: number;
+  respuestaIds: number[];
+}
+
+export interface FinalizarRealizacionRequest {
+  respuestas: RespuestaPreguntaRequest[];
+}
+
+export interface ResultadoPregunta {
+  preguntaId: number;
+  enunciado: string;
+  correcta: boolean;
+  puntuacionObtenida: number;
+  puntuacionMaxima: number;
+  respuestasSeleccionadas: number[];
+  respuestasCorrectas: number[];
+}
+
+/** Respuesta de PUT /api/realizaciones/{id}/finalizar (ResultadoRealizacionResponse). */
+export interface ResultadoRealizacion {
+  id: number;
+  testId: number;
+  estado: EstadoRealizacion;
+  fechaInicio: string;
+  fechaFin: string;
+  puntuacionObtenida: number;
+  puntuacionMaxima: number;
+  preguntas: ResultadoPregunta[];
+}

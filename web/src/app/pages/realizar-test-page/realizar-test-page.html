@@ -1,0 +1,154 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando el test…
+      </div>
+    } @else if (errorCarga(); as mensaje) {
+      <div class="alert alert-danger" role="alert">
+        <p class="mb-2">{{ mensaje }}</p>
+        <a class="btn btn-sm btn-aula-claro" routerLink="/catalogo">← Volver a los tests</a>
+      </div>
+    } @else if (realizacion(); as r) {
+      <button type="button" class="btn btn-link p-0 mb-3 text-reset fw-semibold" (click)="volver()">
+        ← Volver a los tests
+      </button>
+      <h1 class="display-6 fw-semibold">{{ r.testNombre }}</h1>
+      <p class="mb-4">
+        {{ pregunta()?.multiple ? 'Lee cada enunciado y marca todas las respuestas correctas.' : 'Lee cada enunciado y selecciona una sola respuesta.' }}
+      </p>
+
+      @if (errorEnvio(); as mensaje) {
+        <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+      }
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          @if (pregunta(); as p) {
+            <form [formGroup]="form" class="aula-superficie rounded-4 p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+                <span class="eyebrow">
+                  Pregunta {{ (actual() + 1).toString().padStart(2, '0') }} / {{ preguntas().length }}
+                </span>
+                <span class="small" aria-live="polite">
+                  {{ totalRespondidas() }} de {{ preguntas().length }} respondidas
+                </span>
+              </div>
+              <div
+                class="progress mb-4"
+                role="progressbar"
+                aria-label="Preguntas respondidas"
+                [attr.aria-valuenow]="totalRespondidas()"
+                aria-valuemin="0"
+                [attr.aria-valuemax]="preguntas().length"
+              >
+                <div class="progress-bar" [style.width.%]="progreso()"></div>
+              </div>
+
+              <fieldset class="flex-grow-1">
+                <legend class="h3 mb-4">{{ p.enunciado }}</legend>
+                @if (p.multiple) {
+                  <div [formGroupName]="clave(p.id)" class="d-grid gap-2">
+                    @for (o of p.respuestas; track o.id; let i = $index) {
+                      <label class="opcion">
+                        <input type="checkbox" class="visually-hidden" [formControlName]="clavePregunta(o.id)" />
+                        <span class="letra" aria-hidden="true">{{ letra(i) }}</span>
+                        <span>{{ o.texto }}</span>
+                      </label>
+                    }
+                  </div>
+                } @else {
+                  <div class="d-grid gap-2">
+                    @for (o of p.respuestas; track o.id; let i = $index) {
+                      <label class="opcion">
+                        <input type="radio" class="visually-hidden" [formControlName]="clave(p.id)" [value]="o.id" />
+                        <span class="letra" aria-hidden="true">{{ letra(i) }}</span>
+                        <span>{{ o.texto }}</span>
+                      </label>
+                    }
+                  </div>
+                }
+              </fieldset>
+
+              <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-aula-claro" [disabled]="actual() === 0" (click)="ir(actual() - 1)">
+                  ← Anterior
+                </button>
+                @if (esUltima()) {
+                  <button type="button" class="btn btn-aula" [disabled]="enviando()" (click)="pedirEntrega()">
+                    Entregar test →
+                  </button>
+                } @else {
+                  <button type="button" class="btn btn-aula" (click)="ir(actual() + 1)">Siguiente →</button>
+                }
+              </div>
+            </form>
+          }
+        </div>
+
+        <aside class="col-lg-4" aria-labelledby="panel-titulo">
+          <div class="aula-superficie rounded-4 p-4">
+            <h2 id="panel-titulo" class="h4">Preguntas</h2>
+            <p class="small">Puedes volver a cualquier pregunta antes de entregar.</p>
+            <div class="cuadricula mb-3">
+              @for (p of preguntas(); track p.id; let i = $index) {
+                <button
+                  type="button"
+                  class="casilla"
+                  [class.actual]="i === actual()"
+                  [class.respondida]="respondidas()[i] && i !== actual()"
+                  [attr.aria-current]="i === actual() ? 'step' : null"
+                  [attr.aria-label]="'Pregunta ' + (i + 1) + ', ' + (respondidas()[i] ? 'respondida' : 'sin responder')"
+                  (click)="ir(i)"
+                >
+                  {{ i + 1 }}
+                </button>
+              }
+            </div>
+            <ul class="list-unstyled small mb-3">
+              <li class="d-flex align-items-center gap-2"><span class="muestra respondida"></span> Respondida</li>
+              <li class="d-flex align-items-center gap-2"><span class="muestra actual"></span> Actual</li>
+              <li class="d-flex align-items-center gap-2"><span class="muestra"></span> Pendiente</li>
+            </ul>
+            <button type="button" class="btn btn-aula-claro w-100" [disabled]="enviando()" (click)="pedirEntrega()">
+              @if (enviando()) {
+                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              }
+              Entregar test
+            </button>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</main>
+
+<ng-template #salida let-modal>
+  <div class="modal-body p-4">
+    <p class="aula-eyebrow-peligro">Salida del test</p>
+    <h2 id="salida-titulo" class="h3">¿Salir sin terminar el test?</h2>
+    <p>Si vuelves al listado, no se guardarán tus respuestas ni el progreso de este intento.</p>
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()">Seguir con el test</button>
+      <button type="button" class="btn btn-aula-peligro" (click)="modal.close()">Salir sin guardar</button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #entrega let-modal>
+  <div class="modal-body p-4">
+    <p class="eyebrow">Entrega del test</p>
+    <h2 id="entrega-titulo" class="h3">¿Entregar el test?</h2>
+    <p>Puedes volver al test para revisar tus respuestas o entregarlo tal como está.</p>
+    @if (sinResponder() > 0) {
+      <p class="aviso-pendientes" role="alert">
+        {{ sinResponder() }} de {{ preguntas().length }} preguntas sin responder
+      </p>
+    }
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()">Revisar respuestas</button>
+      <button type="button" class="btn btn-aula" (click)="modal.close()">Entregar test</button>
+    </div>
+  </div>
+</ng-template>
