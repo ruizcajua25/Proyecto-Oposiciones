@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/admin.guard';
 import { HomePage } from './pages/home-page/home-page';
 
 export const routes: Routes = [
@@ -33,5 +34,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/test-form-page/test-form-page').then((m) => m.TestFormPage),
     // TODO(T-12): canActivate con el AuthGuard exigiendo rol ADMIN.
+  },
+    {
+    path: 'admin/tests/:id/preguntas',
+    loadComponent: () =>
+      import('./pages/test-preguntas/test-preguntas').then((m) => m.TestPreguntasPage),
+    canActivate: [adminGuard],
   },
 ];
