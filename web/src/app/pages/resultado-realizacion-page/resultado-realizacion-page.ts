@@ -20,6 +20,9 @@ import { ResultadoRealizacion } from '../../shared/models/realizacion.model';
             <h1>Test entregado</h1>
           </div>
         </header>
+        @if (aviso(); as mensaje) {
+          <div class="alert alert-info" role="status">{{ mensaje }}</div>
+        }
         @if (resultado(); as r) {
           <div class="aula-superficie p-4 mb-3">
             <p class="h2 mb-1">
@@ -36,6 +39,9 @@ import { ResultadoRealizacion } from '../../shared/models/realizacion.model';
   `,
 })
 export class ResultadoRealizacionPage {
+  protected readonly aviso = computed(
+    () => (history.state as { aviso?: string } | null)?.aviso ?? null,
+  );
   protected readonly resultado = computed(
     () => (history.state as { resultado?: ResultadoRealizacion } | null)?.resultado ?? null,
   );
