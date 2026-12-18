@@ -28,6 +28,27 @@ export const routes: Routes = [
     data: { roles: ['ADMIN'] },
   },
   {
+    path: 'preguntas',
+    loadComponent: () =>
+      import('./pages/preguntas-page/preguntas-page').then((m) => m.PreguntasPage),
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
+  {
+    path: 'preguntas/nueva',
+    loadComponent: () =>
+      import('./pages/pregunta-form-page/pregunta-form-page').then((m) => m.PreguntaFormPage),
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
+  {
+    path: 'preguntas/:id/editar',
+    loadComponent: () =>
+      import('./pages/pregunta-form-page/pregunta-form-page').then((m) => m.PreguntaFormPage),
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
+  {
     path: 'tests',
     loadComponent: () => import('./pages/tests-page/tests-page').then((m) => m.TestsPage),
     canActivate: [authGuard],
@@ -61,7 +82,30 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: { roles: ['USER', 'ADMIN'] },
   },
-    {
+  {
+    path: 'catalogo',
+    loadComponent: () =>
+      import('./pages/catalogo-tests-page/catalogo-tests-page').then((m) => m.CatalogoTestsPage),
+    canActivate: [authGuard],
+    data: { roles: ['USER', 'ADMIN'] },
+  },
+  {
+    path: 'realizaciones/:id',
+    loadComponent: () =>
+      import('./pages/realizar-test-page/realizar-test-page').then((m) => m.RealizarTestPage),
+    canActivate: [authGuard],
+    data: { roles: ['USER', 'ADMIN'] },
+  },
+  {
+    path: 'realizaciones/:id/resultado',
+    loadComponent: () =>
+      import('./pages/resultado-realizacion-page/resultado-realizacion-page').then(
+        (m) => m.ResultadoRealizacionPage,
+      ),
+    canActivate: [authGuard],
+    data: { roles: ['USER', 'ADMIN'] },
+  },
+  {
     path: 'admin/tests/:id/preguntas',
     loadComponent: () =>
       import('./pages/test-preguntas/test-preguntas').then((m) => m.TestPreguntasPage),

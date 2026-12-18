@@ -1,0 +1,25 @@
+.dato {
+  min-width: 11rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #8a3a1f;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+.dato-cifra {
+  color: var(--aula-naranja);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.numero {
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--aula-crema);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

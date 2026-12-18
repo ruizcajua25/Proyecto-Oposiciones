@@ -61,7 +61,6 @@
 | T-23 | Entidades RealizacionTest y RespuestaRealizacion            | Marta    | Alta      | `api` `db`          | 3 h   | H1   |
 | T-24 | API: iniciar una realización                                | Marta    | Alta      | `api`               | 4 h   | H2   |
 | T-26 | Web: catálogo de tests y pantalla de realización            | Marta    | Alta      | `web`               | 6 h   | H2   |
-| T-28 | API de estadísticas del usuario                             | Marta    | Alta      | `api`               | 3,5 h | H3   |
 | T-29 | Web: estadísticas con librería de gráficos                  | Marta    | Alta      | `web`               | 5 h   | H3   |
 | T-30 | Datos de prueba para el perfil dev                          | Chema    | Media     | `db` `api`          | 3 h   | H2   |
 | T-31 | Verificación del perfil prod con PostgreSQL y admin inicial | Fran     | Alta      | `devops` `db`       | 3 h   | H3   |
@@ -85,12 +84,15 @@ _(vacío — máx. 2 por persona, 8 en total)_
 
 | ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
 | ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-25 | API: enviar respuestas y calcular resultado                 | Marta    | Alta      | `api`               | 5 h   | H2   |
-| T-27 | Resultado e historial de realizaciones (API + Web)          | Marta    | Alta      | `api` `web`         | 5 h   | H3   |
+| T-28 | API de estadísticas del usuario                             | Marta    | Alta      | `api`               | 3,5 h | H3   |
 
 ### Terminado
 
-_(vacío)_
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-25 | API: enviar respuestas y calcular resultado                 | Marta    | Alta      | `api`               | 5 h   | H2   |
+| T-27 | Resultado e historial de realizaciones (API + Web)          | Marta    | Alta      | `api` `web`         | 5 h   | H3   |
+
 
 ### Carga por persona
 
@@ -403,9 +405,9 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Descripción:** Endpoints con datos agregados del usuario: evolución de la nota por fecha, media por etiqueta y número de realizaciones por test.
 **Criterios de aceptación:**
 
-- [ ] Consultas agregadas en repositorio (no se cargan todas las realizaciones en memoria).
-- [ ] Solo cuenta realizaciones `FINALIZADA` del usuario autenticado.
-- [ ] Respuestas en DTO.
+- [x] Consultas agregadas en repositorio (no se cargan todas las realizaciones en memoria).
+- [x] Solo cuenta realizaciones `FINALIZADA` del usuario autenticado.
+- [x] Respuestas en DTO.
 
 #### T-29 · Web: estadísticas con librería de gráficos
 

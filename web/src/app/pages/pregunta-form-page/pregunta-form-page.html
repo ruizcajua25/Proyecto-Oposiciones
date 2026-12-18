@@ -1,0 +1,165 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">Administración / Preguntas</p>
+        <h1>{{ esEdicion() ? 'Editar pregunta' : 'Crear pregunta' }}</h1>
+      </div>
+      <a class="btn btn-aula-claro" routerLink="/preguntas">Volver al listado</a>
+    </header>
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando pregunta…
+      </div>
+    } @else if (errorCarga(); as mensaje) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>{{ mensaje }}</span>
+        @if (esEdicion()) {
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+            Reintentar
+          </button>
+        }
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <section class="aula-superficie p-4 mb-3" aria-labelledby="pregunta-titulo">
+          <h2 id="pregunta-titulo" class="h4 mb-3">Enunciado</h2>
+          <label for="pregunta-enunciado" class="form-label fw-semibold">Texto de la pregunta</label>
+          <textarea
+            id="pregunta-enunciado"
+            class="form-control"
+            rows="4"
+            maxlength="1000"
+            formControlName="enunciado"
+            [class.is-invalid]="form.controls.enunciado.invalid && form.controls.enunciado.touched"
+            aria-describedby="pregunta-enunciado-error"
+          ></textarea>
+          <div id="pregunta-enunciado-error" class="invalid-feedback" role="alert">
+            @if (form.controls.enunciado.touched && form.controls.enunciado.errors; as errores) {
+              @if (errores['required']) {
+                El enunciado es obligatorio.
+              } @else if (errores['maxlength']) {
+                El enunciado no puede superar los 1000 caracteres.
+              }
+            }
+          </div>
+        </section>
+
+        <section class="aula-superficie p-4 mb-3" aria-labelledby="respuestas-titulo">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+            <div>
+              <h2 id="respuestas-titulo" class="h4 mb-1">Respuestas</h2>
+              <p class="form-text mb-0">Añade entre 2 y 6 respuestas y marca una como correcta.</p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="respuestas.length >= 6"
+              (click)="agregarRespuesta()"
+            >
+              + Añadir respuesta
+            </button>
+          </div>
+
+          <div formArrayName="respuestas" class="d-grid gap-3">
+            @for (respuesta of respuestas.controls; track $index; let i = $index) {
+              <fieldset class="respuesta-fila p-3" [formGroupName]="i">
+                <legend class="visually-hidden">Respuesta {{ i + 1 }}</legend>
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md">
+                    <label [for]="'respuesta-texto-' + i" class="form-label fw-semibold">
+                      Respuesta {{ i + 1 }}
+                    </label>
+                    <input
+                      [id]="'respuesta-texto-' + i"
+                      type="text"
+                      class="form-control"
+                      maxlength="500"
+                      formControlName="texto"
+                      [class.is-invalid]="respuesta.controls.texto.invalid && respuesta.controls.texto.touched"
+                      [attr.aria-describedby]="'respuesta-error-' + i"
+                    />
+                    <div [id]="'respuesta-error-' + i" class="invalid-feedback" role="alert">
+                      @if (respuesta.controls.texto.touched && respuesta.controls.texto.errors; as errores) {
+                        @if (errores['required']) {
+                          El texto de la respuesta es obligatorio.
+                        } @else if (errores['maxlength']) {
+                          No puede superar los 500 caracteres.
+                        }
+                      }
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <label [for]="'respuesta-orden-' + i" class="form-label">Orden</label>
+                    <input
+                      [id]="'respuesta-orden-' + i"
+                      type="number"
+                      min="1"
+                      class="form-control"
+                      formControlName="orden"
+                      [class.is-invalid]="respuesta.controls.orden.invalid && respuesta.controls.orden.touched"
+                    />
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="form-check mb-2">
+                      <input
+                        [id]="'respuesta-correcta-' + i"
+                        type="checkbox"
+                        class="form-check-input"
+                        formControlName="correcta"
+                      />
+                      <label [for]="'respuesta-correcta-' + i" class="form-check-label">
+                        Correcta
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-auto">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-aula-eliminar"
+                      [attr.aria-label]="'Quitar respuesta ' + (i + 1)"
+                      (click)="quitarRespuesta(i)"
+                    >
+                      Quitar
+                    </button>
+                  </div>
+                </div>
+              </fieldset>
+            }
+          </div>
+
+          @if (respuestas.touched && respuestas.errors; as errores) {
+            <div class="text-danger small mt-3" role="alert">
+              @if (errores['minimoRespuestas']) {
+                Debe haber al menos 2 respuestas.
+              } @else if (errores['maximoRespuestas']) {
+                No puede haber más de 6 respuestas.
+              }
+              @if (errores['respuestaCorrecta']) {
+                Marca exactamente una respuesta como correcta.
+              }
+            </div>
+          }
+        </section>
+
+        @if (errorGeneral(); as mensaje) {
+          <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+        }
+
+        <div class="aula-superficie p-3 d-flex justify-content-end gap-2">
+          <a class="btn btn-aula-claro" routerLink="/preguntas">Cancelar</a>
+          <button type="submit" class="btn btn-aula" [disabled]="guardando()">
+            @if (guardando()) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+              Guardando…
+            } @else {
+              {{ esEdicion() ? 'Guardar cambios' : 'Crear pregunta' }}
+            }
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</main>

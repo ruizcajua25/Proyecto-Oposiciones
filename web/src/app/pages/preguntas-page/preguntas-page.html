@@ -1,0 +1,127 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">Administración / Contenidos</p>
+        <h1>Gestionar preguntas</h1>
+        <p>Administra el banco de preguntas y sus respuestas.</p>
+      </div>
+      <a class="btn btn-aula" routerLink="/preguntas/nueva">+ Crear pregunta</a>
+    </header>
+
+    @if (errorAccion(); as mensaje) {
+      <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+    }
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando preguntas…
+      </div>
+    } @else if (errorCarga(); as mensaje) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+          Reintentar
+        </button>
+      </div>
+    } @else if (vacio()) {
+      <p>Todavía no hay preguntas.</p>
+    } @else {
+      <div class="aula-superficie overflow-hidden">
+        <div class="table-responsive">
+          <table class="aula-tabla">
+            <caption class="visually-hidden">Listado de preguntas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Enunciado</th>
+                <th scope="col">Respuestas</th>
+                <th scope="col">Creada</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (pregunta of preguntas(); track pregunta.id) {
+                <tr>
+                  <td class="enunciado">{{ pregunta.enunciado }}</td>
+                  <td>{{ pregunta.respuestas.length }}</td>
+                  <td>{{ pregunta.fechaCreacion | date: 'd MMM yyyy' }}</td>
+                  <td>
+                    @if (confirmandoId() === pregunta.id) {
+                      <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="small" role="alert">¿Eliminar esta pregunta?</span>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-aula-peligro"
+                          [disabled]="borrandoId() === pregunta.id"
+                          (click)="borrar(pregunta)"
+                        >
+                          Confirmar
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-aula-claro"
+                          (click)="cancelarConfirmacion()"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    } @else {
+                      <div class="d-flex flex-wrap gap-2">
+                        <a
+                          class="btn btn-sm btn-aula-claro"
+                          [routerLink]="['/preguntas', pregunta.id, 'editar']"
+                          [attr.aria-label]="'Editar pregunta ' + pregunta.id"
+                        >
+                          Editar
+                        </a>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-aula-eliminar"
+                          [attr.aria-label]="'Eliminar pregunta ' + pregunta.id"
+                          (click)="pedirConfirmacion(pregunta)"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <nav
+          class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 border-top"
+          aria-label="Paginación de preguntas"
+        >
+          <span class="small" aria-live="polite">
+            Mostrando {{ desde() }}–{{ hasta() }} de {{ totalElementos() }} preguntas
+          </span>
+          <span class="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="!hayAnterior()"
+              (click)="cargar(pagina() - 1)"
+            >
+              ← Anterior
+            </button>
+            <span class="px-2 fw-semibold">
+              {{ totalPaginas() === 0 ? 0 : pagina() + 1 }} / {{ totalPaginas() }}
+            </span>
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="!haySiguiente()"
+              (click)="cargar(pagina() + 1)"
+            >
+              Siguiente →
+            </button>
+          </span>
+        </nav>
+      </div>
+    }
+  </div>
+</main>
