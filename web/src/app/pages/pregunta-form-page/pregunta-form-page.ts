@@ -41,7 +41,7 @@ function validarRespuestas(control: AbstractControl): ValidationErrors | null {
     errores['maximoRespuestas'] = true;
   }
   const correctas = respuestas.controls.filter((respuesta) => respuesta.controls.correcta.value).length;
-  if (correctas !== 1) {
+  if (correctas < 1) {
     errores['respuestaCorrecta'] = true;
   }
   return Object.keys(errores).length > 0 ? errores : null;
