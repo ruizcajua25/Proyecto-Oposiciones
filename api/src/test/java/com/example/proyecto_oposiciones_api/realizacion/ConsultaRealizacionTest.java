@@ -151,6 +151,25 @@ class ConsultaRealizacionTest {
         .andExpect(jsonPath("$.page.totalPages").value(2));
   }
 
+  /** T-52: «Tests realizados» cuenta solo las FINALIZADA; las EN_CURSO no suman. */
+  @Test
+  @WithMockUser(username = "anacon")
+  void historial_filtraPorEstado_yCuentaSoloLasFinalizadas() throws Exception {
+    finalizarComoAna();
+    mockMvc
+        .perform(get("/api/realizaciones").param("estado", "FINALIZADA").param("size", "1"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.page.totalElements").value(1))
+        .andExpect(jsonPath("$.content[0].estado").value("FINALIZADA"));
+    mockMvc
+        .perform(get("/api/realizaciones").param("estado", "EN_CURSO"))
+        .andExpect(jsonPath("$.page.totalElements").value(1))
+        .andExpect(jsonPath("$.content[0].estado").value("EN_CURSO"));
+    mockMvc
+        .perform(get("/api/realizaciones"))
+        .andExpect(jsonPath("$.page.totalElements").value(2));
+  }
+
   @Test
   @WithMockUser(username = "otrocon")
   void historialDeOtroUsuario_estaVacio() throws Exception {
