@@ -8,8 +8,11 @@ import { EtiquetaService } from '../../services/etiqueta.service';
 import { RealizacionService } from '../../services/realizacion.service';
 import { TestService } from '../../services/test.service';
 import { Etiqueta } from '../../shared/models/etiqueta.model';
-import { Test, TestEstado } from '../../shared/models/test.model';
+import { FiltroTests, Test, TestEstado } from '../../shared/models/test.model';
 import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
+import { catchError, filter, of, Subject, switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { textoDeBusqueda } from '../../shared/utils/busqueda-dinamica';
 
 export const TAMANO_PAGINA = 10;
 
@@ -41,6 +44,11 @@ export class TestsPage implements OnInit {
     estado: new FormControl<'todos' | 'activos' | 'inactivos'>('todos', { nonNullable: true }),
   });
 
+    /** Cada carga pasa por aquí: `switchMap` descarta la respuesta de la petición anterior. */
+  private readonly peticiones = new Subject<FiltroTests>();
+  /** Último texto (recortado) con el que se consultó, para no repetir la misma petición. */
+  private textoAplicado = '';
+
   protected readonly tamanoPagina = TAMANO_PAGINA;
   protected readonly tests = signal<Test[]>([]);
   protected readonly etiquetas = signal<Etiqueta[]>([]);
@@ -64,6 +72,40 @@ export class TestsPage implements OnInit {
   protected readonly haySiguiente = computed(() => this.pagina() + 1 < this.totalPaginas());
   protected readonly desde = computed(() => this.pagina() * TAMANO_PAGINA + 1);
   protected readonly hasta = computed(() => this.pagina() * TAMANO_PAGINA + this.tests().length);
+
+constructor() {
+    this.peticiones
+      .pipe(
+        switchMap((filtro) =>
+          this.testService.listar(filtro).pipe(
+            catchError((error: unknown) => {
+              this.errorCarga.set(mensajeErrorHttp(error));
+              this.cargando.set(false);
+              return of(null);
+            }),
+          ),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((respuesta) => {
+        if (!respuesta) {
+          return;
+        }
+        this.tests.set(respuesta.content);
+        this.pagina.set(respuesta.page.number);
+        this.totalPaginas.set(respuesta.page.totalPages);
+        this.totalElementos.set(respuesta.page.totalElements);
+        this.cargando.set(false);
+      });
+
+    // Búsqueda dinámica. Si Enter o «Limpiar» ya cargaron este texto, no se vuelve a pedir.
+    textoDeBusqueda(this.filtros.controls.nombre)
+      .pipe(
+        filter((texto) => texto !== this.textoAplicado),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.buscar());
+  }
 
   ngOnInit(): void {
     // Un fallo al cargar etiquetas o el recuento solo deja sin opciones el filtro o el resumen.
