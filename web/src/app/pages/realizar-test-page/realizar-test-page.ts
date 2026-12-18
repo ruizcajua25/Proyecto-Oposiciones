@@ -136,7 +136,7 @@ export class RealizarTestPage implements OnInit {
     this.servicio.finalizar(realizacion.id, cuerpo).subscribe({
       next: (resultado) => {
         this.enviando.set(false);
-        this.router.navigate(['/realizaciones', resultado.id, 'resultado'], { state: { resultado } });
+        this.router.navigate(['/realizaciones', resultado.id, 'resultado']);
       },
       error: (error: unknown) => {
         this.enviando.set(false);
@@ -152,12 +152,12 @@ export class RealizarTestPage implements OnInit {
     }
     const preguntas = [...realizacion.preguntas]
       .sort((a, b) => a.orden - b.orden)
-      .map((p) => ({ ...p, respuestas: [...p.respuestas].sort((a, b) => a.orden - b.orden) }));
+      .map((p) => ({ ...p, opciones: [...p.opciones].sort((a, b) => a.orden - b.orden) }));
 
     for (const p of preguntas) {
       if (p.multiple) {
         const grupo = new FormGroup<Record<string, FormControl<boolean>>>({});
-        for (const r of p.respuestas) {
+        for (const r of p.opciones) {
           grupo.addControl(this.clavePregunta(r.id), new FormControl(false, { nonNullable: true }));
         }
         this.form.addControl(this.clave(p.id), grupo);
@@ -181,7 +181,7 @@ export class RealizarTestPage implements OnInit {
     }
     if (p.multiple) {
       const marcadas = control.value as Record<string, boolean>;
-      return p.respuestas.filter((r) => marcadas[this.clavePregunta(r.id)]).map((r) => r.id);
+      return p.opciones.filter((r) => marcadas[this.clavePregunta(r.id)]).map((r) => r.id);
     }
     const elegida = control.value as number | null;
     return elegida === null ? [] : [elegida];

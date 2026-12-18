@@ -37,8 +37,8 @@ export interface PreguntaRealizacion {
   enunciado: string;
   orden: number;
   puntuacion: number;
-  multiple?: boolean;
-  respuestas: OpcionRespuesta[];
+  multiple: boolean;
+  opciones: OpcionRespuesta[];
 }
 
 /** POST /api/tests/{id}/realizaciones (T-24). TODO (T-26): confirmar los nombres con el DTO real. */

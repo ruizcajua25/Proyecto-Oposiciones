@@ -50,7 +50,7 @@
                 <legend class="h3 mb-4">{{ p.enunciado }}</legend>
                 @if (p.multiple) {
                   <div [formGroupName]="clave(p.id)" class="d-grid gap-2">
-                    @for (o of p.respuestas; track o.id; let i = $index) {
+                    @for (o of p.opciones; track o.id; let i = $index) {
                       <label class="opcion">
                         <input type="checkbox" class="visually-hidden" [formControlName]="clavePregunta(o.id)" />
                         <span class="letra" aria-hidden="true">{{ letra(i) }}</span>
@@ -60,7 +60,7 @@
                   </div>
                 } @else {
                   <div class="d-grid gap-2">
-                    @for (o of p.respuestas; track o.id; let i = $index) {
+                    @for (o of p.opciones; track o.id; let i = $index) {
                       <label class="opcion">
                         <input type="radio" class="visually-hidden" [formControlName]="clave(p.id)" [value]="o.id" />
                         <span class="letra" aria-hidden="true">{{ letra(i) }}</span>
