@@ -12,4 +12,5 @@ export class EstadisticaService {
   obtener(): Observable<Estadisticas> {
     return this.http.get<Estadisticas>(`${environment.apiUrl}/estadisticas`);
   }
+
 }

@@ -3,7 +3,14 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Pagina } from '../shared/models/pagina.model';
-import { FiltroTests, Test, TestDetalle, TestEstado, TestRequest } from '../shared/models/test.model';
+import { 
+  FiltroTests, 
+  Test, 
+  TestDetalle, 
+  TestEstado, 
+  TestRequest, 
+  EstadisticasPorTest 
+} from '../shared/models/test.model';
 
 @Service()
 export class TestService {
@@ -45,5 +52,9 @@ export class TestService {
   /** Borrado lógico: el test queda inactivo y deja de verse para los USER. */
   eliminar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+  estadisticasPorTest(): Observable<EstadisticasPorTest[]> {
+    return this.http.get<EstadisticasPorTest[]>(`${environment.apiUrl}/estadisticas/por-test`);
   }
 }
