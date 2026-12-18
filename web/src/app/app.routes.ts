@@ -112,9 +112,7 @@ export const routes: Routes = [
   {
     path: 'realizaciones/:id/resultado',
     loadComponent: () =>
-      import('./pages/resultado-realizacion-page/resultado-realizacion-page').then(
-        (m) => m.ResultadoRealizacionPage,
-      ),
+      import('./pages/resultado-page/resultado-page').then((m) => m.ResultadoPage),
     canActivate: [authGuard],
     data: { roles: ['USER', 'ADMIN'] },
   },

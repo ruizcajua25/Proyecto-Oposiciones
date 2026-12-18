@@ -14,7 +14,10 @@
           </p>
         }
       </div>
-      <a class="btn btn-aula-claro" routerLink="/historial">Volver al historial</a>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-aula-claro" routerLink="/catalogo">Volver al catálogo</a>
+        <a class="btn btn-aula-claro" routerLink="/historial">Volver al historial</a>
+      </div>
     </header>
 
     @if (cargando()) {
