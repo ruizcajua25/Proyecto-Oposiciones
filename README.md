@@ -14,4 +14,178 @@ Contenido: 8 etiquetas, 15 preguntas (con varias de respuesta múltiple), 6 test
 
 Los datos se recrean en cada arranque. Los tests de integración los desactivan (`app.datos-prueba.contenido=false`).
 
-> La guía completa de arranque y entornos llegará con la tarjeta T-33.
+Aplicación web full-stack para la gestión y realización de tests de oposiciones, compuesta por una API REST en **Spring Boot** (`/api`) y un cliente web en **Angular** (`/web`).
+
+- **Diseño en Figma:** [Proyecto Oposiciones — Figma](https://www.figma.com/design/DL77Ua2Towsnms8tKqFq73/Proyecto-Oposiciones?node-id=0-1&p=f&t=gaM8VCh00oxBmqEs-0)
+- **Librería de gráficos:** *Pendiente de instalar* — Actualmente la interfaz utiliza **Bootstrap 5.3.8** y **ng-bootstrap 21.0.0** para componentes y estilos. *(<!-- TODO: añadir nombre y versión de la librería de gráficos cuando se instale en web/package.json -->)*
+
+---
+
+## 1. Requisitos previos
+
+Asegúrate de tener instaladas las siguientes herramientas antes de arrancar el proyecto:
+
+| Herramienta | Versión / Notas |
+| --- | --- |
+| **Java (JDK)** | Versión configurada en `api/pom.xml` (21 recomendada) |
+| **Maven** | Incluido mediante el wrapper (`./mvnw` o `mvnw.cmd`) |
+| **Node.js** | Versión LTS compatible con Angular 22 |
+| **npm** | `11.19.0` (indicado en `packageManager` de `web/package.json`) |
+| **Angular CLI** | `^22.2.2` (se instala con `npm install` dentro de `/web`) |
+| **Git** | Para clonar y gestionar ramas |
+
+---
+
+## 2. Estructura del repositorio
+
+```text
+Proyecto-Oposiciones/
+├── api/                          # Backend REST en Spring Boot
+│   ├── src/main/java/.../
+│   │   ├── common/error/         # Excepciones de dominio y GlobalExceptionHandler (ProblemDetail RFC 7807)
+│   │   ├── config/               # Configuraciones generales de Spring
+│   │   ├── etiqueta/             # Gestión de etiquetas de tests
+│   │   ├── health/               # Endpoint de comprobación de estado
+│   │   ├── pregunta/             # Dominio, DTOs, repositorio, servicio y controlador CRUD de preguntas/respuestas
+│   │   ├── realizacion/          # Registro y corrección de realizaciones de tests
+│   │   ├── security/             # Configuración de Spring Security y JWT
+│   │   ├── test/                 # Gestión de tests y relación TestPregunta
+│   │   └── usuario/              # Entidad Usuario, roles y repositorio
+│   ├── src/main/resources/       # application*.properties / yml y datos iniciales
+│   ├── src/test/java/.../        # Tests de integración (MockMvc)
+│   └── pom.xml                   # Dependencias Maven del backend
+├── web/                          # Frontend en Angular 22 (componentes standalone)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── core/             # Servicios singleton, guards, interceptores y modelos
+│   │   │   ├── shared/           # Componentes, pipes y utilidades reutilizables
+│   │   │   ├── components/       # Componentes de layout/navegación (p. ej. menú por rol)
+│   │   │   ├── pages/            # Vistas principales (login, registro, etiquetas, preguntas, etc.)
+│   │   │   ├── app.config.ts     # Proveedores e interceptores globales
+│   │   │   └── app.routes.ts     # Definición de rutas y guards
+│   │   └── environments/         # environment.ts (dev) y environment.prod.ts (prod)
+│   ├── angular.json              # Configuración de build y fileReplacements
+│   └── package.json              # Dependencias y scripts npm
+└── README.md
+```
+
+---
+
+## 3. Arranque en desarrollo (`dev`)
+
+### 3.1. Backend (`/api`)
+
+Desde la raíz del repositorio:
+
+```bash
+cd api
+```
+
+- **Linux / macOS:**
+  ```bash
+  ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+  ```
+- **Windows (PowerShell / CMD):**
+  ```powershell
+  .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev
+  ```
+
+La API quedará disponible por defecto en `http://localhost:8080`.
+
+### 3.2. Frontend (`/web`)
+
+En otra terminal, desde la raíz del repositorio:
+
+```bash
+cd web
+npm install
+npm start
+```
+
+El servidor de desarrollo de Angular (`ng serve`) arrancará en `http://localhost:4200` usando la configuración de `src/environments/environment.ts`.
+
+---
+
+## 4. Arranque y compilación en producción (`prod`)
+
+### 4.1. Backend (`/api`)
+
+1. Configura las variables de entorno requeridas (ver sección 5).
+2. Empaqueta y ejecuta con el perfil `prod`:
+
+```bash
+cd api
+./mvnw clean package -DskipTests
+java -jar target/*.jar --spring.profiles.active=prod
+```
+
+*(En Windows usa `.\mvnw.cmd clean package -DskipTests`).*
+
+### 4.2. Frontend (`/web`)
+
+Al compilar en producción, Angular aplica el `fileReplacements` definido en `angular.json` para sustituir `environment.ts` por `environment.prod.ts`:
+
+```bash
+cd web
+npm ci
+npm run build
+```
+
+Los archivos estáticos optimizados se generarán en `web/dist/` listos para servirse desde tu servidor web (Nginx, Apache, etc.).
+
+---
+
+## 5. Variables de entorno
+
+> **Importante:** Nunca subas contraseñas ni claves JWT reales al repositorio. En producción, define estas variables en el entorno de ejecución o en un archivo `.env` ignorado por Git.
+
+| Variable | Entorno | Descripción | Ejemplo |
+| --- | --- | --- | --- |
+| `SPRING_PROFILES_ACTIVE` | `dev` / `prod` | Perfil activo de Spring Boot | `dev` |
+| `SPRING_DATASOURCE_URL` | `prod` | URL JDBC de conexión a la base de datos | `jdbc:postgresql://localhost:5432/oposiciones` |
+| `SPRING_DATASOURCE_USERNAME` | `prod` | Usuario de la base de datos | `oposiciones_user` |
+| `SPRING_DATASOURCE_PASSWORD` | `prod` | Contraseña de la base de datos | `********` |
+| `JWT_SECRET` | `prod` | Clave secreta para firmar/validar tokens JWT | `<clave-larga-aleatoria>` |
+| `CORS_ALLOWED_ORIGINS` | `prod` | Orígenes permitidos para peticiones del frontend | `https://tu-dominio.com` |
+
+*(Si algún nombre difiere en `api/src/main/resources/application-prod.properties`, ajústalo aquí para que coincida literalmente).*
+
+En el frontend (`/web`), la URL base de la API se configura en:
+- **Desarrollo:** `web/src/environments/environment.ts` (`apiUrl`)
+- **Producción:** `web/src/environments/environment.prod.ts` (`apiUrl`)
+
+---
+
+## 6. Usuarios de prueba (entorno `dev`)
+
+En el perfil de desarrollo se utilizan los siguientes usuarios de prueba para verificar los distintos roles:
+
+| Rol | Usuario (`username`) | Contraseña | Acceso |
+| --- | --- | --- | --- |
+| `ADMIN` | `admin` | *(definida en la carga inicial de `dev`)* | Gestión completa (etiquetas, preguntas, tests, etc.) |
+| `USER` | `user` | *(definida en la carga inicial de `dev`)* | Realización de tests y consulta de resultados |
+
+*(Nota: verifica y actualiza aquí las credenciales exactas creadas en tu clase `DataInitializer` / `data.sql` de `api/src/main/resources/`).*
+
+---
+
+## 7. Ejecutar los tests
+
+- **Backend (`/api`):**
+  ```bash
+  cd api
+  ./mvnw test
+  ```
+- **Frontend (`/web`, usando Vitest):**
+  ```bash
+  cd web
+  npm test
+  ```
+
+---
+
+## 8. Solución de problemas frecuentes
+
+- **Puerto `8080` o `4200` ocupado:** Cierra el proceso que lo esté utilizando o cambia el puerto (`--server.port=8081` en Spring Boot o `ng serve --port 4201` en Angular).
+- **Error de CORS en el navegador:** Comprueba que el origen del frontend (`http://localhost:4200`) está permitido en la configuración de CORS del backend.
+- **Error `401 Unauthorized` o `403 Forbidden`:** Asegúrate de haber iniciado sesión con un usuario cuyo rol (`ADMIN` / `USER`) tenga permisos sobre la ruta solicitada y de que el token JWT se envía en la cabecera `Authorization: Bearer <token>`.
