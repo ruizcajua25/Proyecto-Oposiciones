@@ -107,7 +107,9 @@
         </div>
         <span class="inicio-contador">{{ catalogo().length }} tests disponibles</span>
       </div>
-
+      @if (errorIniciar()) {
+        <div class="alert alert-danger" role="alert">{{ errorIniciar() }}</div>
+      }
       @if (error()) {
         <div class="alert alert-danger" role="alert">No se han podido cargar los tests.</div>
       } @else if (!cargando() && catalogo().length === 0) {
@@ -128,9 +130,16 @@
                 <hr />
                 <div>
                   <span>Test de práctica</span>
-                  <a class="btn" [class.btn-aula]="i === 0" [class.btn-aula-claro]="i !== 0" routerLink="/catalogo">
-                    Ver tests →
-                  </a>
+                  <button
+                    type="button"
+                    class="btn"
+                    [class.btn-aula]="i === 0"
+                    [class.btn-aula-claro]="i !== 0"
+                    [disabled]="iniciando() !== null"
+                    (click)="empezar(test)"
+                  >
+                    {{ iniciando() === test.id ? 'Iniciando…' : 'Empezar →' }}
+                  </button>
                 </div>
               </div>
             </article>
