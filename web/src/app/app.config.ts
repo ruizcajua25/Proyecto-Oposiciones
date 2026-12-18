@@ -21,5 +21,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()), // el id de la ruta llega como input()
     provideHttpClient(withInterceptors([authInterceptor])), // añade el JWT y cierra sesión en 401
     importProvidersFrom(NgbModule),
+    importProvidersFrom(NgbModule),
   ],
 };

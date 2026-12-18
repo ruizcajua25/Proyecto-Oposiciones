@@ -1,6 +1,7 @@
 package com.example.proyecto_oposiciones_api.realizacion.controller;
 
 import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse;
+import com.example.proyecto_oposiciones_api.realizacion.service.RealizacionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,7 +30,7 @@ public class TestRealizacionController {
   @PreAuthorize("isAuthenticated()")
   public ResponseEntity<IniciarRealizacionResponse> iniciar(
       @PathVariable Long id, Authentication authentication) {
-    InicioRealizacion inicio = realizacionService.iniciar(id, authentication.getName());
+    RealizacionService.InicioRealizacion inicio = realizacionService.iniciar(id, authentication.getName());
     HttpStatus status = inicio.creada() ? HttpStatus.CREATED : HttpStatus.OK;
     return ResponseEntity.status(status).body(inicio.realizacion());
   }
