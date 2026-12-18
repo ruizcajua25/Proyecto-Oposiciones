@@ -9,9 +9,12 @@ public record PreguntaResponse(
         Long id,
         String enunciado,
         Instant fechaCreacion,
-        List<RespuestaResponse> respuestas
+        List<RespuestaResponse> respuestas,
+        long numeroTests,
+        List<TestAsociadoResponse> tests
 ) {
-    public static PreguntaResponse from(Pregunta pregunta) {
+    /** {@code tests}: tests en los que está asociada la pregunta (solo informativo). */
+    public static PreguntaResponse from(Pregunta pregunta, List<TestAsociadoResponse> tests) {
         List<RespuestaResponse> respuestasDto = pregunta.getRespuestas() == null
                 ? List.of()
                 : pregunta.getRespuestas().stream()
@@ -22,7 +25,9 @@ public record PreguntaResponse(
                 pregunta.getId(),
                 pregunta.getEnunciado(),
                 pregunta.getFechaCreacion(),
-                respuestasDto
+                respuestasDto,
+                tests.size(),
+                tests
         );
     }
 }

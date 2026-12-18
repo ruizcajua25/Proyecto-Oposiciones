@@ -5,11 +5,19 @@ export interface RespuestaResponse {
   orden: number;
 }
 
+/** Test en el que está asociada una pregunta (solo informativo). */
+export interface TestAsociado {
+  id: number;
+  nombre: string;
+}
+
 export interface PreguntaResponse {
   id: number;
   enunciado: string;
   fechaCreacion: string;
   respuestas: RespuestaResponse[];
+  numeroTests: number;
+  tests: TestAsociado[];
 }
 
 export interface RespuestaRequest {

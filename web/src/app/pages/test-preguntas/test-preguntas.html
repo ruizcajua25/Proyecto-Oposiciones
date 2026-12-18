@@ -74,7 +74,22 @@
                 <ul class="list-unstyled mb-0 resultados">
                   @for (pregunta of disponibles(); track pregunta.id) {
                     <li class="d-flex justify-content-between align-items-center gap-2 py-2">
-                      <span>{{ pregunta.enunciado }}</span>
+                      <span>
+                        {{ pregunta.enunciado }}
+                        <small class="d-block text-secondary" data-testid="num-tests">
+                          @switch (pregunta.numeroTests) {
+                            @case (0) {
+                              No está en ningún test
+                            }
+                            @case (1) {
+                              Está en 1 test
+                            }
+                            @default {
+                              Está en {{ pregunta.numeroTests }} tests
+                            }
+                          }
+                        </small>
+                      </span>
                       <button
                         type="button"
                         class="btn btn-sm btn-aula"

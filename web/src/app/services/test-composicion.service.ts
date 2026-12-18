@@ -1,23 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { PageResponse, PreguntaResponse } from '../core/models/pregunta.model/pregunta.model';
 import {
   PreguntaBanco,
   PreguntaComposicionRequest,
   TestComposicion,
 } from '../shared/models/test-composicion.model';
-
-const PREGUNTAS_MOCK: PreguntaBanco[] = [
-  '¿Cuál es la forma política del Estado español?',
-  '¿En qué año se aprobó la Constitución Española vigente?',
-  '¿Quién designa al Defensor del Pueblo?',
-  '¿Cuántos miembros componen el Tribunal Constitucional?',
-  '¿Cuál es la duración del mandato del Congreso de los Diputados?',
-  '¿A quién corresponde la soberanía nacional?',
-  '¿Qué título de la Constitución regula la Corona?',
-  '¿Qué órgano ejerce la potestad legislativa del Estado?',
-].map((enunciado, i) => ({ id: i + 1, enunciado }));
 
 @Service()
 export class TestComposicionService {
@@ -31,9 +21,17 @@ export class TestComposicionService {
     return this.http.put<TestComposicion>(this.url(testId), preguntas);
   }
 
-  // TODO (T-19): conectar con GET /api/preguntas cuando T-21 esté fusionada
+  /** Banco de preguntas, cada una con el número de tests en que ya está asociada. */
   listarPreguntasDisponibles(): Observable<PreguntaBanco[]> {
-    return of(PREGUNTAS_MOCK);
+    return this.http
+      .get<PageResponse<PreguntaResponse>>(`${environment.apiUrl}/preguntas`, {
+        params: { page: 0, size: 1000, sort: 'id' },
+      })
+      .pipe(
+        map((pagina) =>
+          pagina.content.map(({ id, enunciado, numeroTests }) => ({ id, enunciado, numeroTests })),
+        ),
+      );
   }
 
   private url(testId: number): string {

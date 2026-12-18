@@ -204,8 +204,24 @@ class PreguntaIntegracionTest {
                 .andExpect(jsonPath("$.content[0].respuestas.length()").value(2))
                 .andExpect(jsonPath("$.totalElements").value(3));
 
-        // página + recuento + respuestas
-        assertThat(estadisticas.getPrepareStatementCount()).isLessThanOrEqualTo(3);
+        // página + recuento + respuestas + tests asociados
+        assertThat(estadisticas.getPrepareStatementCount()).isLessThanOrEqualTo(4);
+    }
+
+    @org.junit.jupiter.api.Test
+    void listarIndicaEnCuantosTestsEstaCadaPregunta() throws Exception {
+        Pregunta libre = guardarPregunta("Zzasoc libre");
+        Pregunta usada = guardarPregunta("Zzasoc usada");
+        guardarTestCon(usada);
+        limpiar();
+
+        mockMvc.perform(get(URL).param("texto", "zzasoc").param("sort", "id"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(libre.getId()))
+                .andExpect(jsonPath("$.content[0].numeroTests").value(0))
+                .andExpect(jsonPath("$.content[0].tests.length()").value(0))
+                .andExpect(jsonPath("$.content[1].numeroTests").value(1))
+                .andExpect(jsonPath("$.content[1].tests[0].nombre").value("Test de prueba"));
     }
 
     // ---------- Utilidades ----------
