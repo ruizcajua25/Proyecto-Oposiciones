@@ -1,0 +1,84 @@
+.kpi {
+  padding: 1.25rem 1.5rem;
+}
+.kpi p {
+  margin: 0;
+}
+.kpi-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.kpi-cifra {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0.35rem 0 !important;
+}
+.kpi-detalle {
+  color: #71483c;
+}
+
+.grafico {
+  padding: 1.5rem;
+}
+.grafico-titulo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+}
+.grafico-subtitulo {
+  color: #71483c;
+  margin: 0.25rem 0 1rem;
+}
+.grafico-vacio {
+  color: #71483c;
+  margin: 0;
+}
+
+/* El lienzo necesita un contenedor relativo con alto propio para redimensionarse (Chart.js). */
+.lienzo {
+  position: relative;
+  width: 100%;
+}
+.lienzo-linea {
+  height: 280px;
+}
+.lienzo-apilado {
+  position: relative;
+  height: 22px;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-weight: 600;
+}
+.leyenda-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 0.4rem;
+}
+
+.vacio-texto {
+  max-width: 34rem;
+  color: #71483c;
+}
+
+@media (max-width: 575.98px) {
+  .grafico {
+    padding: 1rem;
+  }
+  .lienzo-linea {
+    height: 240px;
+  }
+  .kpi-cifra {
+    font-size: 2rem;
+  }
+}
