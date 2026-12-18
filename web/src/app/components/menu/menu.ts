@@ -25,7 +25,7 @@ const SECCIONES: Record<Rol, Seccion[]> = {
       opciones: [
         { texto: 'Inicio', ruta: '/', icono: 'home', roles: ['USER'], exacta: true },
         { texto: 'Catálogo de tests', ruta: '/catalogo', icono: 'book', roles: ['USER'] },
-        { texto: 'Tests de práctica', ruta: '/tests', icono: 'test', roles: ['USER'] },
+        { texto: 'Estadísticas', ruta: '/estadisticas', icono: 'chart', roles: ['USER'] },
         { texto: 'Mi progreso', ruta: '/historial', icono: 'chart', roles: ['USER'] },
       ],
     },
