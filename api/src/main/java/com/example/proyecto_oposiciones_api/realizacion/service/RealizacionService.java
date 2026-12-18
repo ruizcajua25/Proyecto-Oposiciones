@@ -155,10 +155,14 @@ public class RealizacionService {
 
   /** Historial del usuario autenticado, paginado. */
   @Transactional(readOnly = true)
-  public Page<RealizacionResumenResponse> historial(String username, Pageable pageable) {
-    return realizacionRepository
-            .findByUsuarioUsernameIgnoreCase(username, pageable)
-            .map(RealizacionResumenResponse::de);
+  public Page<RealizacionResumenResponse> historial(
+      String username, EstadoRealizacion estado, Pageable pageable) {
+    Page<RealizacionTest> pagina =
+        estado == null
+            ? realizacionRepository.findByUsuarioUsernameIgnoreCase(username, pageable)
+            : realizacionRepository.findByUsuarioUsernameIgnoreCaseAndEstado(
+                username, estado, pageable);
+    return pagina.map(RealizacionResumenResponse::de);
   }
 
   /**
