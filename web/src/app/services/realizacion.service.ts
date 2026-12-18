@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Pagina } from '../shared/models/pagina.model';
 import {
@@ -19,12 +19,34 @@ export class RealizacionService {
 
   /** Crea una realización EN_CURSO o devuelve la que ya tenga el usuario (RN-10). 409 si el test está inactivo o vacío. */
   iniciar(testId: number): Observable<RealizacionIniciada> {
-    return this.http.post<RealizacionIniciada>(`${environment.apiUrl}/tests/${testId}/realizaciones`, {});
+    return this.http
+      .post<RespuestaInicioApi>(`${environment.apiUrl}/tests/${testId}/realizaciones`, {})
+      .pipe(map((respuesta) => this.adaptarInicio(respuesta)));
   }
 
-  /** TODO (T-26): este GET no existe aún en la API; solo se usa si se recarga sin el estado del router. */
+  /** Recupera una realización EN_CURSO propia para reanudarla tras una recarga (RN-11). */
   obtener(id: number): Observable<RealizacionIniciada> {
-    return this.http.get<RealizacionIniciada>(`${environment.apiUrl}/realizaciones/${id}`);
+    return this.http
+      .get<RespuestaInicioApi>(`${environment.apiUrl}/realizaciones/${id}/en-curso`)
+      .pipe(map((respuesta) => this.adaptarInicio(respuesta)));
+  }
+
+  private adaptarInicio(respuesta: RespuestaInicioApi): RealizacionIniciada {
+    return {
+      id: respuesta.id,
+      testId: respuesta.testId,
+      testNombre: respuesta.testNombre,
+      estado: respuesta.estado,
+      fechaInicio: respuesta.fechaInicio,
+      preguntas: respuesta.preguntas.map((pregunta) => ({
+        id: pregunta.id,
+        enunciado: pregunta.enunciado,
+        orden: pregunta.orden,
+        puntuacion: pregunta.puntuacion,
+        multiple: pregunta.multiple,
+        respuestas: pregunta.opciones,
+      })),
+    };
   }
 
   finalizar(id: number, cuerpo: FinalizarRealizacionRequest): Observable<ResultadoRealizacion> {
@@ -57,4 +79,22 @@ export class RealizacionService {
   resultado(id: number): Observable<ResultadoRealizacion> {
     return this.http.get<ResultadoRealizacion>(`${environment.apiUrl}/realizaciones/${id}`);
   }
+}
+/** Contrato de inicio/recuperación del API; se adapta al modelo usado por la pantalla. */
+interface RespuestaInicioApi {
+  id: number;
+  testId: number;
+  testNombre: string;
+  testDescripcion: string | null;
+  estado: 'EN_CURSO' | 'FINALIZADA';
+  fechaInicio: string;
+  puntuacionMaxima: number;
+  preguntas: {
+    id: number;
+    enunciado: string;
+    orden: number;
+    puntuacion: number;
+    multiple: boolean;
+    opciones: { id: number; texto: string; orden: number }[];
+  }[];
 }

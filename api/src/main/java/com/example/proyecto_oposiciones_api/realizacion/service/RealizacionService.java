@@ -39,7 +39,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class RealizacionService {
-
   private final RealizacionTestRepository realizacionRepository;
   private final TestPreguntaRepository testPreguntaRepository;
   private final RespuestaRepository respuestaRepository;
@@ -47,11 +46,11 @@ public class RealizacionService {
   private final UsuarioRepository usuarioRepository;
 
   public RealizacionService(
-      RealizacionTestRepository realizacionRepository,
-      TestPreguntaRepository testPreguntaRepository,
-      RespuestaRepository respuestaRepository,
-      TestRepository testRepository,
-      UsuarioRepository usuarioRepository) {
+          RealizacionTestRepository realizacionRepository,
+          TestPreguntaRepository testPreguntaRepository,
+          RespuestaRepository respuestaRepository,
+          TestRepository testRepository,
+          UsuarioRepository usuarioRepository) {
     this.realizacionRepository = realizacionRepository;
     this.testPreguntaRepository = testPreguntaRepository;
     this.respuestaRepository = respuestaRepository;
@@ -70,40 +69,62 @@ public class RealizacionService {
   @Transactional
   public InicioRealizacion iniciar(Long testId, String username) {
     Test test =
-        testRepository.findById(testId).orElseThrow(() -> new NotFoundException("Test", testId));
+            testRepository.findById(testId).orElseThrow(() -> new NotFoundException("Test", testId));
     if (!test.isActivo()) {
       throw new ConflictException("El test " + testId + " está inactivo y no se puede realizar");
     }
     List<TestPregunta> preguntasTest =
-        testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(testId);
+            testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(testId);
     if (preguntasTest.isEmpty()) {
       throw new ConflictException("El test " + testId + " no tiene preguntas");
     }
 
     Usuario usuario =
-        usuarioRepository
-            .findByUsernameIgnoreCase(username)
-            .orElseThrow(() -> new NotFoundException("Usuario " + username + " no encontrado"));
+            usuarioRepository
+                    .findByUsernameIgnoreCase(username)
+                    .orElseThrow(() -> new NotFoundException("Usuario " + username + " no encontrado"));
 
     Optional<RealizacionTest> enCurso =
-        realizacionRepository.findByUsuarioIdAndTestIdAndEstado(
-            usuario.getId(), testId, EstadoRealizacion.EN_CURSO);
+            realizacionRepository.findByUsuarioIdAndTestIdAndEstado(
+                    usuario.getId(), testId, EstadoRealizacion.EN_CURSO);
     boolean creada = enCurso.isEmpty();
     RealizacionTest realizacion =
-        enCurso.orElseGet(() -> realizacionRepository.save(new RealizacionTest(usuario, test)));
+            enCurso.orElseGet(() -> realizacionRepository.save(new RealizacionTest(usuario, test)));
 
     return new InicioRealizacion(aRespuestaInicio(realizacion, test, preguntasTest), creada);
   }
 
+  /**
+   * Recupera una realización propia que sigue EN_CURSO para reanudarla tras una recarga.
+   * Reutiliza el contrato seguro de inicio: nunca incluye si una opción es correcta (RN-11).
+   */
+  @Transactional(readOnly = true)
+  public IniciarRealizacionResponse obtenerEnCurso(Long id, String username) {
+    RealizacionTest realizacion =
+            realizacionRepository.findByIdAndUsuarioUsernameIgnoreCase(id, username)
+                    .orElseThrow(() -> new NotFoundException("Realización", id));
+    if (realizacion.getEstado() != EstadoRealizacion.EN_CURSO) {
+      throw new ConflictException("La realización " + id + " ya no está en curso");
+    }
+    Test test = realizacion.getTest();
+    List<TestPregunta> preguntasTest =
+            testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(test.getId());
+    return aRespuestaInicio(realizacion, test, preguntasTest);
+  }
+
   /** Construye el DTO sin el campo "correcta" (RN-11): las opciones solo llevan id, texto y orden. */
   private IniciarRealizacionResponse aRespuestaInicio(
-      RealizacionTest realizacion, Test test, List<TestPregunta> preguntasTest) {
+          RealizacionTest realizacion, Test test, List<TestPregunta> preguntasTest) {
     List<Long> preguntaIds = preguntasTest.stream().map(tp -> tp.getPregunta().getId()).toList();
     Map<Long, List<OpcionRealizacion>> opcionesPorPregunta = new HashMap<>();
+    Map<Long, Integer> correctasPorPregunta = new HashMap<>();
     for (Respuesta r : respuestaRepository.findByPreguntaIds(preguntaIds)) {
       opcionesPorPregunta
-          .computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>())
-          .add(new OpcionRealizacion(r.getId(), r.getTexto(), r.getOrden()));
+              .computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>())
+              .add(new OpcionRealizacion(r.getId(), r.getTexto(), r.getOrden()));
+      if (r.isCorrecta()) {
+        correctasPorPregunta.merge(r.getPregunta().getId(), 1, Integer::sum);
+      }
     }
 
     BigDecimal maxima = BigDecimal.ZERO;
@@ -112,31 +133,32 @@ public class RealizacionService {
       Pregunta pregunta = tp.getPregunta();
       maxima = maxima.add(tp.getPuntuacion());
       preguntas.add(
-          new PreguntaRealizacion(
-              pregunta.getId(),
-              pregunta.getEnunciado(),
-              tp.getOrden(),
-              tp.getPuntuacion(),
-              opcionesPorPregunta.getOrDefault(pregunta.getId(), List.of())));
+              new PreguntaRealizacion(
+                      pregunta.getId(),
+                      pregunta.getEnunciado(),
+                      tp.getOrden(),
+                      tp.getPuntuacion(),
+                      opcionesPorPregunta.getOrDefault(pregunta.getId(), List.of()),
+                      correctasPorPregunta.getOrDefault(pregunta.getId(), 0) > 1));
     }
 
     return new IniciarRealizacionResponse(
-        realizacion.getId(),
-        test.getId(),
-        test.getNombre(),
-        test.getDescripcion(),
-        realizacion.getEstado(),
-        realizacion.getFechaInicio(),
-        maxima,
-        preguntas);
+            realizacion.getId(),
+            test.getId(),
+            test.getNombre(),
+            test.getDescripcion(),
+            realizacion.getEstado(),
+            realizacion.getFechaInicio(),
+            maxima,
+            preguntas);
   }
 
   /** Historial del usuario autenticado, paginado. */
   @Transactional(readOnly = true)
   public Page<RealizacionResumenResponse> historial(String username, Pageable pageable) {
     return realizacionRepository
-        .findByUsuarioUsernameIgnoreCase(username, pageable)
-        .map(RealizacionResumenResponse::de);
+            .findByUsuarioUsernameIgnoreCase(username, pageable)
+            .map(RealizacionResumenResponse::de);
   }
 
   /**
@@ -146,9 +168,9 @@ public class RealizacionService {
   @Transactional(readOnly = true)
   public ResultadoRealizacionResponse detalle(Long id, String username) {
     RealizacionTest realizacion =
-        realizacionRepository
-            .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
-            .orElseThrow(() -> new NotFoundException("Realización", id));
+            realizacionRepository
+                    .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
+                    .orElseThrow(() -> new NotFoundException("Realización", id));
 
     if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
       throw new ConflictException("La realización " + id + " todavía no está finalizada");
@@ -173,26 +195,26 @@ public class RealizacionService {
         continue;
       }
       Set<Long> elegidas =
-          rr.getRespuestasSeleccionadas().stream().map(Respuesta::getId).collect(Collectors.toSet());
+              rr.getRespuestasSeleccionadas().stream().map(Respuesta::getId).collect(Collectors.toSet());
       preguntas.add(
-          resultadoPregunta(
-              rr.getPregunta(),
-              rr.isCorrecta(),
-              rr.getPuntuacionObtenida(),
-              tp.getPuntuacion(),
-              elegidas,
-              opcionesPorPregunta.getOrDefault(rr.getPregunta().getId(), List.of())));
+              resultadoPregunta(
+                      rr.getPregunta(),
+                      rr.isCorrecta(),
+                      rr.getPuntuacionObtenida(),
+                      tp.getPuntuacion(),
+                      elegidas,
+                      opcionesPorPregunta.getOrDefault(rr.getPregunta().getId(), List.of())));
     }
 
     return new ResultadoRealizacionResponse(
-        realizacion.getId(),
-        realizacion.getTest().getId(),
-        realizacion.getEstado(),
-        realizacion.getFechaInicio(),
-        realizacion.getFechaFin(),
-        realizacion.getPuntuacionObtenida(),
-        realizacion.getPuntuacionMaxima(),
-        preguntas);
+            realizacion.getId(),
+            realizacion.getTest().getId(),
+            realizacion.getEstado(),
+            realizacion.getFechaInicio(),
+            realizacion.getFechaFin(),
+            realizacion.getPuntuacionObtenida(),
+            realizacion.getPuntuacionMaxima(),
+            preguntas);
   }
 
 
@@ -282,13 +304,13 @@ public class RealizacionService {
    */
   @Transactional
   public ResultadoRealizacionResponse finalizar(
-      Long realizacionId, String username, FinalizarRealizacionRequest request) {
+          Long realizacionId, String username, FinalizarRealizacionRequest request) {
     RealizacionTest realizacion =
-        realizacionRepository
-            .findById(realizacionId)
-            .filter(r -> r.getUsuario().getUsername().equalsIgnoreCase(username))
-            // Para quien no es el dueño la realización "no existe" (RN-14)
-            .orElseThrow(() -> new NotFoundException("Realización", realizacionId));
+            realizacionRepository
+                    .findById(realizacionId)
+                    .filter(r -> r.getUsuario().getUsername().equalsIgnoreCase(username))
+                    // Para quien no es el dueño la realización "no existe" (RN-14)
+                    .orElseThrow(() -> new NotFoundException("Realización", realizacionId));
 
     if (realizacion.getEstado() == EstadoRealizacion.FINALIZADA) {
       throw new ConflictException("La realización " + realizacionId + " ya está finalizada");
@@ -305,24 +327,24 @@ public class RealizacionService {
       Pregunta pregunta = tp.getPregunta();
       Set<Long> seleccionadas = marcadas.getOrDefault(pregunta.getId(), Set.of());
       Set<Long> correctas =
-          pregunta.getRespuestas().stream()
-              .filter(Respuesta::isCorrecta)
-              .map(Respuesta::getId)
-              .collect(Collectors.toSet());
+              pregunta.getRespuestas().stream()
+                      .filter(Respuesta::isCorrecta)
+                      .map(Respuesta::getId)
+                      .collect(Collectors.toSet());
 
       boolean acierta = esCorrecta(seleccionadas, correctas);
       BigDecimal puntos = acierta ? tp.getPuntuacion() : BigDecimal.ZERO;
 
       RespuestaRealizacion rr = realizacion.agregarRespuesta(pregunta, acierta, puntos);
       pregunta.getRespuestas().stream()
-          .filter(r -> seleccionadas.contains(r.getId()))
-          .forEach(rr::agregarRespuestaSeleccionada);
+              .filter(r -> seleccionadas.contains(r.getId()))
+              .forEach(rr::agregarRespuestaSeleccionada);
 
       total = total.add(puntos);
       maxima = maxima.add(tp.getPuntuacion());
       resultado.add(
-          resultadoPregunta(
-              pregunta, acierta, puntos, tp.getPuntuacion(), seleccionadas, pregunta.getRespuestas()));
+              resultadoPregunta(
+                      pregunta, acierta, puntos, tp.getPuntuacion(), seleccionadas, pregunta.getRespuestas()));
     }
 
     realizacion.setPuntuacionObtenida(total);
@@ -332,36 +354,36 @@ public class RealizacionService {
     realizacionRepository.saveAndFlush(realizacion);
 
     return new ResultadoRealizacionResponse(
-        realizacion.getId(),
-        realizacion.getTest().getId(),
-        realizacion.getEstado(),
-        realizacion.getFechaInicio(),
-        realizacion.getFechaFin(),
-        total,
-        maxima,
-        resultado);
+            realizacion.getId(),
+            realizacion.getTest().getId(),
+            realizacion.getEstado(),
+            realizacion.getFechaInicio(),
+            realizacion.getFechaFin(),
+            total,
+            maxima,
+            resultado);
   }
 
   private static ResultadoPregunta resultadoPregunta(
-      Pregunta pregunta,
-      boolean correcta,
-      BigDecimal obtenida,
-      BigDecimal maxima,
-      Set<Long> seleccionadas,
-      List<Respuesta> opciones) {
+          Pregunta pregunta,
+          boolean correcta,
+          BigDecimal obtenida,
+          BigDecimal maxima,
+          Set<Long> seleccionadas,
+          List<Respuesta> opciones) {
     return new ResultadoPregunta(
-        pregunta.getId(),
-        pregunta.getEnunciado(),
-        correcta,
-        obtenida,
-        maxima,
-        seleccionadas.stream().sorted().toList(),
-        opciones.stream().filter(Respuesta::isCorrecta).map(Respuesta::getId).sorted().toList(),
-        opciones.stream()
-            .map(
-                r ->
-                    new Opcion(r.getId(), r.getTexto(), seleccionadas.contains(r.getId()), r.isCorrecta()))
-            .toList());
+            pregunta.getId(),
+            pregunta.getEnunciado(),
+            correcta,
+            obtenida,
+            maxima,
+            seleccionadas.stream().sorted().toList(),
+            opciones.stream().filter(Respuesta::isCorrecta).map(Respuesta::getId).sorted().toList(),
+            opciones.stream()
+                    .map(
+                            r ->
+                                    new Opcion(r.getId(), r.getTexto(), seleccionadas.contains(r.getId()), r.isCorrecta()))
+                    .toList());
   }
 
   /** RN-09: todo o nada; el conjunto marcado debe coincidir exactamente con el de correctas. */
@@ -371,14 +393,14 @@ public class RealizacionService {
 
   /** Valida que preguntas y respuestas enviadas pertenezcan al test y agrupa por pregunta. */
   private Map<Long, Set<Long>> agruparMarcadas(
-      FinalizarRealizacionRequest request, List<TestPregunta> preguntasTest) {
+          FinalizarRealizacionRequest request, List<TestPregunta> preguntasTest) {
     Map<Long, Set<Long>> respuestasValidas = new HashMap<>();
     for (TestPregunta tp : preguntasTest) {
       respuestasValidas.put(
-          tp.getPregunta().getId(),
-          tp.getPregunta().getRespuestas().stream()
-              .map(Respuesta::getId)
-              .collect(Collectors.toSet()));
+              tp.getPregunta().getId(),
+              tp.getPregunta().getRespuestas().stream()
+                      .map(Respuesta::getId)
+                      .collect(Collectors.toSet()));
     }
 
     Map<Long, Set<Long>> marcadas = new HashMap<>();
@@ -386,16 +408,16 @@ public class RealizacionService {
       Set<Long> validas = respuestasValidas.get(item.preguntaId());
       if (validas == null) {
         throw new BusinessRuleException(
-            "La pregunta " + item.preguntaId() + " no pertenece al test de la realización");
+                "La pregunta " + item.preguntaId() + " no pertenece al test de la realización");
       }
       if (marcadas.containsKey(item.preguntaId())) {
         throw new BusinessRuleException(
-            "La pregunta " + item.preguntaId() + " aparece más de una vez en el envío");
+                "La pregunta " + item.preguntaId() + " aparece más de una vez en el envío");
       }
       Set<Long> ids = item.respuestaIds() == null ? Set.of() : new HashSet<>(item.respuestaIds());
       if (!validas.containsAll(ids)) {
         throw new BusinessRuleException(
-            "Alguna respuesta enviada no pertenece a la pregunta " + item.preguntaId());
+                "Alguna respuesta enviada no pertenece a la pregunta " + item.preguntaId());
       }
       marcadas.put(item.preguntaId(), ids);
     }

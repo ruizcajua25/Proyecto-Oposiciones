@@ -15,6 +15,8 @@ public interface RealizacionTestRepository extends JpaRepository<RealizacionTest
 
     boolean existsByTestId(Long testId);
 
+    Optional<RealizacionTest> findByIdAndUsuarioUsernameIgnoreCase(Long id, String username);
+
     /** Historial paginado: carga el test en la misma consulta para no lanzar una por fila. */
     @EntityGraph(attributePaths = "test")
     Page<RealizacionTest> findByUsuarioUsernameIgnoreCase(String username, Pageable pageable);
@@ -22,10 +24,10 @@ public interface RealizacionTestRepository extends JpaRepository<RealizacionTest
     /** Detalle de una realización propia con respuestas, preguntas y selecciones en una consulta. */
     @EntityGraph(
             attributePaths = {
-                "test",
-                "respuestas",
-                "respuestas.pregunta",
-                "respuestas.respuestasSeleccionadas"
+                    "test",
+                    "respuestas",
+                    "respuestas.pregunta",
+                    "respuestas.respuestasSeleccionadas"
             })
     Optional<RealizacionTest> findDetalleByIdAndUsuarioUsernameIgnoreCase(Long id, String username);
 }

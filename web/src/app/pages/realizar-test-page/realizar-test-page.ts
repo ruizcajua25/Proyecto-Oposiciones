@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, input, OnInit, signal, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -12,8 +13,8 @@ import {
 import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
 
 /**
- * Pantalla de respuestas. La realización llega en el estado del router (desde el catálogo); si se
- * pierde, se pide a la API. Las selecciones viven en un FormGroup (un control por pregunta):
+ * Pantalla de respuestas. La realización se valida y recupera siempre desde la API para evitar
+ * reanudar datos obsoletos. Las selecciones viven en un FormGroup (un control por pregunta):
  * radio → FormControl<number | null>; casillas → FormGroup de booleanos por respuesta.
  */
 @Component({
@@ -59,18 +60,24 @@ export class RealizarTestPage implements OnInit {
   );
 
   ngOnInit(): void {
-    // history.state sobrevive a una recarga, así que la pantalla no se pierde al refrescar.
-    const guardada = (history.state as { realizacion?: RealizacionIniciada } | null)?.realizacion;
-    if (guardada && String(guardada.id) === this.id()) {
-      this.montar(guardada);
-      return;
-    }
-    // TODO (T-26): GET /api/realizaciones/{id} aún no existe; si falla se ofrece volver al catálogo.
+    // La API valida siempre el estado actual: history.state puede estar obsoleto tras finalizar.
     this.servicio.obtener(Number(this.id())).subscribe({
       next: (r) => this.montar(r),
       error: (error: unknown) => {
-        this.errorCarga.set(mensajeErrorHttp(error));
         this.cargando.set(false);
+        if (error instanceof HttpErrorResponse && error.status === 409) {
+          this.router.navigate(['/realizaciones', this.id(), 'resultado'], {
+            state: { aviso: 'Esta realización ya está finalizada. Aquí puedes consultar su resultado.' },
+          });
+          return;
+        }
+        if (error instanceof HttpErrorResponse && (error.status === 404 || error.status === 400)) {
+          this.router.navigate(['/catalogo'], {
+            state: { aviso: 'La realización no existe o no está disponible para tu usuario. Elige un test para continuar.' },
+          });
+          return;
+        }
+        this.errorCarga.set(mensajeErrorHttp(error));
       },
     });
   }
