@@ -75,4 +75,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: { roles: ['ADMIN'] },
   },
+   {
+    path: 'estadisticas',
+    loadComponent: () =>
+      import('./pages/estadisticas-page/estadisticas-page').then((m) => m.EstadisticasPage),
+    canActivate: [authGuard],
+    data: { roles: ['USER'] }, // RN-02: las estadísticas son del USER (solo cuentan sus realizaciones)
+  },
 ];

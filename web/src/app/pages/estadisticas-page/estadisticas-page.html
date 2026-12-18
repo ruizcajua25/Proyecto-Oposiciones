@@ -1,0 +1,222 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4 p-4">
+      <div>
+        <p class="aula-migas">Cuaderno de práctica / Mi progreso</p>
+        <h1 class="display-5 fw-semibold">Estadísticas</h1>
+        <p>Sigue la evolución de tus aciertos y detecta qué temas te conviene repasar.</p>
+      </div>
+    </header>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <nav class="d-flex gap-2" aria-label="Mi progreso">
+        <a class="btn btn-aula" routerLink="/estadisticas" aria-current="page">Estadísticas</a>
+        <a class="btn btn-aula-claro" routerLink="/historial">Historial de intentos</a>
+      </nav>
+      @if (datos(); as d) {
+        @if (!vacio()) {
+          <p class="mb-0 fw-semibold" aria-live="polite">
+            @if (!evolucionParcial()) {
+              {{ rango() }} ·
+            }
+            {{ d.resumen.intentosCompletados }}
+            {{ d.resumen.intentosCompletados === 1 ? 'intento' : 'intentos' }}
+          </p>
+        }
+      }
+    </div>
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando estadísticas…
+      </div>
+    } @else if (error(); as mensaje) {
+      <div
+        class="alert alert-danger d-flex justify-content-between align-items-center"
+        role="alert"
+      >
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+          Reintentar
+        </button>
+      </div>
+    } @else if (vacio()) {
+      <section class="aula-superficie vacio text-center p-4 p-md-5" aria-labelledby="vacio-titulo">
+        <svg
+          class="vacio-icono"
+          viewBox="0 0 64 64"
+          width="72"
+          height="72"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect x="6" y="6" width="52" height="52" rx="12" fill="#fff0e0" />
+          <rect x="16" y="34" width="8" height="14" rx="3" fill="#d9c5bc" />
+          <rect x="28" y="24" width="8" height="24" rx="3" fill="#ff9b45" />
+          <rect x="40" y="16" width="8" height="32" rx="3" fill="#a63e1f" />
+        </svg>
+        <h2 id="vacio-titulo" class="h3 mt-3">Aún no tienes estadísticas</h2>
+        <p class="mx-auto vacio-texto">
+          Completa tu primer test y aquí verás la evolución de tus aciertos, tu rendimiento por
+          categoría y el reparto de tus respuestas.
+        </p>
+        <a class="btn btn-aula btn-lg" routerLink="/tests">Ir al catálogo de tests</a>
+      </section>
+    } @else if (datos(); as d) {
+      <section class="row g-3 mb-3" aria-label="Resumen">
+        <div class="col-12 col-md-4">
+          <article class="aula-superficie kpi h-100">
+            <p class="kpi-titulo">Intentos completados</p>
+            <p class="kpi-cifra">{{ d.resumen.intentosCompletados }}</p>
+            <p class="kpi-detalle">{{ d.resumen.preguntasTotales }} preguntas en total</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="aula-superficie kpi h-100">
+            <p class="kpi-titulo">Media de aciertos</p>
+            <p class="kpi-cifra">
+              @if (d.resumen.porcentajeAciertos !== null) {
+                {{ d.resumen.porcentajeAciertos | number: '1.0-1' }}&nbsp;%
+              } @else {
+                —
+              }
+            </p>
+            <p class="kpi-detalle">
+              {{ d.resumen.aciertos }} de {{ d.resumen.preguntasTotales }} respuestas correctas
+            </p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="aula-superficie kpi h-100">
+            <p class="kpi-titulo">Último intento</p>
+            @if (d.ultimoIntento; as u) {
+              <p class="kpi-cifra">
+                @if (u.porcentaje !== null) {
+                  {{ u.porcentaje | number: '1.0-1' }}&nbsp;%
+                } @else {
+                  —
+                }
+              </p>
+              <p class="kpi-detalle">{{ u.aciertos }} de {{ u.preguntas }} · {{ u.testNombre }}</p>
+            }
+          </article>
+        </div>
+      </section>
+
+      <div class="row g-3 mb-3">
+        <section class="col-12 col-lg-6" aria-labelledby="evolucion-titulo">
+          <div class="aula-superficie grafico h-100">
+            <h2 id="evolucion-titulo" class="grafico-titulo">Evolución de aciertos</h2>
+            <p class="grafico-subtitulo">
+              Porcentaje de aciertos en cada intento{{
+                evolucionParcial() ? ' (últimos ' + d.evolucion.length + ')' : ''
+              }}.
+            </p>
+            <div class="lienzo lienzo-linea">
+              <canvas
+                baseChart
+                type="line"
+                role="img"
+                [attr.aria-label]="ariaEvolucion()"
+                [data]="evolucionDatos()"
+                [options]="evolucionOpciones"
+                [plugins]="etiquetasPuntos"
+              ></canvas>
+            </div>
+            <div class="visually-hidden">
+              <table>
+                <caption>
+                  Porcentaje de aciertos por intento
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Test</th>
+                    <th scope="col">Aciertos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (i of d.evolucion; track i.realizacionId) {
+                    <tr>
+                      <td>{{ i.fecha }}</td>
+                      <td>{{ i.testNombre }}</td>
+                      <td>{{ i.porcentaje ?? 0 }} %</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="col-12 col-lg-6" aria-labelledby="categorias-titulo">
+          <div class="aula-superficie grafico h-100">
+            <h2 id="categorias-titulo" class="grafico-titulo">Aciertos por categoría</h2>
+            <p class="grafico-subtitulo">Media de aciertos en los intentos de cada categoría.</p>
+            @if (d.porEtiqueta.length > 0) {
+              <div class="lienzo" [style.height.px]="categoriasAlto()">
+                <canvas
+                  baseChart
+                  type="bar"
+                  role="img"
+                  [attr.aria-label]="ariaCategorias()"
+                  [data]="categoriasDatos()"
+                  [options]="categoriasOpciones"
+                  [plugins]="etiquetasBarras"
+                ></canvas>
+              </div>
+              <div class="visually-hidden">
+                <table>
+                  <caption>
+                    Media de aciertos por categoría
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Categoría</th>
+                      <th scope="col">Aciertos</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (g of d.porEtiqueta; track g.id) {
+                      <tr>
+                        <td>{{ g.nombre }}</td>
+                        <td>{{ g.porcentajeAciertos ?? 0 }} %</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            } @else {
+              <p class="grafico-vacio">
+                Tus tests aún no tienen categorías (etiquetas), así que no hay desglose que mostrar.
+              </p>
+            }
+          </div>
+        </section>
+      </div>
+
+      <section class="aula-superficie grafico" aria-labelledby="distribucion-titulo">
+        <h2 id="distribucion-titulo" class="grafico-titulo">Distribución de respuestas</h2>
+        <div class="lienzo-apilado my-3">
+          <canvas
+            baseChart
+            type="bar"
+            role="img"
+            [attr.aria-label]="ariaDistribucion()"
+            [data]="distribucionDatos()"
+            [options]="distribucionOpciones"
+          ></canvas>
+        </div>
+        <ul class="leyenda list-unstyled mb-0">
+          @for (p of distribucion(); track p.nombre) {
+            <li>
+              <span class="leyenda-color" [style.background]="p.color" aria-hidden="true"></span>
+              {{ p.nombre }} {{ p.valor }} · {{ p.porcentaje | number: '1.0-1' }}&nbsp;%
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</main>
