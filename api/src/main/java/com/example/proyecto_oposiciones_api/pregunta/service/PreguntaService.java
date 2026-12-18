@@ -115,8 +115,6 @@ public class PreguntaService {
                 .filter(r -> r.getId() != null)
                 .collect(Collectors.toMap(Respuesta::getId, Function.identity()));
 
-        pregunta.getRespuestas().removeIf(r -> r.getId() != null && !idsEntrantes.contains(r.getId()));
-
         // 4. Primero actualizar existentes y añadir las nuevas (así siempre hay >= 2 respuestas y 1 correcta antes de borrar)
         List<RespuestaRequest> respuestasReq = request.respuestas();
         for (int i = 0; i < respuestasReq.size(); i++) {
@@ -158,12 +156,11 @@ public class PreguntaService {
     }
 
     private void validarReglasRespuestas(PreguntaRequest request) {
-        long correctas = request.respuestas().stream()
-                .filter(r -> Boolean.TRUE.equals(r.correcta()))
-                .count();
+        boolean hayCorrecta = request.respuestas().stream()
+                .anyMatch(r -> Boolean.TRUE.equals(r.correcta()));
 
-        if (correctas != 1) {
-            throw new BusinessRuleException("La pregunta debe tener exactamente una respuesta correcta");
+        if (!hayCorrecta) {
+            throw new BusinessRuleException("La pregunta debe tener al menos una respuesta correcta");
         }
     }
 

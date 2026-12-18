@@ -80,6 +80,22 @@ class PreguntaIntegracionTest {
     }
 
     @org.junit.jupiter.api.Test
+    void crearConTodasCorrectasDevuelve201() throws Exception {
+        enviarAlta(cuerpo("Todas correctas", r(null, "a", true), r(null, "b", true)))
+                .andExpect(status().isCreated());
+    }
+
+    @org.junit.jupiter.api.Test
+    void actualizarSinCorrectasDevuelve422() throws Exception {
+        Pregunta pregunta = guardarPregunta("Original");
+        Long id = pregunta.getRespuestas().get(0).getId();
+        limpiar();
+
+        enviarCambio(pregunta.getId(), cuerpo("Editada", r(id, "A", false), r(null, "B", false)))
+                .andExpect(status().is(422));
+    }
+
+    @org.junit.jupiter.api.Test
     void crearSinCorrectasDevuelve422() throws Exception {
         enviarAlta(cuerpo("Sin correctas", r(null, "a", false), r(null, "b", false)))
                 .andExpect(status().is(422));
