@@ -75,6 +75,13 @@
 | T-40 | Extra: barajar preguntas y respuestas al realizar           | Chema    | Baja      | `api` `web`         | 3 h   | H3   |
 | T-41 | Extra: repetir solo las preguntas falladas                  | Marta    | Baja      | `api` `web`         | 4 h   | H3   |
 | T-42 | Extra: CI con GitHub Actions (build y tests)                | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
+| T-43 | API: endpoint para iniciar una realización (pendiente de T-24) | Marta    | Alta      | `api`               | 4 h   | H3   |
+| T-44 | Web: quitar el mock de inicio de realización                | Juan     | Alta      | `web`               | 1,5 h | H3   |
+| T-45 | API: permitir varias respuestas correctas en una pregunta   | Chema    | Alta      | `api`               | 1 h   | H3   |
+| T-46 | QA: arreglar tests de PreguntaIntegracionTest y cubrir RN-05 | Fran     | Alta      | `qa` `api`          | 1,5 h | H3   |
+| T-47 | Web: recarga de una realización en curso                    | Marta    | Media     | `web` `api`         | 2 h   | H3   |
+| T-48 | Web: revisar el menú (estadísticas, iconos y duplicados)    | Chema    | Baja      | `web` `diseño`      | 1,5 h | H3   |
+| T-49 | Limpieza de avisos de build y de la API                     | Fran     | Baja      | `api` `web`         | 1,5 h | H3   |
 
 ### En progreso
 
@@ -510,6 +517,74 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Criterios de aceptación:**
 
 - [ ] Cada PR ejecuta build y tests de `api` y build de `web`; el resultado aparece en la PR.
+
+### EPIC 10 — Incidencias detectadas al testear `develop` (18-12-2026)
+
+#### T-43 · API: endpoint para iniciar una realización (pendiente de T-24)
+
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 4 h · **Depende de:** T-23, T-17, T-19
+**Descripción:** Detectado al testear `develop`: la API no tiene `POST /api/tests/{id}/realizaciones` y la web lo necesita. Es el mismo alcance que T-24 (si se hace aquí, cerrar T-24 como duplicada o viceversa).
+**Criterios de aceptación:**
+
+- [ ] Existe el endpoint y devuelve preguntas y respuestas sin el campo `correcta` (RN-11).
+- [ ] Reutiliza la realización `EN_CURSO` del usuario para ese test (RN-10); 409 si el test está inactivo o vacío.
+- [ ] Test de integración que cubre los tres casos.
+
+#### T-44 · Web: quitar el mock de inicio de realización
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 1,5 h · **Depende de:** T-43
+**Descripción:** `USAR_MOCK_INICIAR = true` en `realizacion.service.ts`: iniciar un test muestra datos de ejemplo (id -1) y finalizar no guarda nada, así que historial y estadísticas no reciben realizaciones desde la interfaz.
+**Criterios de aceptación:**
+
+- [ ] Eliminados `realizacion.mock.ts`, `USAR_MOCK_INICIAR` y sus usos.
+- [ ] Flujo catálogo → realizar → finalizar → resultado probado contra la API real.
+- [ ] El resultado aparece en historial y estadísticas.
+
+#### T-45 · API: permitir varias respuestas correctas en una pregunta
+
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 1 h · **Depende de:** —
+**Descripción:** `PreguntaService.validarReglasRespuestas` exige exactamente 1 correcta; RN-05 dice «al menos 1» y los datos de prueba incluyen preguntas de respuesta múltiple. Crear o editar una con varias correctas devuelve 422.
+**Criterios de aceptación:**
+
+- [ ] Se acepta ≥ 1 correcta; con 0 correctas sigue devolviendo 422.
+- [ ] Mensaje de error acorde a RN-05.
+
+#### T-46 · QA: arreglar tests de PreguntaIntegracionTest y cubrir RN-05
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `qa` `api` · **Est.:** 1,5 h · **Depende de:** T-45
+**Descripción:** Fallan `crearConVariasCorrectasDevuelve201` y `actualizarModificaAnadeYElimina` (esperan 201/200, reciben 422) por el problema de T-45.
+**Criterios de aceptación:**
+
+- [ ] `mvnw test` pasa completo (115 tests).
+- [ ] Hay tests para 0, 1 y varias correctas.
+
+#### T-47 · Web: recarga de una realización en curso
+
+**Asignado:** Marta · **Prioridad:** Media · **Etiquetas:** `web` `api` · **Est.:** 2 h · **Depende de:** T-43
+**Descripción:** `RealizacionService.obtener()` llama a `GET /realizaciones/{id}`, que devuelve el resultado final y no una realización en curso; recargar `realizaciones/:id` no recibe lo esperado.
+**Criterios de aceptación:**
+
+- [ ] Recargar la página de un test en curso lo reanuda o redirige con un mensaje claro.
+- [ ] Eliminado el TODO de `obtener()`.
+
+#### T-48 · Web: revisar el menú (estadísticas, iconos y duplicados)
+
+**Asignado:** Chema · **Prioridad:** Baja · **Etiquetas:** `web` `diseño` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** `/estadisticas` no está en el menú de ningún rol, el ADMIN usa el icono `users` en «Cambiar contraseña» y el USER tiene «Catálogo» y «Tests de práctica» con contenido parecido.
+**Criterios de aceptación:**
+
+- [ ] «Estadísticas» accesible desde el menú del USER.
+- [ ] Iconos coherentes con Figma.
+- [ ] Decidido y aplicado qué hacer con el duplicado Catálogo/Tests.
+
+#### T-49 · Limpieza de avisos de build y de la API
+
+**Asignado:** Fran · **Prioridad:** Baja · **Etiquetas:** `api` `web` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** Bundle inicial de 661 kB (presupuesto 500 kB), `landing-page.css` supera 4 kB, `@Valid` sobre `List` en `PreguntaRequest` deprecado y aviso de serializar `PageImpl`. Revisar también la URL de ejemplo de `environment.prod.ts` y `adminGuard` sin uso.
+**Criterios de aceptación:**
+
+- [ ] `ng build` sin avisos de presupuesto o presupuesto justificado.
+- [ ] Sin avisos `HV000271` ni de `PageImpl` al arrancar la API.
 
 ---
 
