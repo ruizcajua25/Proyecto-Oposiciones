@@ -111,7 +111,7 @@ El servidor de desarrollo de Angular (`ng serve`) arrancará en `http://localhos
 ### 4.1. Backend (`/api`)
 
 1. Copia `api/.env.example` a `api/.env` y rellena los valores (ver sección 5). `.env` está en `.gitignore`.
-2. Levanta PostgreSQL en local con Docker (el volumen `oposiciones-datos` conserva los datos):
+2. Levanta PostgreSQL en local con Docker (el volumen `oposiciones-datos` conserva los datos). El contenedor publica el puerto **5433** (no el 5432) para no chocar con un PostgreSQL ya instalado en el equipo; por eso `DB_URL` apunta a `localhost:5433`:
 
 ```bash
 cd api
@@ -164,7 +164,7 @@ Los archivos estáticos optimizados se generarán en `web/dist/` listos para ser
 | Variable | Entorno | Descripción | Ejemplo |
 | --- | --- | --- | --- |
 | `SPRING_PROFILES_ACTIVE` | `dev` / `prod` | Perfil activo de Spring Boot (por defecto `dev`) | `prod` |
-| `DB_URL` | `prod` | URL JDBC de conexión a la base de datos | `jdbc:postgresql://localhost:5432/oposiciones` |
+| `DB_URL` | `prod` | URL JDBC de conexión a la base de datos | `jdbc:postgresql://localhost:5433/oposiciones` |
 | `DB_USERNAME` | `prod` | Usuario de la base de datos | `oposiciones` |
 | `DB_PASSWORD` | `prod` | Contraseña de la base de datos | `********` |
 | `JWT_SECRET` | `prod` | Clave secreta para firmar/validar tokens JWT (mínimo 32 caracteres) | `<clave-larga-aleatoria>` |
