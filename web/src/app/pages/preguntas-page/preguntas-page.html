@@ -36,6 +36,7 @@
               <tr>
                 <th scope="col">Enunciado</th>
                 <th scope="col">Respuestas</th>
+                <th scope="col">Tests</th>
                 <th scope="col">Creada</th>
                 <th scope="col">Acciones</th>
               </tr>
@@ -45,6 +46,31 @@
                 <tr>
                   <td class="enunciado">{{ pregunta.enunciado }}</td>
                   <td>{{ pregunta.respuestas.length }}</td>
+                  <td>
+                    @if (pregunta.tests.length > 0) {
+                      <span
+                        class="tests-asociados"
+                        tabindex="0"
+                        [attr.aria-describedby]="'tests-pregunta-' + pregunta.id"
+                      >
+                        {{ pregunta.numeroTests }}
+                        <span
+                          class="tests-lista"
+                          role="tooltip"
+                          [id]="'tests-pregunta-' + pregunta.id"
+                        >
+                          <strong class="d-block small mb-1">Asociada a:</strong>
+                          <ul class="list-unstyled mb-0">
+                            @for (test of pregunta.tests; track test.id) {
+                              <li>{{ test.nombre }}</li>
+                            }
+                          </ul>
+                        </span>
+                      </span>
+                    } @else {
+                      0
+                    }
+                  </td>
                   <td>{{ pregunta.fechaCreacion | date: 'd MMM yyyy' }}</td>
                   <td>
                     @if (confirmandoId() === pregunta.id) {

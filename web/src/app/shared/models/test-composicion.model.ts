@@ -2,6 +2,8 @@
 export interface PreguntaBanco {
   id: number;
   enunciado: string;
+  /** En cuántos tests está ya asociada la pregunta. */
+  numeroTests: number;
 }
 
 export interface PreguntaComposicion {

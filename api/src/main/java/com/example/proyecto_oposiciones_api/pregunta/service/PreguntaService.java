@@ -8,6 +8,7 @@ import com.example.proyecto_oposiciones_api.pregunta.domain.Respuesta;
 import com.example.proyecto_oposiciones_api.pregunta.dto.PreguntaRequest;
 import com.example.proyecto_oposiciones_api.pregunta.dto.PreguntaResponse;
 import com.example.proyecto_oposiciones_api.pregunta.dto.RespuestaRequest;
+import com.example.proyecto_oposiciones_api.pregunta.dto.TestAsociadoResponse;
 import com.example.proyecto_oposiciones_api.pregunta.repository.PreguntaRepository;
 import com.example.proyecto_oposiciones_api.realizacion.repository.RespuestaRealizacionRepository;
 import com.example.proyecto_oposiciones_api.test.repository.TestPreguntaRepository;
@@ -40,15 +41,31 @@ public class PreguntaService {
                 : preguntaRepository.findByEnunciadoContainingIgnoreCase(texto.strip(), pageable);
 
         // Inicializa las respuestas de toda la página en una sola consulta
-        preguntaRepository.findByIdIn(pagina.map(Pregunta::getId).getContent());
+        List<Long> ids = pagina.map(Pregunta::getId).getContent();
+        preguntaRepository.findByIdIn(ids);
 
-        return pagina.map(PreguntaResponse::from);
+        Map<Long, List<TestAsociadoResponse>> tests = ids.isEmpty()
+                ? Map.of()
+                : testPreguntaRepository.findTestsPorPreguntaIds(ids).stream()
+                        .collect(Collectors.groupingBy(
+                                TestPreguntaRepository.TestDePregunta::getPreguntaId,
+                                Collectors.mapping(
+                                        t -> new TestAsociadoResponse(t.getTestId(), t.getNombre()),
+                                        Collectors.toList())));
+
+        return pagina.map(p -> PreguntaResponse.from(p, tests.getOrDefault(p.getId(), List.of())));
+    }
+
+    private List<TestAsociadoResponse> testsDe(Long preguntaId) {
+        return testPreguntaRepository.findTestsPorPreguntaIds(List.of(preguntaId)).stream()
+                .map(t -> new TestAsociadoResponse(t.getTestId(), t.getNombre()))
+                .toList();
     }
 
     public PreguntaResponse obtenerPorId(Long id) {
         Pregunta pregunta = preguntaRepository.findWithDetalleById(id)
                 .orElseThrow(() -> new NotFoundException("Pregunta no encontrada con id: " + id));
-        return PreguntaResponse.from(pregunta);
+        return PreguntaResponse.from(pregunta, testsDe(id));
     }
 
     @Transactional
@@ -66,7 +83,7 @@ public class PreguntaService {
         }
 
         Pregunta guardada = preguntaRepository.save(pregunta);
-        return PreguntaResponse.from(guardada);
+        return PreguntaResponse.from(guardada, List.of());
     }
 
     @Transactional
@@ -140,7 +157,7 @@ public class PreguntaService {
         }
 
         Pregunta actualizada = preguntaRepository.save(pregunta);
-        return PreguntaResponse.from(actualizada);
+        return PreguntaResponse.from(actualizada, testsDe(id));
     }
 
     @Transactional
