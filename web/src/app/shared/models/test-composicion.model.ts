@@ -6,6 +6,12 @@ export interface PreguntaBanco {
   numeroTests: number;
 }
 
+/** Una página del banco y si quedan más por cargar. */
+export interface PaginaBanco {
+  preguntas: PreguntaBanco[];
+  hayMas: boolean;
+}
+
 export interface PreguntaComposicion {
   preguntaId: number;
   enunciado: string;

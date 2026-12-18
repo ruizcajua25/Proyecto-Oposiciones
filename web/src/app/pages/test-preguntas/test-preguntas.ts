@@ -1,7 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
   FormArray,
@@ -12,7 +12,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, EMPTY, map, Subject, switchMap } from 'rxjs';
 import { TestComposicionService } from '../../services/test-composicion.service';
 import { PreguntaBanco, TestComposicion } from '../../shared/models/test-composicion.model';
 import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
@@ -64,9 +64,14 @@ export class TestPreguntasPage implements OnInit {
   private readonly cambios = toSignal(this.filas.valueChanges);
 
   protected readonly busqueda = new FormControl('', { nonNullable: true });
-  private readonly texto = toSignal(this.busqueda.valueChanges, { initialValue: '' });
 
+  /** Páginas del banco cargadas hasta ahora para la búsqueda actual. */
   private readonly banco = signal<PreguntaBanco[]>([]);
+  private paginaBanco = 0;
+  protected readonly bancoHayMas = signal(false);
+  protected readonly bancoCargando = signal(false);
+  protected readonly bancoError = signal<string | null>(null);
+  private readonly peticionesBanco = new Subject<{ texto: string; pagina: number }>();
   protected readonly nombreTest = signal('');
   protected readonly bloqueado = signal(false);
   protected readonly bancoAbierto = signal(false);
@@ -91,13 +96,42 @@ export class TestPreguntasPage implements OnInit {
     return this.filas.length;
   });
 
-  /** Preguntas del banco que aún no están en el test y coinciden con la búsqueda. */
+  /** Preguntas cargadas del banco que aún no están en el test (la búsqueda la filtra la API). */
   protected readonly disponibles = computed(() => {
     this.cambios();
     const usadas = new Set(this.filas.getRawValue().map((fila) => fila.preguntaId));
-    const texto = normalizar(this.texto());
-    return this.banco().filter((p) => !usadas.has(p.id) && normalizar(p.enunciado).includes(texto));
+    return this.banco().filter((p) => !usadas.has(p.id));
   });
+
+  constructor() {
+    // switchMap: si llega otra búsqueda, se descarta la respuesta de la anterior.
+    this.peticionesBanco
+      .pipe(
+        switchMap(({ texto, pagina }) =>
+          this.servicio.listarPreguntasDisponibles(texto, pagina).pipe(
+            map((resultado) => ({ resultado, pagina })),
+            catchError((error: unknown) => {
+              this.bancoError.set(mensajeErrorHttp(error));
+              this.bancoCargando.set(false);
+              return EMPTY;
+            }),
+          ),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe(({ resultado, pagina }) => {
+        this.paginaBanco = pagina;
+        this.banco.update((actuales) =>
+          pagina === 0 ? resultado.preguntas : [...actuales, ...resultado.preguntas],
+        );
+        this.bancoHayMas.set(resultado.hayMas);
+        this.bancoCargando.set(false);
+      });
+
+    this.busqueda.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed())
+      .subscribe((texto) => this.pedirBanco(texto, 0));
+  }
 
   ngOnInit(): void {
     this.cargar();
@@ -106,20 +140,33 @@ export class TestPreguntasPage implements OnInit {
   protected cargar(): void {
     this.cargando.set(true);
     this.errorCarga.set(null);
-    forkJoin({
-      composicion: this.servicio.obtener(Number(this.id())),
-      banco: this.servicio.listarPreguntasDisponibles(),
-    }).subscribe({
-      next: ({ composicion, banco }) => {
-        this.banco.set(banco);
+    this.servicio.obtener(Number(this.id())).subscribe({
+      next: (composicion) => {
         this.pintar(composicion);
         this.cargando.set(false);
+        this.pedirBanco(this.busqueda.value, 0);
       },
       error: (error: unknown) => {
         this.errorCarga.set(mensajeErrorHttp(error));
         this.cargando.set(false);
       },
     });
+  }
+
+  protected cargarMasBanco(): void {
+    if (!this.bancoCargando()) {
+      this.pedirBanco(this.busqueda.value, this.paginaBanco + 1);
+    }
+  }
+
+  protected reintentarBanco(): void {
+    this.pedirBanco(this.busqueda.value, this.banco().length === 0 ? 0 : this.paginaBanco + 1);
+  }
+
+  private pedirBanco(texto: string, pagina: number): void {
+    this.bancoCargando.set(true);
+    this.bancoError.set(null);
+    this.peticionesBanco.next({ texto, pagina });
   }
 
   protected agregar(pregunta: PreguntaBanco): void {
@@ -234,13 +281,4 @@ export class TestPreguntasPage implements OnInit {
     }
     this.modificado.set(false);
   }
-}
-
-/** Para buscar sin distinguir mayúsculas ni tildes. */
-function normalizar(texto: string): string {
-  return texto
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim();
 }

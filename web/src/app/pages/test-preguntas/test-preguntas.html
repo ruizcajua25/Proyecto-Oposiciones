@@ -101,9 +101,36 @@
                       </button>
                     </li>
                   } @empty {
-                    <li class="small py-2">No hay más preguntas que coincidan.</li>
+                    @if (!bancoCargando() && !bancoError()) {
+                      <li class="small py-2">
+                        @if (bancoHayMas()) {
+                          Las preguntas cargadas ya están en el test.
+                        } @else {
+                          No hay más preguntas que coincidan.
+                        }
+                      </li>
+                    }
                   }
                 </ul>
+                <div class="d-flex align-items-center gap-2 pt-2" aria-live="polite">
+                  @if (bancoCargando()) {
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    <span class="small">Buscando preguntas…</span>
+                  } @else if (bancoError(); as mensaje) {
+                    <span class="small text-danger" role="alert">{{ mensaje }}</span>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-danger"
+                      (click)="reintentarBanco()"
+                    >
+                      Reintentar
+                    </button>
+                  } @else if (bancoHayMas()) {
+                    <button type="button" class="btn btn-sm btn-aula-claro" (click)="cargarMasBanco()">
+                      Cargar más preguntas
+                    </button>
+                  }
+                </div>
               </div>
             }
 
