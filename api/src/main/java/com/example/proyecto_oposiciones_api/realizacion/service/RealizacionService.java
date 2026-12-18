@@ -8,14 +8,11 @@ import com.example.proyecto_oposiciones_api.pregunta.domain.Respuesta;
 import com.example.proyecto_oposiciones_api.realizacion.domain.EstadoRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.domain.RealizacionTest;
 import com.example.proyecto_oposiciones_api.realizacion.domain.RespuestaRealizacion;
-import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest;
-import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse;
+import com.example.proyecto_oposiciones_api.realizacion.dto.*;
 import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse.OpcionRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse.PreguntaRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest.RespuestaPreguntaRequest;
 import com.example.proyecto_oposiciones_api.pregunta.repository.RespuestaRepository;
-import com.example.proyecto_oposiciones_api.realizacion.dto.RealizacionResumenResponse;
-import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse;
 import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse.Opcion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse.ResultadoPregunta;
 import com.example.proyecto_oposiciones_api.realizacion.repository.RealizacionTestRepository;
@@ -196,6 +193,87 @@ public class RealizacionService {
         realizacion.getPuntuacionObtenida(),
         realizacion.getPuntuacionMaxima(),
         preguntas);
+  }
+
+
+  /** Devuelve exclusivamente las preguntas falladas, sin revelar las respuestas correctas. */
+  @Transactional(readOnly = true)
+  public RepasoRealizacionResponse obtenerRepaso(Long id, String username) {
+    RealizacionTest realizacion = realizacionRepository
+            .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
+            .orElseThrow(() -> new NotFoundException("Realización", id));
+    if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
+      throw new ConflictException("La realización " + id + " todavía no está finalizada");
+    }
+    List<Long> falladas = realizacion.getRespuestas().stream()
+            .filter(rr -> !rr.isCorrecta()).map(rr -> rr.getPregunta().getId()).toList();
+    Map<Long, List<Respuesta>> opciones = new HashMap<>();
+    if (!falladas.isEmpty()) {
+      for (Respuesta r : respuestaRepository.findByPreguntaIds(falladas)) {
+        opciones.computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>()).add(r);
+      }
+    }
+    List<RepasoRealizacionResponse.PreguntaRepaso> preguntas = new ArrayList<>();
+    for (TestPregunta tp : testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(realizacion.getTest().getId())) {
+      Pregunta pregunta = tp.getPregunta();
+      if (!falladas.contains(pregunta.getId())) continue;
+      List<Respuesta> respuestas = opciones.getOrDefault(pregunta.getId(), List.of());
+      boolean multiple = respuestas.stream().filter(Respuesta::isCorrecta).count() > 1;
+      preguntas.add(new RepasoRealizacionResponse.PreguntaRepaso(pregunta.getId(),
+              pregunta.getEnunciado(), multiple, respuestas.stream()
+              .map(r -> new RepasoRealizacionResponse.OpcionRepaso(r.getId(), r.getTexto(), r.getOrden()))
+              .toList()));
+    }
+    return new RepasoRealizacionResponse(id, realizacion.getTest().getId(),
+            realizacion.getTest().getNombre(), preguntas);
+  }
+
+  /** Corrige un repaso sin crear ni modificar entidades de realización. */
+  @Transactional(readOnly = true)
+  public ResultadoRepasoResponse corregirRepaso(Long id, String username, CorregirRepasoRequest request) {
+    RealizacionTest realizacion = realizacionRepository
+            .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
+            .orElseThrow(() -> new NotFoundException("Realización", id));
+    if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
+      throw new ConflictException("La realización " + id + " todavía no está finalizada");
+    }
+    Map<Long, RespuestaRealizacion> falladas = realizacion.getRespuestas().stream()
+            .filter(rr -> !rr.isCorrecta())
+            .collect(Collectors.toMap(rr -> rr.getPregunta().getId(), rr -> rr));
+    Map<Long, Set<Long>> marcadas = new HashMap<>();
+    for (CorregirRepasoRequest.RespuestaRepaso item : request.respuestas()) {
+      if (!falladas.containsKey(item.preguntaId()) || marcadas.containsKey(item.preguntaId())) {
+        throw new BusinessRuleException("El repaso solo admite una respuesta por pregunta fallada");
+      }
+      marcadas.put(item.preguntaId(), item.respuestaIds() == null
+              ? Set.of() : new HashSet<>(item.respuestaIds()));
+    }
+    List<Long> ids = new ArrayList<>(falladas.keySet());
+    Map<Long, List<Respuesta>> opciones = new HashMap<>();
+    for (Respuesta r : respuestaRepository.findByPreguntaIds(ids)) {
+      opciones.computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>()).add(r);
+    }
+    List<ResultadoRepasoResponse.PreguntaCorregida> corregidas = new ArrayList<>();
+    int aciertos = 0;
+    for (TestPregunta tp : testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(realizacion.getTest().getId())) {
+      Long preguntaId = tp.getPregunta().getId();
+      if (!falladas.containsKey(preguntaId)) continue;
+      List<Respuesta> respuestas = opciones.getOrDefault(preguntaId, List.of());
+      Set<Long> validas = respuestas.stream().map(Respuesta::getId).collect(Collectors.toSet());
+      Set<Long> elegidas = marcadas.getOrDefault(preguntaId, Set.of());
+      if (!validas.containsAll(elegidas)) {
+        throw new BusinessRuleException("Alguna respuesta no pertenece a la pregunta " + preguntaId);
+      }
+      Set<Long> correctas = respuestas.stream().filter(Respuesta::isCorrecta)
+              .map(Respuesta::getId).collect(Collectors.toSet());
+      boolean correcta = esCorrecta(elegidas, correctas);
+      if (correcta) aciertos++;
+      corregidas.add(new ResultadoRepasoResponse.PreguntaCorregida(preguntaId,
+              tp.getPregunta().getEnunciado(), correcta, elegidas.stream().sorted().toList(),
+              respuestas.stream().map(r -> new ResultadoRepasoResponse.OpcionCorregida(
+                      r.getId(), r.getTexto(), elegidas.contains(r.getId()), r.isCorrecta())).toList()));
+    }
+    return new ResultadoRepasoResponse(aciertos, corregidas.size() - aciertos, corregidas);
   }
 
   /**

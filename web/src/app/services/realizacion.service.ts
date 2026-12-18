@@ -4,10 +4,13 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Pagina } from '../shared/models/pagina.model';
 import {
+  CorregirRepasoRequest,
   FinalizarRealizacionRequest,
   RealizacionIniciada,
   RealizacionResumen,
+  RepasoRealizacion,
   ResultadoRealizacion,
+  ResultadoRepaso,
 } from '../shared/models/realizacion.model';
 import { ID_REALIZACION_MOCK, mockFinalizar, mockIniciar } from './realizacion.mock';
 
@@ -44,6 +47,19 @@ export class RealizacionService {
       cuerpo,
     );
   }
+
+  /** Preguntas falladas de una realización; el endpoint no revela sus soluciones. */
+  obtenerRepaso(id: number): Observable<RepasoRealizacion> {
+    return this.http.get<RepasoRealizacion>(`${environment.apiUrl}/realizaciones/${id}/repaso`);
+  }
+
+  /** Corrección efímera del repaso, sin persistir una nueva realización. */
+  corregirRepaso(id: number, cuerpo: CorregirRepasoRequest): Observable<ResultadoRepaso> {
+    return this.http.post<ResultadoRepaso>(
+      `${environment.apiUrl}/realizaciones/${id}/repaso/corregir`, cuerpo,
+    );
+  }
+
 
   /** Historial paginado del usuario (T-27). */
   historial(page: number, size: number): Observable<Pagina<RealizacionResumen>> {
