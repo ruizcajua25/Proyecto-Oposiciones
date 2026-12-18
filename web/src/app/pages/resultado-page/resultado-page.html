@@ -30,6 +30,13 @@
         </button>
       </div>
     } @else if (resultado(); as r) {
+      @if (tieneFallos()) {
+        <div class="mb-3">
+          <a class="btn btn-aula" [routerLink]="['/realizaciones', r.id, 'repaso']">
+            Repasar preguntas falladas
+          </a>
+        </div>
+      }
       <ol class="list-unstyled d-grid gap-3">
         @for (p of r.preguntas; track p.preguntaId; let i = $index) {
           <li class="aula-superficie p-3">

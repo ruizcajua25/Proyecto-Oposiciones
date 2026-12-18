@@ -83,3 +83,35 @@ export interface ResultadoRealizacion {
   puntuacionMaxima: number;
   preguntas: ResultadoPregunta[];
 }
+
+
+
+/** GET /realizaciones/{id}/repaso: no expone las respuestas correctas. */
+export interface RepasoRealizacion {
+  realizacionId: number;
+  testId: number;
+  testNombre: string;
+  preguntas: PreguntaRepaso[];
+}
+export interface PreguntaRepaso {
+  id: number;
+  enunciado: string;
+  multiple: boolean;
+  respuestas: OpcionRespuesta[];
+}
+export interface CorregirRepasoRequest {
+  respuestas: RespuestaPreguntaRequest[];
+}
+export interface ResultadoRepaso {
+  aciertos: number;
+  fallos: number;
+  preguntas: PreguntaRepasoCorregida[];
+}
+export interface PreguntaRepasoCorregida {
+  preguntaId: number;
+  enunciado: string;
+  correcta: boolean;
+  respuestasSeleccionadas: number[];
+  opciones: { id: number; texto: string; seleccionada: boolean; correcta: boolean }[];
+}
+

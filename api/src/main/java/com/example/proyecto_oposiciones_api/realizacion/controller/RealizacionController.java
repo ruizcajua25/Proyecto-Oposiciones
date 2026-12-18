@@ -1,8 +1,6 @@
 package com.example.proyecto_oposiciones_api.realizacion.controller;
 
-import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest;
-import com.example.proyecto_oposiciones_api.realizacion.dto.RealizacionResumenResponse;
-import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse;
+import com.example.proyecto_oposiciones_api.realizacion.dto.*;
 import com.example.proyecto_oposiciones_api.realizacion.service.RealizacionService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
@@ -10,12 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PagedModel;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/realizaciones")
@@ -44,6 +37,20 @@ public class RealizacionController {
   @GetMapping("/{id}")
   public ResultadoRealizacionResponse detalle(@PathVariable Long id, Authentication authentication) {
     return realizacionService.detalle(id, authentication.getName());
+  }
+
+  /** Preguntas falladas de una realización propia, sin incluir las soluciones. */
+  @GetMapping("/{id}/repaso")
+  public RepasoRealizacionResponse repaso(@PathVariable Long id, Authentication authentication) {
+    return realizacionService.obtenerRepaso(id, authentication.getName());
+  }
+
+  /** Corrige el repaso de forma efímera: no crea ni actualiza realizaciones. */
+  @PostMapping("/{id}/repaso/corregir")
+  public ResultadoRepasoResponse corregirRepaso(
+          @PathVariable Long id, Authentication authentication,
+          @Valid @RequestBody CorregirRepasoRequest request) {
+    return realizacionService.corregirRepaso(id, authentication.getName(), request);
   }
 
   /** Finaliza una realización del usuario autenticado y devuelve su resultado. */

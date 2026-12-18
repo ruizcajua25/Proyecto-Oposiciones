@@ -1,5 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, inject, input, numberAttribute, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, numberAttribute, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RealizacionService } from '../../services/realizacion.service';
 import { ResultadoRealizacion } from '../../shared/models/realizacion.model';
@@ -20,6 +20,9 @@ export class ResultadoPage implements OnInit {
   protected readonly resultado = signal<ResultadoRealizacion | null>(null);
   protected readonly cargando = signal(true);
   protected readonly error = signal<string | null>(null);
+  protected readonly tieneFallos = computed(
+    () => this.resultado()?.preguntas.some((p) => !p.correcta) ?? false,
+  );
 
   ngOnInit(): void {
     this.cargar();
