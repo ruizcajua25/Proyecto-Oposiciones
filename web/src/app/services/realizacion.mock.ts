@@ -69,6 +69,12 @@ export function mockFinalizar(
       puntuacionMaxima: 1,
       respuestasSeleccionadas: marcadas,
       respuestasCorrectas: correctas,
+      opciones: p.opciones.map((texto, j) => ({
+        id: idOpcion(i, j),
+        texto,
+        seleccionada: marcadas.includes(idOpcion(i, j)),
+        correcta: correctas.includes(idOpcion(i, j)),
+      })),
     };
   });
   return of({

@@ -1,9 +1,140 @@
-.aula-nav {
-	border-bottom: 1px solid var(--aula-borde);
-	background: var(--aula-superficie);
+/* Menú lateral del diseño de Figma: claro para USER, marrón oscuro para ADMIN. */
+:host {
+  display: block;
+  flex: 0 0 252px;
+  width: 252px;
+  background: #fffdfb;
+  border-right: 1px solid #e4c9bb;
+  color: #521c0d;
+  --menu-borde: #e4c9bb;
+  --menu-activo-fondo: #fff0e0;
+  --menu-titulo: #71483c;
+  --menu-texto: #521c0d;
+  --menu-boton-fondo: #fffdfb;
+}
+:host(.menu-admin) {
+  background: #42170d;
+  border-right: 0;
+  color: #f4e7e1;
+  --menu-borde: #774434;
+  --menu-activo-fondo: #ff9b45;
+  --menu-titulo: #ff9b45;
+  --menu-texto: #f4e7e1;
+  --menu-boton-fondo: #501c0f;
+}
+:host(.menu-contraido) {
+  flex-basis: 72px;
+  width: 72px;
 }
 
-.aula-nav .nav-link.active {
-	color: var(--aula-marca);
-	font-weight: 700;
+.menu {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 18px 28px;
+}
+.menu-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.menu-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.menu-titulo {
+  margin: 0;
+  padding: 0 12px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--menu-titulo);
+}
+
+.menu-contraer,
+.menu-enlace {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--menu-texto);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-contraer {
+  height: 40px;
+  padding: 0 9px 0 8px;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 18px;
+  border: 1px solid var(--menu-borde);
+  background: var(--menu-boton-fondo);
+}
+.menu-enlace:hover {
+  background: color-mix(in srgb, var(--menu-activo-fondo) 55%, transparent);
+}
+.menu-enlace.activo {
+  background: var(--menu-activo-fondo);
+  font-weight: 700;
+  color: #521c0d;
+}
+.menu-contraer:focus-visible,
+.menu-enlace:focus-visible {
+  outline: 2px solid #ff9b45;
+  outline-offset: 2px;
+}
+.menu-enlace img,
+.menu-contraer img {
+  flex: 0 0 auto;
+}
+
+.menu-sesion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.menu-sesion hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--menu-borde);
+  opacity: 1;
+}
+
+:host(.menu-contraido) .menu-texto {
+  display: none;
+}
+:host(.menu-contraido) .menu {
+  padding-inline: 12px;
+}
+:host(.menu-contraido) .menu-contraer,
+:host(.menu-contraido) .menu-enlace {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+@media (max-width: 767.98px) {
+  :host,
+  :host(.menu-contraido) {
+    flex-basis: auto;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #e4c9bb;
+  }
+  .menu {
+    padding: 12px 18px;
+  }
 }

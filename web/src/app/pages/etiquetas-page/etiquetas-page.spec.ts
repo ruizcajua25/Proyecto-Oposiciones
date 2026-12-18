@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -16,7 +17,7 @@ describe('EtiquetasPage', () => {
   let http: HttpTestingController;
 
   function crear(rol: Rol | null): HTMLElement {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
     TestBed.inject(AuthService).rol.set(rol);
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(EtiquetasPage);
@@ -39,14 +40,14 @@ describe('EtiquetasPage', () => {
 
   it('ADMIN ve los controles de creación, edición y borrado', () => {
     const el = crear('ADMIN');
-    expect(botones(el)).toContain('Nueva etiqueta');
+    expect(botones(el)).toContain('+ Nueva etiqueta');
     expect(botones(el).filter((t) => t === 'Editar').length).toBe(2);
     expect(botones(el).filter((t) => t === 'Eliminar').length).toBe(2);
   });
 
   it('muestra el mensaje del servidor en el campo cuando el nombre está duplicado (409)', () => {
     const el = crear('ADMIN');
-    (Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Nueva etiqueta') as HTMLButtonElement).click();
+    (Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.trim() === '+ Nueva etiqueta') as HTMLButtonElement).click();
     fixture.detectChanges();
 
     const input = el.querySelector('#nombre-etiqueta') as HTMLInputElement;
@@ -67,7 +68,7 @@ describe('EtiquetasPage', () => {
 
   it('no envía el formulario si el nombre no es válido', () => {
     const el = crear('ADMIN');
-    (Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Nueva etiqueta') as HTMLButtonElement).click();
+    (Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.trim() === '+ Nueva etiqueta') as HTMLButtonElement).click();
     fixture.detectChanges();
 
     const input = el.querySelector('#nombre-etiqueta') as HTMLInputElement;
@@ -97,7 +98,7 @@ describe('EtiquetasPage', () => {
   });
 
   it('muestra error y permite reintentar si falla la carga', () => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(EtiquetasPage);
     fixture.detectChanges();

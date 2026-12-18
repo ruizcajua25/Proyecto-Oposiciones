@@ -1,0 +1,108 @@
+/* Estructura general del diseño de Figma: cabecera, menú lateral + contenido, pie. */
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4e7e1;
+}
+.shell-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 72px;
+  padding: 0 32px;
+  background: #fffdfb;
+  border-bottom: 1px solid #e4c9bb;
+}
+.shell-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #521c0d;
+  text-decoration: none;
+}
+.shell-monograma {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #521c0d;
+  color: #fff;
+  font-size: 22px;
+  line-height: 26px;
+}
+.shell-nombre {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+}
+.shell-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #71483c;
+}
+.shell-rol {
+  padding: 6px 11px;
+  border-radius: 99px;
+  background: #fff0e0;
+  color: #521c0d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 1.1px;
+}
+.shell-rol--admin {
+  background: #521c0d;
+  color: #fff;
+}
+
+.shell-trabajo {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+.shell-contenido {
+  flex: 1;
+  min-width: 0;
+  background: #f4e7e1;
+}
+/* Las pantallas ya no ocupan toda la ventana: el fondo y el alto los da el layout. */
+.shell-contenido :is(.aula-pagina) {
+  min-height: 0;
+  background: transparent;
+}
+
+.shell-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 56px;
+  padding: 0 32px;
+  background: #fffdfb;
+  border-top: 1px solid #e4c9bb;
+  font-size: 13px;
+  line-height: 16px;
+  color: #71483c;
+}
+.shell-pie-marca {
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .shell-trabajo {
+    flex-direction: column;
+  }
+  .shell-cabecera,
+  .shell-pie {
+    padding: 12px 18px;
+  }
+}

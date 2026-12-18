@@ -8,7 +8,6 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-login-page',
   templateUrl: './login-page.html',
-  styleUrl: './login-page.css',
 })
 export class LoginPage {
   private readonly fb = inject(FormBuilder).nonNullable;
@@ -39,7 +38,7 @@ export class LoginPage {
     this.enviando.set(true);
     this.errorServidor.set(null);
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigate(['/tests']),
+      next: () => this.router.navigate(['/']),
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
         this.errorServidor.set(this.mensajeDeError(e));

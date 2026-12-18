@@ -2,7 +2,7 @@
   <div class="container py-4">
     <header class="aula-cabecera mb-4">
       <div>
-        <p class="aula-migas">Administración / Contenidos</p>
+        <p class="aula-migas">{{ esAdmin() ? 'Administración / Contenidos' : 'Mi espacio / Práctica' }}</p>
         <h1>{{ esAdmin() ? 'Gestionar tests' : 'Tests' }}</h1>
         @if (esAdmin()) {
           <p>Crea, edita o elimina los tests de Aula Opositora.</p>

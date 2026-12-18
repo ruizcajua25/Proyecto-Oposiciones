@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AuthService } from '../../core/services/auth.service';
 import { EtiquetaForm } from '../../components/etiqueta-form/etiqueta-form';
@@ -10,7 +11,7 @@ import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
  * borrar (con confirmación).
  */
 @Component({
-  imports: [EtiquetaForm],
+  imports: [EtiquetaForm, RouterLink],
   selector: 'app-etiquetas-page',
   templateUrl: './etiquetas-page.html',
 })

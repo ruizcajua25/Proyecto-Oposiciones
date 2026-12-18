@@ -1,10 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { Pagina } from '../shared/models/pagina.model';
 import {
   FinalizarRealizacionRequest,
   RealizacionIniciada,
+  RealizacionResumen,
   ResultadoRealizacion,
 } from '../shared/models/realizacion.model';
 import { ID_REALIZACION_MOCK, mockFinalizar, mockIniciar } from './realizacion.mock';
@@ -41,5 +43,16 @@ export class RealizacionService {
       `${environment.apiUrl}/realizaciones/${id}/finalizar`,
       cuerpo,
     );
+  }
+
+  /** Historial paginado del usuario (T-27). */
+  historial(page: number, size: number): Observable<Pagina<RealizacionResumen>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<Pagina<RealizacionResumen>>(`${environment.apiUrl}/realizaciones`, { params });
+  }
+
+  /** Detalle del resultado de una realización ya finalizada (T-27). */
+  resultado(id: number): Observable<ResultadoRealizacion> {
+    return this.http.get<ResultadoRealizacion>(`${environment.apiUrl}/realizaciones/${id}`);
   }
 }

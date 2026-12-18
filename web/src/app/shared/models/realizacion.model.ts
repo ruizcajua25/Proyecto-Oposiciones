@@ -1,5 +1,25 @@
 export type EstadoRealizacion = 'EN_CURSO' | 'FINALIZADA';
 
+/** Fila del historial (GET /api/realizaciones). */
+export interface RealizacionResumen {
+  id: number;
+  testId: number;
+  testNombre: string;
+  estado: EstadoRealizacion;
+  fechaInicio: string;
+  fechaFin: string | null;
+  puntuacionObtenida: number | null;
+  puntuacionMaxima: number | null;
+}
+
+/** Opción de una pregunta ya corregida, con lo que marcó el usuario y la solución. */
+export interface OpcionResultado {
+  id: number;
+  texto: string;
+  seleccionada: boolean;
+  correcta: boolean;
+}
+
 /** Opción de respuesta tal y como llega al realizar el test: nunca incluye `correcta` (RN-11). */
 export interface OpcionRespuesta {
   id: number;
@@ -49,6 +69,7 @@ export interface ResultadoPregunta {
   puntuacionMaxima: number;
   respuestasSeleccionadas: number[];
   respuestasCorrectas: number[];
+  opciones: OpcionResultado[];
 }
 
 /** Respuesta de PUT /api/realizaciones/{id}/finalizar (ResultadoRealizacionResponse). */
@@ -57,7 +78,7 @@ export interface ResultadoRealizacion {
   testId: number;
   estado: EstadoRealizacion;
   fechaInicio: string;
-  fechaFin: string;
+  fechaFin: string | null;
   puntuacionObtenida: number;
   puntuacionMaxima: number;
   preguntas: ResultadoPregunta[];

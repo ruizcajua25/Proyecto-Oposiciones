@@ -1,2 +1,28 @@
-<app-menu />
-<router-outlet />
+@if (auth.autenticado()) {
+  <div class="shell">
+    <header class="shell-cabecera">
+      <a class="shell-marca" routerLink="/">
+        <span class="shell-monograma" aria-hidden="true">a.</span>
+        <span class="shell-nombre">Aula Opositora</span>
+      </a>
+      <div class="shell-area">
+        <span>{{ esAdmin() ? 'Administración de Aula Opositora' : 'Preparación para la Junta de Andalucía' }}</span>
+        <span class="shell-rol" [class.shell-rol--admin]="esAdmin()">{{ auth.rol() }}</span>
+      </div>
+    </header>
+
+    <div class="shell-trabajo">
+      <app-menu />
+      <div class="shell-contenido">
+        <router-outlet />
+      </div>
+    </div>
+
+    <footer class="shell-pie">
+      <span class="shell-pie-marca">Aula Opositora &nbsp;/&nbsp; Preparación de oposiciones</span>
+      <span>{{ esAdmin() ? 'Área de administración' : 'Recurso de práctica no oficial' }}</span>
+    </footer>
+  </div>
+} @else {
+  <router-outlet />
+}
