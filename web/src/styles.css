@@ -56,13 +56,13 @@
 }
 
 .btn-aula {
-  --bs-btn-bg: var(--aula-naranja);
-  --bs-btn-border-color: var(--aula-naranja);
+  --bs-btn-bg: #f08a30;
+  --bs-btn-border-color: #f08a30;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #f08a30;
-  --bs-btn-hover-border-color: #f08a30;
-  --bs-btn-disabled-bg: var(--aula-naranja);
-  --bs-btn-disabled-border-color: var(--aula-naranja);
+  --bs-btn-hover-bg: #d9771f;
+  --bs-btn-hover-border-color: #d9771f;
+  --bs-btn-disabled-bg: #f08a30;
+  --bs-btn-disabled-border-color: #f08a30;
   --bs-btn-color: var(--aula-marca);
   --bs-btn-hover-color: var(--aula-marca);
   font-weight: 600;
