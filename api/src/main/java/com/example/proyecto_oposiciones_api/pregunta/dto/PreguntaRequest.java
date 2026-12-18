@@ -15,7 +15,6 @@ public record PreguntaRequest(
 
         @NotEmpty(message = "La pregunta debe incluir respuestas")
         @Size(min = 2, max = 6, message = "La pregunta debe tener entre 2 y 6 respuestas")
-        @Valid
-        List<@NotNull(message = "Las respuestas no pueden ser nulas") RespuestaRequest> respuestas
+        List<@Valid @NotNull(message = "Las respuestas no pueden ser nulas") RespuestaRequest> respuestas
 ) {
 }
