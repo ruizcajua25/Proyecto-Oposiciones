@@ -6,6 +6,7 @@ import { EtiquetaService } from '../../services/etiqueta.service';
 import { RealizacionService } from '../../services/realizacion.service';
 import { TestService } from '../../services/test.service';
 import { Etiqueta } from '../../shared/models/etiqueta.model';
+import { EstadisticasPorTest, Test } from '../../shared/models/test.model';
 import { FiltroTests, Test } from '../../shared/models/test.model';
 import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -48,6 +49,7 @@ export class CatalogoTestsPage implements OnInit {
   protected readonly tests = signal<TestCatalogo[]>([]);
   protected readonly etiquetas = signal<Etiqueta[]>([]);
   protected readonly pagina = signal(0);
+  protected readonly estadisticas = signal<Record<number, EstadisticasPorTest>>({});
   protected readonly totalPaginas = signal(0);
   protected readonly totalElementos = signal(0);
   protected readonly cargando = signal(false);
@@ -101,6 +103,23 @@ constructor() {
   ngOnInit(): void {
     this.etiquetaService.listar().subscribe({ next: (e) => this.etiquetas.set(e), error: () => {} });
     this.cargar(0);
+    this.testService.estadisticasPorTest().subscribe({
+      next: (lista) => {
+        const mapa: Record<number, EstadisticasPorTest> = {};
+        for (const e of lista) {
+          mapa[e.testId] = e;
+        }
+        this.estadisticas.set(mapa);
+      },
+      error: () => {},
+    });
+  }
+
+  protected formatearTiempo(segundos: number | null): string {
+    if (segundos == null) return '—';
+    const min = Math.floor(segundos / 60);
+    const seg = segundos % 60;
+    return min > 0 ? `${min}m ${seg}s` : `${seg}s`;
   }
 
   protected numero(indice: number): string {

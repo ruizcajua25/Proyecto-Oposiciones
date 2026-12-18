@@ -78,6 +78,19 @@ public interface EstadisticaRepository extends Repository<RespuestaRealizacion, 
   List<Grupo> porTest(
       @Param("username") String username, @Param("estado") EstadoRealizacion estado);
 
+  /** Realizaciones finalizadas del usuario con sus totales de aciertos y tiempos. */
+  @Query(
+          """
+          select new com.example.proyecto_oposiciones_api.estadistica.repository.EstadisticaRepository$IntentoPorTest(
+              r.test.id, r.id, r.fechaInicio, r.fechaFin, r.puntuacionObtenida, r.puntuacionMaxima,
+              count(rr.id), count(case when rr.correcta = true then 1 end))
+          from RealizacionTest r left join r.respuestas rr
+          where r.estado = :estado and lower(r.usuario.username) = lower(:username)
+          group by r.test.id, r.id, r.fechaInicio, r.fechaFin, r.puntuacionObtenida, r.puntuacionMaxima
+          order by r.fechaFin desc
+          """)
+  List<IntentoPorTest> intentosPorTest(
+          @Param("username") String username, @Param("estado") EstadoRealizacion estado);
   /** Totales globales: preguntas respondidas, correctas y sin responder. */
   record Totales(long intentos, long preguntas, long aciertos) {}
 
@@ -85,4 +98,14 @@ public interface EstadisticaRepository extends Repository<RespuestaRealizacion, 
       Long realizacionId, Instant fecha, String testNombre, long preguntas, long aciertos) {}
 
   record Grupo(Long id, String nombre, long realizaciones, long preguntas, long aciertos) {}
+
+  record IntentoPorTest(
+          Long testId,
+          Long realizacionId,
+          Instant fechaInicio,
+          Instant fechaFin,
+          java.math.BigDecimal puntuacionObtenida,
+          java.math.BigDecimal puntuacionMaxima,
+          long preguntas,
+          long aciertos) {}
 }

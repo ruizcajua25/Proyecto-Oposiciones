@@ -44,3 +44,15 @@ export interface FiltroTests {
   page: number;
   size: number;
 }
+
+export interface EstadisticasPorTest {
+  testId: number;
+  intentos: number;
+  notaMedia: number | null;
+  mejorNota: number | null;
+  ultimaNota: number | null;
+  ultimaFecha: string | null;
+  tendencia: number | null;
+  tiempoMedioSegundos: number | null;
+  porcentajeAciertos: number | null;
+}

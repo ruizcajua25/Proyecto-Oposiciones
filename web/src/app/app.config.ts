@@ -22,5 +22,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])), // añade el JWT y cierra sesión en 401
     importProvidersFrom(NgbModule),
     importProvidersFrom(NgbModule),
+    importProvidersFrom(NgbModule),
   ],
 };
