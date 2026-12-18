@@ -9,6 +9,9 @@ import com.example.proyecto_oposiciones_api.realizacion.domain.EstadoRealizacion
 import com.example.proyecto_oposiciones_api.realizacion.domain.RealizacionTest;
 import com.example.proyecto_oposiciones_api.realizacion.domain.RespuestaRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest;
+import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse;
+import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse.OpcionRealizacion;
+import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse.PreguntaRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest.RespuestaPreguntaRequest;
 import com.example.proyecto_oposiciones_api.pregunta.repository.RespuestaRepository;
 import com.example.proyecto_oposiciones_api.realizacion.dto.RealizacionResumenResponse;
@@ -16,7 +19,11 @@ import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacion
 import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse.Opcion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse.ResultadoPregunta;
 import com.example.proyecto_oposiciones_api.realizacion.repository.RealizacionTestRepository;
+import com.example.proyecto_oposiciones_api.test.domain.Test;
 import com.example.proyecto_oposiciones_api.test.domain.TestPregunta;
+import com.example.proyecto_oposiciones_api.test.repository.TestRepository;
+import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
+import com.example.proyecto_oposiciones_api.usuario.repository.UsuarioRepository;
 import com.example.proyecto_oposiciones_api.test.repository.TestPreguntaRepository;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -25,6 +32,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
@@ -38,14 +46,92 @@ public class RealizacionService {
   private final RealizacionTestRepository realizacionRepository;
   private final TestPreguntaRepository testPreguntaRepository;
   private final RespuestaRepository respuestaRepository;
+  private final TestRepository testRepository;
+  private final UsuarioRepository usuarioRepository;
 
   public RealizacionService(
       RealizacionTestRepository realizacionRepository,
       TestPreguntaRepository testPreguntaRepository,
-      RespuestaRepository respuestaRepository) {
+      RespuestaRepository respuestaRepository,
+      TestRepository testRepository,
+      UsuarioRepository usuarioRepository) {
     this.realizacionRepository = realizacionRepository;
     this.testPreguntaRepository = testPreguntaRepository;
     this.respuestaRepository = respuestaRepository;
+    this.testRepository = testRepository;
+    this.usuarioRepository = usuarioRepository;
+  }
+
+  /** Resultado de iniciar: la realización y si se ha creado ahora o se ha reutilizado (RN-10). */
+  public record InicioRealizacion(IniciarRealizacionResponse realizacion, boolean creada) {}
+
+  /**
+   * Inicia una realización del test (RN-10, RN-11). Si el usuario ya tiene una EN_CURSO de ese test
+   * la reutiliza; si no, crea una nueva. Un test inactivo o sin preguntas no se puede realizar
+   * (409). Hace un número fijo de consultas, sin importar cuántas preguntas tenga el test.
+   */
+  @Transactional
+  public InicioRealizacion iniciar(Long testId, String username) {
+    Test test =
+        testRepository.findById(testId).orElseThrow(() -> new NotFoundException("Test", testId));
+    if (!test.isActivo()) {
+      throw new ConflictException("El test " + testId + " está inactivo y no se puede realizar");
+    }
+    List<TestPregunta> preguntasTest =
+        testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(testId);
+    if (preguntasTest.isEmpty()) {
+      throw new ConflictException("El test " + testId + " no tiene preguntas");
+    }
+
+    Usuario usuario =
+        usuarioRepository
+            .findByUsernameIgnoreCase(username)
+            .orElseThrow(() -> new NotFoundException("Usuario " + username + " no encontrado"));
+
+    Optional<RealizacionTest> enCurso =
+        realizacionRepository.findByUsuarioIdAndTestIdAndEstado(
+            usuario.getId(), testId, EstadoRealizacion.EN_CURSO);
+    boolean creada = enCurso.isEmpty();
+    RealizacionTest realizacion =
+        enCurso.orElseGet(() -> realizacionRepository.save(new RealizacionTest(usuario, test)));
+
+    return new InicioRealizacion(aRespuestaInicio(realizacion, test, preguntasTest), creada);
+  }
+
+  /** Construye el DTO sin el campo "correcta" (RN-11): las opciones solo llevan id, texto y orden. */
+  private IniciarRealizacionResponse aRespuestaInicio(
+      RealizacionTest realizacion, Test test, List<TestPregunta> preguntasTest) {
+    List<Long> preguntaIds = preguntasTest.stream().map(tp -> tp.getPregunta().getId()).toList();
+    Map<Long, List<OpcionRealizacion>> opcionesPorPregunta = new HashMap<>();
+    for (Respuesta r : respuestaRepository.findByPreguntaIds(preguntaIds)) {
+      opcionesPorPregunta
+          .computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>())
+          .add(new OpcionRealizacion(r.getId(), r.getTexto(), r.getOrden()));
+    }
+
+    BigDecimal maxima = BigDecimal.ZERO;
+    List<PreguntaRealizacion> preguntas = new ArrayList<>();
+    for (TestPregunta tp : preguntasTest) {
+      Pregunta pregunta = tp.getPregunta();
+      maxima = maxima.add(tp.getPuntuacion());
+      preguntas.add(
+          new PreguntaRealizacion(
+              pregunta.getId(),
+              pregunta.getEnunciado(),
+              tp.getOrden(),
+              tp.getPuntuacion(),
+              opcionesPorPregunta.getOrDefault(pregunta.getId(), List.of())));
+    }
+
+    return new IniciarRealizacionResponse(
+        realizacion.getId(),
+        test.getId(),
+        test.getNombre(),
+        test.getDescripcion(),
+        realizacion.getEstado(),
+        realizacion.getFechaInicio(),
+        maxima,
+        preguntas);
   }
 
   /** Historial del usuario autenticado, paginado. */
