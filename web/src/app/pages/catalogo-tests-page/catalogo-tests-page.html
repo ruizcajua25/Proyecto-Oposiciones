@@ -24,6 +24,11 @@
           formControlName="nombre"
           autocomplete="off"
         />
+        @if (textoBusqueda()) {
+          <button type="button" class="btn btn-aula-claro" (click)="limpiarBusqueda()">
+            Limpiar
+          </button>
+        }
         <button type="submit" class="btn btn-aula">Buscar</button>
       </form>
     </div>

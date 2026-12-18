@@ -7,7 +7,11 @@ import { RealizacionService } from '../../services/realizacion.service';
 import { TestService } from '../../services/test.service';
 import { Etiqueta } from '../../shared/models/etiqueta.model';
 import { EstadisticasPorTest, Test } from '../../shared/models/test.model';
+import { FiltroTests, Test } from '../../shared/models/test.model';
 import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, filter, of, Subject, switchMap } from 'rxjs';
+import { textoDeBusqueda } from '../../shared/utils/busqueda-dinamica';
 
 export const TAMANO_PAGINA_CATALOGO = 9;
 
@@ -32,6 +36,16 @@ export class CatalogoTestsPage implements OnInit {
     etiquetaId: new FormControl<number | null>(null),
   });
 
+  /** Texto del buscador en este momento, para mostrar u ocultar el botón de limpiar. */
+  protected readonly textoBusqueda = toSignal(this.filtros.controls.nombre.valueChanges, {
+    initialValue: this.filtros.controls.nombre.value,
+  });
+
+  /** Cada carga pasa por aquí: `switchMap` descarta la respuesta de la petición anterior. */
+  private readonly peticiones = new Subject<FiltroTests>();
+  /** Último texto (recortado) con el que se consultó, para no repetir la misma petición. */
+  private textoAplicado = '';
+
   protected readonly tests = signal<TestCatalogo[]>([]);
   protected readonly etiquetas = signal<Etiqueta[]>([]);
   protected readonly pagina = signal(0);
@@ -51,6 +65,40 @@ export class CatalogoTestsPage implements OnInit {
   );
   protected readonly hayAnterior = computed(() => this.pagina() > 0);
   protected readonly haySiguiente = computed(() => this.pagina() + 1 < this.totalPaginas());
+
+constructor() {
+    this.peticiones
+      .pipe(
+        switchMap((filtro) =>
+          this.testService.listar(filtro).pipe(
+            catchError((error: unknown) => {
+              this.errorCarga.set(mensajeErrorHttp(error));
+              this.cargando.set(false);
+              return of(null);
+            }),
+          ),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((respuesta) => {
+        if (!respuesta) {
+          return;
+        }
+        this.tests.set(respuesta.content);
+        this.pagina.set(respuesta.page.number);
+        this.totalPaginas.set(respuesta.page.totalPages);
+        this.totalElementos.set(respuesta.page.totalElements);
+        this.cargando.set(false);
+      });
+
+    // Búsqueda dinámica. Si Enter o «Limpiar» ya cargaron este texto, no se vuelve a pedir.
+    textoDeBusqueda(this.filtros.controls.nombre)
+      .pipe(
+        filter((texto) => texto !== this.textoAplicado),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.buscar());
+  }
 
   ngOnInit(): void {
     this.etiquetaService.listar().subscribe({ next: (e) => this.etiquetas.set(e), error: () => {} });
@@ -80,6 +128,11 @@ export class CatalogoTestsPage implements OnInit {
 
   protected buscar(): void {
     this.cargar(0);
+  }
+
+  protected limpiarBusqueda(): void {
+    this.filtros.controls.nombre.setValue('');
+    this.buscar();
   }
 
   protected cargar(pagina = this.pagina()): void {
