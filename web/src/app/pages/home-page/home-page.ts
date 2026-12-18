@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { RealizacionService } from '../../services/realizacion.service';
 import { TestService } from '../../services/test.service';
@@ -16,6 +17,7 @@ import { Test, TestEstado } from '../../shared/models/test.model';
 export class HomePage implements OnInit {
   private readonly tests = inject(TestService);
   private readonly realizaciones = inject(RealizacionService);
+  private readonly router = inject(Router);
   protected readonly esAdmin = inject(AuthService).esAdmin;
 
   protected readonly catalogo = signal<Test[]>([]);
@@ -23,6 +25,8 @@ export class HomePage implements OnInit {
   protected readonly realizados = signal<number | null>(null);
   protected readonly cargando = signal(true);
   protected readonly error = signal(false);
+  protected readonly iniciando = signal<number | null>(null);
+  protected readonly errorIniciar = signal<string | null>(null);
 
   protected readonly realizadosTexto = computed(() => String(this.realizados() ?? 0).padStart(2, '0'));
 
@@ -47,6 +51,27 @@ export class HomePage implements OnInit {
     }
   }
 
+  protected empezar(test: Test): void {
+    if (this.iniciando() !== null) return;
+    this.iniciando.set(test.id);
+    this.errorIniciar.set(null);
+
+    this.realizaciones.iniciar(test.id).subscribe({
+      next: (r) => {
+        this.iniciando.set(null);
+        this.router.navigate(['/realizaciones', r.id], { state: { realizacion: r } });
+      },
+      error: (err: HttpErrorResponse) => {
+        this.iniciando.set(null);
+        this.errorIniciar.set(
+          err.status === 409
+            ? 'Este test no está disponible o no tiene preguntas.'
+            : 'No se ha podido iniciar el test. Inténtalo de nuevo.',
+        );
+      },
+    });
+  }
+  
   protected pad(n: number): string {
     return String(n).padStart(2, '0');
   }
