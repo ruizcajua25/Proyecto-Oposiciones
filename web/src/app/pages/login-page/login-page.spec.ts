@@ -52,7 +52,7 @@ describe('LoginPage', () => {
     const auth = TestBed.inject(AuthService);
     expect(auth.token()).toBe('abc');
     expect(auth.esAdmin()).toBe(true);
-    expect(navigate).toHaveBeenCalledWith(['/tests']);
+    expect(navigate).toHaveBeenCalledWith(['/']);
   });
 
   it('muestra error con credenciales inválidas', () => {

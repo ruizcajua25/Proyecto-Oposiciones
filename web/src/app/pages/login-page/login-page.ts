@@ -38,7 +38,7 @@ export class LoginPage {
     this.enviando.set(true);
     this.errorServidor.set(null);
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigate(['/tests']),
+      next: () => this.router.navigate(['/']),
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
         this.errorServidor.set(this.mensajeDeError(e));
