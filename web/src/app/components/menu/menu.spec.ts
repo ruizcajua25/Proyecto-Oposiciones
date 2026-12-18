@@ -27,12 +27,13 @@ describe('Menu', () => {
     expect(crear(null).querySelector('nav')).toBeNull();
   });
 
-  it('USER ve Tests y no Etiquetas; ambos ven cambiar contraseña', () => {
-    const el = crear('USER');
-    expect(el.textContent).toContain('Tests');
-    expect(el.textContent).not.toContain('Etiquetas');
-    expect(el.textContent).toContain('Cambiar contraseña');
-  });
+it('USER ve Catálogo de tests y Estadísticas, y no Etiquetas; ambos ven cambiar contraseña', () => {
+  const el = crear('USER');
+  expect(el.textContent).toContain('Catálogo de tests');
+  expect(el.textContent).toContain('Estadísticas');
+  expect(el.textContent).not.toContain('Etiquetas');
+  expect(el.textContent).toContain('Cambiar contraseña');
+});
 
   it('ADMIN ve Etiquetas', () => {
     expect(crear('ADMIN').textContent).toContain('Etiquetas');
