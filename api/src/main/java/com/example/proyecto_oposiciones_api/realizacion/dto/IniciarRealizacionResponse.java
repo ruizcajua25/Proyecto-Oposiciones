@@ -21,12 +21,7 @@ public record IniciarRealizacionResponse(
 
   /** Pregunta en el orden del test, con la puntuación que vale dentro de él. */
   public record PreguntaRealizacion(
-      Long id,
-      String enunciado,
-      int orden,
-      BigDecimal puntuacion,
-      boolean multiple,
-      List<OpcionRealizacion> opciones) {}
+      Long id, String enunciado, int orden, BigDecimal puntuacion, List<OpcionRealizacion> opciones) {}
 
   /** Opción de respuesta: solo identificador, texto y orden de presentación. */
   public record OpcionRealizacion(Long id, String texto, int orden) {}

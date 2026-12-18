@@ -49,7 +49,7 @@ class ConsultaRealizacionTest {
     usuarioRepository.save(new Usuario("otrocon", "otrocon@test.com", "123456", Rol.USER));
 
     p1 = pregunta("Primera", admin, true, false);
-    p2 = pregunta("Segunda", admin, false, true);
+    p2 = pregunta("Segunda", admin, false, true, true);
     com.example.proyecto_oposiciones_api.test.domain.Test test =
         new com.example.proyecto_oposiciones_api.test.domain.Test("Test consulta", null, admin);
     test.agregarPregunta(p1, new BigDecimal("2.00"), 1);
@@ -99,6 +99,38 @@ class ConsultaRealizacionTest {
   void detalleDeOtroUsuario_devuelve404() throws Exception {
     finalizarComoAnaAutenticada();
     mockMvc.perform(get("/api/realizaciones/{id}", finalizada.getId())).andExpect(status().isNotFound());
+  }
+
+  @Test
+  @WithMockUser(username = "anacon")
+  void obtenerEnCurso_devuelvePreguntasYOpcionesSinCorrecta() throws Exception {
+    mockMvc
+        .perform(get("/api/realizaciones/{id}/en-curso", enCurso.getId()))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value(enCurso.getId()))
+        .andExpect(jsonPath("$.estado").value("EN_CURSO"))
+        .andExpect(jsonPath("$.preguntas.length()").value(2))
+        .andExpect(jsonPath("$.preguntas[0].opciones.length()").value(2))
+        .andExpect(jsonPath("$.preguntas[0].multiple").value(false))
+        .andExpect(jsonPath("$.preguntas[0].opciones[0].texto").value("Opción 0"))
+        .andExpect(jsonPath("$.preguntas[0].opciones[0].correcta").doesNotExist())
+        .andExpect(jsonPath("$.preguntas[1].multiple").value(true))
+        .andExpect(jsonPath("$.preguntas[1].opciones[0].correcta").doesNotExist());
+  }
+
+  @Test
+  @WithMockUser(username = "otrocon")
+  void obtenerEnCursoDeOtroUsuario_devuelve404() throws Exception {
+    mockMvc.perform(get("/api/realizaciones/{id}/en-curso", enCurso.getId()))
+        .andExpect(status().isNotFound());
+  }
+
+  @Test
+  @WithMockUser(username = "anacon")
+  void obtenerEnCursoSiFinalizada_devuelve409() throws Exception {
+    finalizarComoAna();
+    mockMvc.perform(get("/api/realizaciones/{id}/en-curso", finalizada.getId()))
+        .andExpect(status().isConflict());
   }
 
   @Test

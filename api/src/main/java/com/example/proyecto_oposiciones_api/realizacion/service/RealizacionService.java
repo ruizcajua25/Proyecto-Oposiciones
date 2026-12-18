@@ -100,11 +100,7 @@ public class RealizacionService {
       RealizacionTest realizacion, Test test, List<TestPregunta> preguntasTest) {
     List<Long> preguntaIds = preguntasTest.stream().map(tp -> tp.getPregunta().getId()).toList();
     Map<Long, List<OpcionRealizacion>> opcionesPorPregunta = new HashMap<>();
-    Map<Long, Long> correctasPorPregunta = new HashMap<>();
     for (Respuesta r : respuestaRepository.findByPreguntaIds(preguntaIds)) {
-      if (r.isCorrecta()) {
-        correctasPorPregunta.merge(r.getPregunta().getId(), 1L, Long::sum);
-      }
       opcionesPorPregunta
           .computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>())
           .add(new OpcionRealizacion(r.getId(), r.getTexto(), r.getOrden()));
@@ -121,7 +117,6 @@ public class RealizacionService {
               pregunta.getEnunciado(),
               tp.getOrden(),
               tp.getPuntuacion(),
-              correctasPorPregunta.getOrDefault(pregunta.getId(), 0L) > 1,
               opcionesPorPregunta.getOrDefault(pregunta.getId(), List.of())));
     }
 
