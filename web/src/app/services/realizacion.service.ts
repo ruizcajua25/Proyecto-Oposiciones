@@ -5,6 +5,7 @@ import { environment } from '../../environments/environment';
 import { Pagina } from '../shared/models/pagina.model';
 import {
   CorregirRepasoRequest,
+  EstadoRealizacion,
   FinalizarRealizacionRequest,
   RealizacionIniciada,
   RealizacionResumen,
@@ -44,7 +45,7 @@ export class RealizacionService {
         orden: pregunta.orden,
         puntuacion: pregunta.puntuacion,
         multiple: pregunta.multiple,
-        respuestas: pregunta.opciones,
+        opciones: pregunta.opciones,
       })),
     };
   }
@@ -70,8 +71,15 @@ export class RealizacionService {
 
 
   /** Historial paginado del usuario (T-27). */
-  historial(page: number, size: number): Observable<Pagina<RealizacionResumen>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+  historial(
+    page: number,
+    size: number,
+    estado?: EstadoRealizacion,
+  ): Observable<Pagina<RealizacionResumen>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (estado) {
+      params = params.set('estado', estado);
+    }
     return this.http.get<Pagina<RealizacionResumen>>(`${environment.apiUrl}/realizaciones`, { params });
   }
 

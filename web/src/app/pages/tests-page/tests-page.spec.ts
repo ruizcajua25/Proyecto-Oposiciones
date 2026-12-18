@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { NgbConfig } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from '../../../environments/environment';
 import { AuthService, Rol } from '../../core/services/auth.service';
@@ -71,6 +71,31 @@ describe('TestsPage', () => {
     expect(textos(el, 'th')).not.toContain('Estado');
     expect(el.querySelector('#filtro-estado')).toBeNull();
     expect(el.textContent).not.toContain('publicados');
+  });
+
+  it('USER tiene «Empezar →» en cada fila y ADMIN no', () => {
+    expect(textos(crear('USER'), 'tbody button')).toEqual(['Empezar →', 'Empezar →']);
+  });
+
+  it('«Empezar →» inicia la realización y abre la pantalla de respuestas', () => {
+    const el = crear('USER');
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    (el.querySelector('tbody button') as HTMLButtonElement).click();
+    const realizacion = { id: 42, testId: 1, preguntas: [] };
+    http.expectOne({ method: 'POST', url: `${URL}/1/realizaciones` }).flush(realizacion);
+    expect(navegar).toHaveBeenCalledWith(['/realizaciones', 42], { state: { realizacion: expect.anything() } });
+  });
+
+  it('si el test no se puede iniciar (409) muestra el error y no navega', () => {
+    const el = crear('USER');
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    (el.querySelector('tbody button') as HTMLButtonElement).click();
+    http
+      .expectOne({ method: 'POST', url: `${URL}/1/realizaciones` })
+      .flush({ detail: 'El test 1 no tiene preguntas' }, { status: 409, statusText: 'Conflict' });
+    fixture.detectChanges();
+    expect(navegar).not.toHaveBeenCalled();
+    expect(el.querySelector('[role="alert"]')).not.toBeNull();
   });
 
   it('ADMIN ve crear, etiquetas, editar, estado y el resumen del recuento', () => {

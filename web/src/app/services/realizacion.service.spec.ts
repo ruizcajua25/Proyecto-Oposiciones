@@ -39,4 +39,16 @@ describe('RealizacionService (flujo contra la API)', () => {
     expect(peticiones.length).toBe(2);
     peticiones.forEach((p) => p.flush({ content: [], page: { size: 10, number: 0, totalElements: 0, totalPages: 0 } }));
   });
+
+  it('historial envía el filtro de estado solo cuando se pide (T-52)', () => {
+    service.historial(0, 1, 'FINALIZADA').subscribe();
+    const filtrada = http.expectOne((r) => r.url === `${api}/realizaciones`);
+    expect(filtrada.request.params.get('estado')).toBe('FINALIZADA');
+    filtrada.flush({ content: [], page: { size: 1, number: 0, totalElements: 0, totalPages: 0 } });
+
+    service.historial(0, 1).subscribe();
+    const sinFiltro = http.expectOne((r) => r.url === `${api}/realizaciones`);
+    expect(sinFiltro.request.params.has('estado')).toBe(false);
+    sinFiltro.flush({ content: [], page: { size: 1, number: 0, totalElements: 0, totalPages: 0 } });
+  });
 });

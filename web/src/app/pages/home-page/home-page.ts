@@ -44,7 +44,8 @@ export class HomePage implements OnInit {
     if (this.esAdmin()) {
       this.tests.estado().subscribe({ next: (e) => this.estado.set(e), error: () => {} });
     } else {
-      this.realizaciones.historial(0, 1).subscribe({
+      // Solo las entregadas: las EN_CURSO no cuentan como «realizados» (T-52).
+      this.realizaciones.historial(0, 1, 'FINALIZADA').subscribe({
         next: (p) => this.realizados.set(p.page.totalElements),
         error: () => {},
       });

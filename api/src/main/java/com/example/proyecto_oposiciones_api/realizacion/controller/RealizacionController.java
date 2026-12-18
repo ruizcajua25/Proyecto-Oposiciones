@@ -1,5 +1,6 @@
 package com.example.proyecto_oposiciones_api.realizacion.controller;
 
+import com.example.proyecto_oposiciones_api.realizacion.domain.EstadoRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.*;
 import com.example.proyecto_oposiciones_api.realizacion.service.RealizacionService;
 import jakarta.validation.Valid;
@@ -22,15 +23,20 @@ public class RealizacionController {
     this.realizacionService = realizacionService;
   }
 
-  /** Historial del usuario autenticado; por defecto, lo más reciente primero. */
+  /**
+   * Historial del usuario autenticado; por defecto, lo más reciente primero. El parámetro opcional
+   * {@code estado} (EN_CURSO | FINALIZADA) filtra por estado; también sirve para contar (T-52).
+   */
   @GetMapping
   public PagedModel<RealizacionResumenResponse> historial(
-      Authentication authentication, Pageable pageable) {
+      Authentication authentication,
+      Pageable pageable,
+      @RequestParam(required = false) EstadoRealizacion estado) {
     int size = Math.min(pageable.getPageSize(), TAMANO_MAXIMO);
     Sort sort = pageable.getSort().isSorted() ? pageable.getSort() : Sort.by(Sort.Direction.DESC, "fechaInicio");
     return new PagedModel<>(
         realizacionService.historial(
-            authentication.getName(), PageRequest.of(pageable.getPageNumber(), size, sort)));
+            authentication.getName(), estado, PageRequest.of(pageable.getPageNumber(), size, sort)));
   }
 
   /** Detalle del resultado de una realización propia finalizada. */
