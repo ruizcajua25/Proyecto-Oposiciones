@@ -1,11 +1,14 @@
 /* Estructura general del diseño de Figma: cabecera, menú lateral + contenido, pie. */
 .shell {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: #f4e7e1;
 }
 .shell-cabecera {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,13 +67,17 @@
 }
 
 .shell-trabajo {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   align-items: stretch;
 }
 .shell-contenido {
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #f4e7e1;
 }
 /* Las pantallas ya no ocupan toda la ventana: el fondo y el alto los da el layout. */
@@ -80,6 +87,7 @@
 }
 
 .shell-pie {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
