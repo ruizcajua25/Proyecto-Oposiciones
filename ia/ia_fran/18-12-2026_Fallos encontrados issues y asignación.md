@@ -1,31 +1,52 @@
-# Fallos encontrados: issues y asignación
+# Fallos encontrados issues y asignación
 
-Conversación con Claude Code (18/12/2026). Exportación de los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+Conversación con Claude Code (18/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+
+> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
 
 ## Usuario
 
-he encontrado todos estos fallos: crea las issues en el proyecto y asígnalo de forma equitativa a cada uno del grupo. Comprueba que sigue fallando antes de crearlas
+He encontrado los siguientes fallos. Crea las issues correspondientes en el proyecto y asígnalas de forma equitativa a cada miembro del grupo.
 
-<pasted_content id="c918">
-Vista Usuario:
+> **Vista Usuario**
+> - El historial de realizaciones no se actualiza cuando el usuario finaliza un nuevo test.
+> - El inicio de la vista de usuario no actualiza los tests realizados al completar uno nuevo.
+> - Al elegir un test desde el inicio, debería abrirse directamente el test y no el catálogo.
+> - Al entregar un test, deben mostrarse las preguntas acertadas y falladas.
+> - El botón «Ver tests» debería tener el mismo aspecto en toda la aplicación (#F08A30).
+> - Desde la lista de todos los tests de práctica debería poder accederse a cada uno de ellos.
+>
+> **Vista Admin**
+> - Una pregunta recién creada no aparece en el banco de preguntas al añadir preguntas a un test.
+> - Extra: indicar en cuántos tests aparece cada pregunta.
+>
+> **General**
+> - Incorporar más datos de prueba para poder probar la paginación y los filtros.
+>
+> **Opcional**
+> - Mejorar la vista principal de la página.
 
-* El Historial de realizaciones de un usuario no se actualiza cuando finaliza un nuevo test
-* En el inicio de la vista de usuario no actualiza los test realizados cuando se completa uno nuevo
-* En el inicio de la vista de usuario, cuando vas a elegir un test debería mandarte al testo y no a ver tests(catalogo de tests)
-* Cuando se entrega un test después de finalizarlo, debe mostrar las preguntas acertadas y falladas
-* El botón de ver tests debería ser igual para todos (#F08A30)
-* Cuando estás en todos los tests de práctica se debería acceder a ellos desde esa lista de todos los tests
+## Usuario
 
-Vista Admin:
-* Cuando se crea una nueva pregunta, no aparece cuando añades preguntas en un tests en el apartado de banco de preguntas
-* Extra: indicar en cuantos tests aparece esa pregunta
+He encontrado los siguientes fallos. Crea las issues correspondientes en el proyecto y asígnalas de forma equitativa a cada miembro del grupo. Comprueba que siguen reproduciéndose antes de crearlas.
 
-General:
-* Meter más datos de pruebas para probar paginación y filtros
-
-Opcional:
-*Mejorar la vista principal de la página
-</pasted_content id="c918">
+> **Vista Usuario**
+> - El historial de realizaciones no se actualiza cuando el usuario finaliza un nuevo test.
+> - El inicio de la vista de usuario no actualiza los tests realizados al completar uno nuevo.
+> - Al elegir un test desde el inicio, debería abrirse directamente el test y no el catálogo.
+> - Al entregar un test, deben mostrarse las preguntas acertadas y falladas.
+> - El botón «Ver tests» debería tener el mismo aspecto en toda la aplicación (#F08A30).
+> - Desde la lista de todos los tests de práctica debería poder accederse a cada uno de ellos.
+>
+> **Vista Admin**
+> - Una pregunta recién creada no aparece en el banco de preguntas al añadir preguntas a un test.
+> - Extra: indicar en cuántos tests aparece cada pregunta.
+>
+> **General**
+> - Incorporar más datos de prueba para poder probar la paginación y los filtros.
+>
+> **Opcional**
+> - Mejorar la vista principal de la página.
 
 ## Claude
 

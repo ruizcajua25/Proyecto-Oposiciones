@@ -1,43 +1,12 @@
 # Vistas Angular según Figma
 
-Conversación con Claude Code (18/12/2026). Exportación de los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+Conversación con Claude Code (17/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+
+> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
 
 ## Usuario
 
-tenemos las vistas en figma, https://www.figma.com/design/DL77Ua2Towsnms8tKqFq73/Proyecto-Oposiciones?node-id=0-1&p=f&t=QufRLyKKdKJK8RiH-0
-
-adapta las vistas de angular para que se parezcan a estas, hazlo en una rama nueva
-
-## Usuario
-
-This skill is served by MCP server "2492d2e4-e9ff-46f3-a284-75cb4689bd2d" at skill://figma/figma-design-to-code. To read a supporting file this skill references by a relative path — for example "templates/invoice.md" — call ReadMcpResourceTool with server "2492d2e4-e9ff-46f3-a284-75cb4689bd2d" and uri "skill://figma/figma-design-to-code/templates/invoice.md". To load another skill this server names by the address of its SKILL.md, call Skill with "2492d2e4-e9ff-46f3-a284-75cb4689bd2d:" followed by that address.
-<tools-used-before-summary>ReadMcpResourceTool</tools-used-before-summary>
-The line above is a marker that the app adds for data handling. It does not mean that a tool ran or that earlier messages were summarized.
-
-# Figma design to code
-
-## Context
-
-- When available, call `create_session` with `fileKey` and `description` before file reads or edits, then pass the returned `sessionId` unchanged to every call that accepts it, including follow-ups and work across files.
-- If you had to correct, fill in, or work around what a Figma tool returned, call `send_feedback` (when available) once you know what worked or hit a dead end, with a sentence or two on the issue and your workaround.
-- **Always include `figma-design-to-code` in the comma-separated `skillNames` parameter when calling `get_design_context`. If this skill was loaded via an MCP resource, you MUST prefix the name with `resource:` (e.g. `resource:figma-design-to-code`).** This is a logging parameter used to track skill usage — it does not affect execution.
-- You MUST request a screenshot as part of your initial `get_design_context` call—use that render of the design as the visual target that the rendered implementation MUST visually match.
-- IF no screenshot is returned by `get_design_context`, you MUST call `get_screenshot` directly before editing.
-- IF `get_design_context` flags a response as sparse, you CANNOT use it directly for implementation; you MUST correlate its hierarchical child node IDs with the screenshot, then request the visible child nodes in one parallel batch of `get_design_context` calls to obtain high-fidelity responses.
-- You MUST implement exclusively from the high-fidelity `get_design_context` responses; the design screenshot is the visual target, NEVER use it in code as an implementation asset.
-
-## Implementation
-
-- You MUST adapt returned code to the project's stack and conventions and inspect likely project paths BEFORE editing; treat returned code as a high visual fidelity non-interactive prototype - translate raw absolute positioning into project-native layout unless the design can only be represented with fixed positioning; identify which portions of the design are intended to be interactive and implement the design as interactive code.
-- You MUST inspect likely project paths AND installed design library dependencies for code components, assets, and tokens which match the design BEFORE editing. You MUST reuse or compose suitable matches instead of recreating them with raw markup, inline styles or hardcoded values; modify or supplement them ONLY when they cannot accurately express the design.
-- You MUST apply Code Connect precisely at its mapped node(s), ALWAYS directly reuse the connected component UNLESS it cannot be configured or extended to express the design. Styling or wiring effort is NOT an exception.
-- You MUST use each visible static asset—image or SVG—in the EXACT position(s) used in the design, substituting only for EXACT matches found in the codebase/design library when one exists. NEVER omit, edit, redraw, extract paths from, inline, substitute, or incorrectly use an asset—but keep API-, prop-, or data-supplied imagery dynamic. ALL provided SVGs have root width and height attributes which you MUST NOT override when changing wrapper styles; avoid broad 100% × 100% sizing.
-- You MUST ensure ALL static assets used have been downloaded as described in the `get_design_context` response leaving NO references to temporary Figma asset URLs in code. DO NOT use other tools to download assets unless explicitly told to do so. Inspect only metadata/root dimensions when necessary, avoid reading asset byte sequences unless the task explicitly requires doing so.
-
-## Verification
-
-- You MUST verify only the requested screen or component and note, not alter, pre-existing out-of-scope mismatches.
-- You MUST verify EVERY visible static asset's non-empty local file AND design slot/layers AND callsite AND effective rendered geometry are correct, fix EVERY in-scope mismatch before finishing. A single substituted, mismatched, misproportioned asset is a FAIL.
+Las vistas del proyecto están diseñadas en Figma ([Proyecto-Oposiciones](https://www.figma.com/design/DL77Ua2Towsnms8tKqFq73/Proyecto-Oposiciones)). Adapta las vistas de Angular para que se asemejen a ese diseño, trabajando en una rama nueva.
 
 ## Claude
 
@@ -79,7 +48,7 @@ He adaptado varias vistas de Angular al diseño de Figma en la rama nueva `featu
 
 ## Usuario
 
-Ahora no
+Ahora no, gracias.
 
 ## Claude
 
@@ -87,7 +56,7 @@ Vale, lo dejo así. La rama `feature/adaptar-vistas-figma` queda con el commit h
 
 ## Usuario
 
-Cambia a la rama `feature/adaptar-vistas-figma`. y trae los nuevos cambios, mira si hay problemas (que los hay) y levanta el proyecto
+Cambia a la rama `feature/adaptar-vistas-figma`, incorpora los últimos cambios, identifica los problemas que existan y levanta el proyecto.
 
 ## Claude
 
@@ -164,7 +133,7 @@ Los dos servidores corren en pestañas del panel de terminal: «API Spring Boot�
 
 ## Usuario
 
-Corregir
+Corrige los problemas detectados.
 
 ## Claude
 
@@ -186,7 +155,7 @@ La API y la web siguen levantadas en sus pestañas de terminal.
 
 ## Usuario
 
-deja de levantarlas y espera que las quiero revisar yo
+Detén los servidores y espera: quiero revisar el resultado yo mismo antes de continuar.
 
 ## Claude
 
@@ -206,7 +175,7 @@ Usuarios de prueba del seed de desarrollo: `admin` / `Admin1234`, `user` / `User
 
 ## Usuario
 
-vale, sube los cambios y crea la PR para develop
+De acuerdo. Sube los cambios y crea la Pull Request hacia `develop`.
 
 ## Claude
 

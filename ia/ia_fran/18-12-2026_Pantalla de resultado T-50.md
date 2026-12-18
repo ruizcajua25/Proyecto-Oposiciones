@@ -1,19 +1,19 @@
 # Pantalla de resultado T-50
 
-Conversación con Claude Code (18/12/2026). Exportación de los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+Conversación con Claude Code (18/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+
+> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
 
 ## Usuario
 
-haz la t-50 
+Implementa la tarea T-50.
 
-<pasted_content id="5f8e">
-Tras entregar, `realizaciones/:id/resultado` (`resultado-realizacion-page.ts`) es una pantalla provisional que solo muestra la puntuación y «Volver al catálogo». El detalle por pregunta ya existe en `resultado-page` (`/historial/:id`).
-Criterios de aceptación
-
-* Al entregar se muestran las preguntas acertadas y falladas (con respuestas elegidas y correctas).
-Reutilizar `ResultadoPage` en lugar de mantener dos pantallas; eliminar la provisional.
-Enlaces a «Repasar falladas» y «Volver al catálogo/historial».
-</pasted_content id="5f8e">
+> Tras entregar un test, `realizaciones/:id/resultado` (`resultado-realizacion-page.ts`) es una pantalla provisional que solo muestra la puntuación y el enlace «Volver al catálogo». El detalle por pregunta ya existe en `resultado-page` (`/historial/:id`).
+>
+> **Criterios de aceptación**
+> - Al entregar se muestran las preguntas acertadas y falladas, con las respuestas elegidas y las correctas.
+> - Reutilizar `ResultadoPage` en lugar de mantener dos pantallas; eliminar la provisional.
+> - Enlaces a «Repasar falladas» y «Volver al catálogo/historial».
 
 ## Claude
 
@@ -29,7 +29,7 @@ El resultado recién entregado ahora hace una petición GET extra a la API en lu
 
 ## Usuario
 
-por que no carga los tests?
+¿Por qué no se cargan los tests?
 
 ## Claude
 
@@ -45,7 +45,7 @@ Las causas más probables son una sesión caducada (401), la API caída o reinic
 
 ## Usuario
 
-en la vista de usuario cuando seleccionas un tests no cargan las preguntas
+En la vista de usuario, al seleccionar un test no se cargan las preguntas.
 
 ## Claude
 
@@ -67,7 +67,7 @@ Si recargas la pantalla del test, se pierde, porque `GET /api/realizaciones/{id}
 
 ## Usuario
 
-perfecto ahora si, cambia de rama, sube los cambios y haz el pr
+Perfecto, ahora funciona. Cambia de rama, sube los cambios y crea la Pull Request.
 
 ## Claude
 
@@ -79,7 +79,7 @@ Ya está hecho. Cambié a la rama `feature/T-50-reutilizar-resultado-page`, hice
 
 ## Usuario
 
-No, gracias
+No, gracias.
 
 ## Claude
 
@@ -87,15 +87,13 @@ De acuerdo, no activo Auto-fix. El PR 107 queda abierto y pendiente de revisión
 
 ## Usuario
 
-haz la t-51 en una nueva rama, debe cumplir con: 
+Implementa la tarea T-51 en una nueva rama.
 
-<pasted_content id="5f8e">
-Tras finalizar un test, el historial de realizaciones (`/historial`) no refleja la nueva realización. Por el código el componente vuelve a pedir `GET /api/realizaciones` en cada visita, así que hay que localizar la causa real (ver también T-52; la pantalla de resultado provisional no lleva al historial).
-Criterios de aceptación
-
-* Tras entregar un test aparece enseguida en el historial, con su estado y puntuación.
-Causa documentada en el PR y cubierta con un test.
-</pasted_content id="5f8e">
+> Tras finalizar un test, el historial de realizaciones (`/historial`) no refleja la nueva realización. Según el código, el componente vuelve a pedir `GET /api/realizaciones` en cada visita, por lo que hay que localizar la causa real (ver también T-52; la pantalla de resultado provisional no lleva al historial).
+>
+> **Criterios de aceptación**
+> - Tras entregar un test aparece de inmediato en el historial, con su estado y puntuación.
+> - La causa queda documentada en la Pull Request y cubierta con un test.
 
 ## Claude
 
@@ -117,7 +115,7 @@ No hay commit, push ni PR todavía. Para «causa documentada en el PR», redacta
 
 ## Usuario
 
-Commit, push y PR
+Haz el commit, sube la rama y abre la Pull Request.
 
 ## Claude
 
@@ -135,20 +133,6 @@ Cambia a la rama `develop`.
 
 Ya estás en `develop`. Tu `develop` local va 4 commits por detrás de `origin/develop`, y no he hecho `pull`. Si quieres actualizarla, dímelo.
 
-## Usuario
-
-[Request interrupted by user for tool use]
-
-## Usuario
-
-<task-notification>
-<task-id>bl1klv0tn</task-id>
-<tool-use-id>toolu_01FHiU3VE7wR9gTZJ65UYbHb</tool-use-id>
-<output-file>C:\Users\borrero.gufra25_tria\AppData\Local\Temp\claude\a91a8c8379e9a021\939635d8-4c9d-4397-9721-dc52dcd01b54\tasks\bl1klv0tn.output</output-file>
-<status>failed</status>
-<summary>Background command "cd C:/Users/borrero.gufra25_tria/Desktop/Cosas/Proyecto-Oposiciones/api &amp;&amp; JAVA_HOME='C:\Program Files\Java\jdk-25.0.4.1' ./mvnw.cmd spring-boot:run &gt; "C:/Users/borrero.gufra25_tria/AppData/Local/Temp/claude/s/336916266370/scratchpad/api.log" 2&gt;&amp;1" failed with exit code 1</summary>
-</task-notification>
-
 ## Claude
 
 Paré la espera. La API ha terminado con error (código 1) y no está levantada. La web (`ng serve`) la lancé en segundo plano y no sé si sigue en marcha. No la he comprobado ni parado.
@@ -159,15 +143,13 @@ Si quieres, leo el log para confirmar la causa y compruebo si la web sigue activ
 
 ## Usuario
 
-haz el t-52 en una nueva rama, tiene que cumplir con: 
+Implementa la tarea T-52 en una nueva rama.
 
-<pasted_content id="5f8e">
-En el inicio del USER, «Tests realizados» (`home-page.ts`) usa `historial(0, 1).page.totalElements`, que cuenta todas las realizaciones, incluidas las `EN_CURSO`, y no se actualiza al completar uno nuevo.
-Criterios de aceptación
-
-* Cuenta solo realizaciones `FINALIZADA` (filtro en API o endpoint de resumen).
-Se actualiza al volver al inicio tras entregar un test.
-</pasted_content id="5f8e">
+> En el inicio del usuario, «Tests realizados» (`home-page.ts`) usa `historial(0, 1).page.totalElements`, que cuenta todas las realizaciones, incluidas las `EN_CURSO`, y no se actualiza al completar una nueva.
+>
+> **Criterios de aceptación**
+> - Cuenta solo las realizaciones `FINALIZADA` (filtro en la API o endpoint de resumen).
+> - Se actualiza al volver al inicio tras entregar un test.
 
 ## Claude
 
@@ -205,7 +187,7 @@ Si prefieres que lo intente yo con el sandbox desactivado, dímelo. Para parar l
 
 ## Usuario
 
-Commit, push y PR
+Haz el commit, sube la rama y abre la Pull Request.
 
 ## Claude
 
@@ -232,28 +214,25 @@ Si quieres que lo intente yo con el sandbox desactivado, dímelo. La web la lanc
 
 ## Usuario
 
-falta algo de esta lista? 
+¿Falta algo de esta lista de fallos?
 
-<pasted_content id="5f8e">
-Vista Usuario:
-
-* El Historial de realizaciones de un usuario no se actualiza cuando finaliza un nuevo test
-* En el inicio de la vista de usuario no actualiza los test realizados cuando se completa uno nuevo
-* En el inicio de la vista de usuario, cuando vas a elegir un test debería mandarte al testo y no a ver tests(catalogo de tests)
-* Cuando se entrega un test después de finalizarlo, debe mostrar las preguntas acertadas y falladas
-* El botón de ver tests debería ser igual para todos (#F08A30)
-* Cuando estás en todos los tests de práctica se debería acceder a ellos desde esa lista de todos los tests
-
-Vista Admin:
-* Cuando se crea una nueva pregunta, no aparece cuando añades preguntas en un tests en el apartado de banco de preguntas
-* Extra: indicar en cuantos tests aparece esa pregunta
-
-General:
-* Meter más datos de pruebas para probar paginación y filtros
-
-Opcional:
-*Mejorar la vista principal de la página
-</pasted_content id="5f8e">
+> **Vista Usuario**
+> - El historial de realizaciones no se actualiza cuando el usuario finaliza un nuevo test.
+> - El inicio de la vista de usuario no actualiza los tests realizados al completar uno nuevo.
+> - Al elegir un test desde el inicio, debería abrirse directamente el test y no el catálogo.
+> - Al entregar un test, deben mostrarse las preguntas acertadas y falladas.
+> - El botón «Ver tests» debería tener el mismo aspecto en toda la aplicación (#F08A30).
+> - Desde la lista de todos los tests de práctica debería poder accederse a cada uno de ellos.
+>
+> **Vista Admin**
+> - Una pregunta recién creada no aparece en el banco de preguntas al añadir preguntas a un test.
+> - Extra: indicar en cuántos tests aparece cada pregunta.
+>
+> **General**
+> - Incorporar más datos de prueba para poder probar la paginación y los filtros.
+>
+> **Opcional**
+> - Mejorar la vista principal de la página.
 
 ## Claude
 
@@ -277,7 +256,7 @@ Sí, faltan tres puntos de la lista. Lo he comprobado en `origin/develop`.
 
 ## Usuario
 
-revisalos en esta rama
+Revisa los puntos pendientes en esta rama.
 
 ## Claude
 
@@ -300,7 +279,7 @@ He revisado en `develop`, que está al día con `origin/develop`. Todo lo que ma
 
 ## Usuario
 
-recupera el spec de tests-page y Botón #F08A30: en el inicio el primer «Empezar →» es naranja y los demás son claros, y --aula-naranja es #ff9b45.
+Recupera el spec de `tests-page` y unifica el botón «Empezar →» del inicio: actualmente el primero es naranja y los demás son claros, y `--aula-naranja` vale #ff9b45 en lugar de #F08A30.
 
 ## Claude
 
@@ -321,7 +300,7 @@ Este cambio afecta a todos los `btn-aula` de la web (crear test, catálogo, hist
 
 ## Usuario
 
-Commit, push y PR
+Haz el commit, sube la rama y abre la Pull Request.
 
 ## Claude
 
@@ -353,5 +332,25 @@ El `ng serve` en marcha lo lancé yo antes. Puedo pararlo si me lo pides. Si pre
 
 ## Usuario
 
-sube estas conversaciones sobre el proyecto a mi carpeta de fran
+Sube estas conversaciones sobre el proyecto a mi carpeta de `ia/`.
+
+## Claude
+
+Los 5 `.md` están listos y no contienen secretos, solo nombres de variables y un email de prueba. Ahora los copio a `ia/ia_fran/` en una rama nueva y los subo.
+
+## Claude
+
+Subí cinco conversaciones del proyecto a tu carpeta `ia/ia_fran/` y abrí el [PR 123](https://github.com/ruizcajua25/Proyecto-Oposiciones/pull/123) contra `develop`. La rama es `docs/ia-fran-conversaciones-18-12`, y ahora estás de nuevo en `develop`.
+
+- **Cuáles:** las cuatro que elegiste («Fallos encontrados: issues y asignación», «Testing develop application», «Flujo entre vistas y página genérica» y «Vistas Angular según Figma») más esta sesión, «Pantalla de resultado T-50».
+- **Formato:** `.md` con el nombre `18-12-2026_<título>.md`, igual que los archivos que ya había en esa carpeta.
+- **Contenido:** solo los mensajes tuyos y las respuestas de Claude. Quité las salidas de herramientas y los avisos internos. Busqué secretos y no hay contraseñas, tokens ni claves. Solo aparecen nombres de variables como `DB_PASSWORD` y un email de prueba.
+- **Esta sesión:** la exportación acaba antes de este último mensaje, así que no incluye lo de subirla.
+- **Zips en Descargas:** al exportar se crearon cinco `.zip` en tu carpeta Descargas, con las conversaciones completas. No están en el repo y puedes borrarlos.
+
+Si quieres la conversación completa con las salidas de herramientas, o alguna otra de las sesiones del proyecto, dímelo.
+
+## Usuario
+
+Sube todas las conversaciones sobre el proyecto, reformulando los prompts con un tono más profesional.
 

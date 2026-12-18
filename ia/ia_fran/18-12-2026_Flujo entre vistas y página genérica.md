@@ -1,10 +1,12 @@
 # Flujo entre vistas y página genérica
 
-Conversación con Claude Code (18/12/2026). Exportación de los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+Conversación con Claude Code (18/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+
+> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
 
 ## Usuario
 
-cambia a una nueva rama para arreglar el flujo entre vistas. la aplicación tiene que empezar en una página genérica (la creas tu, no tiene que ser tampoco muy elaborada pero si manteniendo la estética y diseño de las anteriores) lo que si tiene que tener es el boton para iniciar sesión (que la página ya existe) y crea también la tarjeta en kanvan y me la asignas para que quede constancia.
+Cambia a una nueva rama para corregir el flujo entre vistas. La aplicación debe iniciarse en una página genérica de entrada, que deberás crear manteniendo la estética y el diseño de las vistas existentes, sin que sea demasiado elaborada. Debe incluir el botón para iniciar sesión (la página de login ya existe). Crea además la tarjeta correspondiente en el Kanban y asígnamela para que quede constancia.
 
 ## Claude
 
@@ -38,17 +40,13 @@ Para que compilara tuve que ejecutar `npm ci`, porque faltaba `ng2-charts` en `n
 
 ## Usuario
 
-haz la página de home más desarrollada añadiendo 
+Desarrolla más la página de inicio incluyendo las siguientes secciones:
 
-<pasted_content id="ddd9">
-* Qué solucionamos
-* Cómo lo hacemos
-* Factor Humano
-</pasted_content id="ddd9">
+> - Qué solucionamos
+> - Cómo lo hacemos
+> - Factor humano
 
-Inventate los datos
-pero sigue manteniendo la paleta de colores y fuente
-como dato al arrancarla me parece que se ha ido a la vista de admin, pero despues de recargarla si ha vuelto al home (revisalo)
+Inventa los datos necesarios, manteniendo la paleta de colores y la tipografía. Un dato adicional: al arrancar la aplicación parece que se abrió la vista de administrador, pero tras recargar volvió a mostrarse la página de inicio. Por favor, revísalo.
 
 ## Claude
 
@@ -73,7 +71,7 @@ El build de producción (`ng build`) falló al intentar descargar la fuente de G
 
 ## Usuario
 
-haz commit de los cambios y crea la pr para develop
+Realiza el commit de los cambios y crea la Pull Request hacia `develop`.
 
 ## Claude
 

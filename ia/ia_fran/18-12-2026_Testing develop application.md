@@ -1,10 +1,12 @@
 # Testing develop application
 
-Conversación con Claude Code (18/12/2026). Exportación de los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+Conversación con Claude Code (18/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
+
+> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
 
 ## Usuario
 
-testea la aplicación entera en develop. Una vez finalizado saca una lista con los problemas que has detectado y una breve descripción.
+Prueba la aplicación completa en `develop`. Al terminar, elabora una lista de los problemas detectados con una breve descripción de cada uno.
 
 ## Claude
 
@@ -53,7 +55,7 @@ Cuando puedas ejecutar la API fuera del entorno aislado, o me autorices a hacerl
 
 ## Usuario
 
-pues estos 7 problemas divídelos entre todos los de grupo creando sus tarjetas correspondiente en kanvan  y asignando a sus perfiles, repartelo equitativamente
+Reparte estos 7 problemas entre todos los miembros del grupo de forma equitativa: crea las tarjetas correspondientes en el Kanban y asígnalas a cada perfil.
 
 ## Claude
 
@@ -77,7 +79,7 @@ El reparto es 2, 2, 2 y 1 tarjetas, porque 7 no se divide entre 4. Por horas que
 
 ## Usuario
 
-haz commit de los cambios del Kanban y actualiza el proyecto de kanva de github
+Haz commit de los cambios del Kanban y actualiza el proyecto Kanban de GitHub.
 
 ## Claude
 
@@ -107,7 +109,7 @@ Después puedo añadir las 7 issues al Project y dejarlas en "Por hacer". Si pre
 
 ## Usuario
 
-Sí, abrir PR
+Sí, abre la Pull Request.
 
 ## Claude
 
@@ -119,7 +121,7 @@ Sigue pendiente añadir las issues al GitHub Project, que necesita renovar el pe
 
 ## Usuario
 
-añade las issues al proyecto de GitHub
+Añade las issues al proyecto de GitHub.
 
 ## Claude
 
@@ -135,7 +137,7 @@ Te dará un código de un solo uso y abrirá GitHub para que lo introduzcas y ac
 
 ## Usuario
 
-Ya he autorizado el permiso, añade las issues
+Ya he concedido el permiso; añade las issues.
 
 ## Claude
 
@@ -147,7 +149,7 @@ La PR [#89](https://github.com/ruizcajua25/Proyecto-Oposiciones/pull/89) con los
 
 ## Usuario
 
-vale ahora haz la t-46
+Continúa con la tarea T-46.
 
 ## Claude
 
@@ -179,7 +181,7 @@ Los 2 tests que fallaban ya pasan, y la suite de la API completa da 117 de 117. 
 
 ## Usuario
 
-Sí, abrir PR
+Sí, abre la Pull Request.
 
 ## Claude
 
@@ -189,7 +191,7 @@ Como cualquier PR a `develop`, necesita 2 aprobaciones, y no puedes aprobarla t�
 
 ## Usuario
 
-haz la t-49
+Continúa con la tarea T-49.
 
 ## Claude
 
@@ -210,7 +212,7 @@ La API dio 113 de 115 tests: los 2 fallos son los de `PreguntaIntegracionTest`, 
 
 ## Usuario
 
-Sí, abrir PR
+Sí, abre la Pull Request.
 
 ## Claude
 
@@ -220,22 +222,17 @@ Necesita 2 aprobaciones del equipo antes de fusionarse. Quedan abiertas las PR #
 
 ## Usuario
 
-haz la t-31 
+Continúa con la tarea T-31.
 
-<pasted_content id="33c4">
-Hito: H3
-Prioridad: Alta
-Estimación: 3 h
-Responsable: Fran
-Descripción
-Levantar PostgreSQL en local (por ejemplo con Docker), arrancar la API con el perfil `prod` y comprobar que parte de una base limpia y conserva los datos entre reinicios. Crear un mecanismo para el primer `ADMIN` en `prod` mediante variables de entorno.
-Criterios de aceptación
-
-* `prod` arranca con base de datos vacía y sin datos de prueba.
-Los datos persisten tras reiniciar la API.
-Existe un `ADMIN` inicial creado desde variables de entorno (sin contraseña en el repo).
-Pasos documentados en el README.
-</pasted_content id="33c4">
+> **Hito:** H3 · **Prioridad:** Alta · **Estimación:** 3 h · **Responsable:** Fran
+>
+> **Descripción.** Levantar PostgreSQL en local (por ejemplo, con Docker), arrancar la API con el perfil `prod` y comprobar que parte de una base de datos limpia y conserva los datos entre reinicios. Crear un mecanismo para el primer `ADMIN` en `prod` mediante variables de entorno.
+>
+> **Criterios de aceptación**
+> - `prod` arranca con la base de datos vacía y sin datos de prueba.
+> - Los datos persisten tras reiniciar la API.
+> - Existe un `ADMIN` inicial creado desde variables de entorno (sin contraseña en el repositorio).
+> - Los pasos quedan documentados en el README.
 
 ## Claude
 
@@ -266,7 +263,7 @@ Después sigue los pasos de la sección 4.1 del README. Prueba el login con el A
 
 ## Usuario
 
-como lo puedo probar?
+¿Cómo puedo probarlo?
 
 ## Claude
 
@@ -331,233 +328,7 @@ Si algo falla, pásame el error del log y lo reviso. Si te ha ido bien, dime y a
 
 ## Usuario
 
-<pasted_content id="33c4">
-```
-
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> docker compose up -d
-error while interpolating services.postgres.environment.POSTGRES_PASSWORD: required variable DB_PASSWORD is missing a value: define DB_PASSWORD en api/.env
-error while interpolating services.postgres.environment.POSTGRES_USER: required variable DB_USERNAME is missing a value: define DB_USERNAME en api/.env
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> cd api; docker compose up -d
-cd : No se encuentra la ruta de acceso 'C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api\api' porque no existe.
-En línea: 1 Carácter: 1
-+ cd api; docker compose up -d
-+ ~~~~~~
-    + CategoryInfo          : ObjectNotFound: (C:\Users\borrer...iciones\api\api:String) [Set-Location], ItemNotFoundException
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SetLocationCommand
- 
-error while interpolating services.postgres.environment.POSTGRES_PASSWORD: required variable DB_PASSWORD is missing a value: define DB_PASSWORD en api/.env
-error while interpolating services.postgres.environment.POSTGRES_USER: required variable DB_USERNAME is missing a value: define DB_USERNAME en api/.env
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> docker compose up -d        
-error while interpolating services.postgres.environment.POSTGRES_PASSWORD: required variable DB_PASSWORD is missing a value: define DB_PASSWORD en api/.env
-error while interpolating services.postgres.environment.POSTGRES_USER: required variable DB_USERNAME is missing a value: define DB_USERNAME en api/.env
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> docker compose up -d        
-error while interpolating services.postgres.environment.POSTGRES_PASSWORD: required variable DB_PASSWORD is missing a value: define DB_PASSWORD en api/.env
-error while interpolating services.postgres.environment.POSTGRES_USER: required variable DB_USERNAME is missing a value: define DB_USERNAME en api/.env
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> docker compose up -d
-[+] up 3/3
- ✔ Network api_default            Created                                                                                                                                                                                       0.1s
- ✔ Volume api_oposiciones-datos   Created                                                                                                                                                                                       0.0s
- ✔ Container oposiciones-postgres Started                                                                                                                                                                                       0.8s
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> Get-Content .env | Where-Object { $_ -match '^\s*[^#\s].*=' } | ForEach-Object { $k,$v = $_ -split '=',2; Set-Item "env:$k" $v }
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=prod"
-[INFO] Scanning for projects...
-[INFO] Loaded 24947 auto-discovered prefixes for remote repository central (prefixes-central.txt)
-[INFO] 
-[INFO] ----------------< com.example:proyecto-oposiciones-api >----------------
-[INFO] Building  0.0.1-SNAPSHOT
-[INFO]   from pom.xml
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO] 
-[INFO] >>> spring-boot:4.2.0:run (default-cli) > test-compile @ proyecto-oposiciones-api >>>
-[INFO] 
-[INFO] --- resources:3.5.0:resources (default-resources) @ proyecto-oposiciones-api ---
-[INFO] Copying 3 resources from src\main\resources to target\classes
-[INFO] Copying 0 resource from src\main\resources to target\classes
-[INFO] 
-[INFO] --- compiler:3.16.0:compile (default-compile) @ proyecto-oposiciones-api ---
-[INFO] Nothing to compile - all classes are up to date.
-[INFO] 
-[INFO] --- resources:3.5.0:testResources (default-testResources) @ proyecto-oposiciones-api ---
-[INFO] Copying 1 resource from src\test\resources to target\test-classes
-[INFO] 
-[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ proyecto-oposiciones-api ---
-[INFO] Nothing to compile - all classes are up to date.
-[INFO] 
-[INFO] <<< spring-boot:4.2.0:run (default-cli) < test-compile @ proyecto-oposiciones-api <<<
-[INFO] 
-[INFO] 
-[INFO] --- spring-boot:4.2.0:run (default-cli) @ proyecto-oposiciones-api ---
-[INFO] Attaching agents: []
-
-  .   ____          _            __ _ _
- /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
-( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
- \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
-  '  |____| .__|_| |_|_| |_\__, | / / / /
- =========|_|==============|___/=/_/_/_/
-
- :: Spring Boot ::                (v4.2.0)
-
-2026-12-18T10:38:11.869+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] c.e.p.ProyectoOposicionesApiApplication  : Starting ProyectoOposicionesApiApplication using Java 25.0.4.1 with PID 1384 (C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api\target\classes started by borrero.gufra25_tria in C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api)
-2026-12-18T10:38:11.873+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] c.e.p.ProyectoOposicionesApiApplication  : The following 1 profile is active: "prod"
-2026-12-18T10:38:12.666+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-18T10:38:12.789+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 114 ms. Found 10 JPA repository interfaces.
-2026-12-18T10:38:13.454+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2026-12-18T10:38:13.468+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-18T10:38:13.468+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-12-18T10:38:13.535+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1590 ms
-2026-12-18T10:38:13.741+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-18T10:38:13.798+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-12-18T10:38:14.235+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-18T10:38:14.270+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-18T10:38:15.461+01:00  WARN 1384 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 28P01
-2026-12-18T10:38:15.462+01:00  WARN 1384 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jdbc.error             : FATAL: la autentificaci?n password fall? para el usuario ?oposiciones?
-2026-12-18T10:38:15.463+01:00  WARN 1384 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jdbc                   : HHH100046: Could not obtain connection to query JDBC database metadata
-
-org.hibernate.exception.AuthException: Unable to obtain isolated JDBC connection [FATAL: la autentificaci?n password fall? para el usuario ?oposiciones?] [n/a]
-        at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:87) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:101) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:51) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:366) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.relational.Database.<init>(Database.java:44) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:180) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1388) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1468) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1450) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131) ~[spring-boot-web-server-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343) ~[spring-boot-4.2.0.jar:4.2.0]
-        at com.example.proyecto_oposiciones_api.ProyectoOposicionesApiApplication.main(ProyectoOposicionesApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: FATAL: la autentificaci?n password fall? para el usuario ?oposiciones?
-        at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:837) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:309) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.Driver.makeConnection(Driver.java:437) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.Driver.connect(Driver.java:305) ~[postgresql-42.7.14.jar:42.7.14]
-        at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111) ~[HikariCP-7.1.0.jar:na]
-        at org.hibernate.engine.jdbc.connections.internal.DataSourceConnectionProvider.getConnection(DataSourceConnectionProvider.java:149) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:508) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:48) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        ... 37 common frames omitted
-
-2026-12-18T10:38:15.468+01:00 ERROR 1384 --- [proyecto-oposiciones-api] [           main] j.LocalContainerEntityManagerFactoryBean : Failed to initialize JPA EntityManagerFactory: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-2026-12-18T10:38:15.469+01:00  WARN 1384 --- [proyecto-oposiciones-api] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-2026-12-18T10:38:15.471+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
-2026-12-18T10:38:15.481+01:00  INFO 1384 --- [proyecto-oposiciones-api] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-12-18T10:38:15.501+01:00 ERROR 1384 --- [proyecto-oposiciones-api] [           main] o.s.boot.SpringApplication               : Application run failed
-
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1828) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131) ~[spring-boot-web-server-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343) ~[spring-boot-4.2.0.jar:4.2.0]
-        at com.example.proyecto_oposiciones_api.ProyectoOposicionesApiApplication.main(ProyectoOposicionesApiApplication.java:10) ~[classes/:na]
-Caused by: org.hibernate.service.spi.ServiceException: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:273) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.relational.Database.<init>(Database.java:44) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:180) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1388) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1468) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1450) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar:7.1.0]
-        ... 15 common frames omitted
-Caused by: org.hibernate.HibernateException: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-        at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.determineDialect(DialectFactoryImpl.java:190) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.buildDialect(DialectFactoryImpl.java:86) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentWithDefaults(JdbcEnvironmentInitiator.java:200) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:452) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        ... 31 common frames omitted
-
-[INFO] ------------------------------------------------------------------------
-[ERROR] BUILD FAILURE
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time:  7.336 s
-[INFO] Finished at: 2026-12-18T10:38:15+01:00
-[INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.2.0:run (default-cli) on project proyecto-oposiciones-api: Process terminated with exit code: 1 -> [Help 1]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> $cuerpo = '{"username":"admin","password":"Clave12345"}'
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> Invoke-RestMethod http://localhost:8080/api/auth/login -Method Post -ContentType 'application/json' -Body $cuerpo
-Invoke-RestMethod : Error en el servidor remoto: (401) No autorizado.
-En línea: 1 Carácter: 1
-+ Invoke-RestMethod http://localhost:8080/api/auth/login -Method Post - ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebException
-    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
- 
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> 
-```
-</pasted_content id="33c4">
+Al ejecutar `docker compose up -d` aparecen errores porque no están definidas las variables `DB_PASSWORD` y `DB_USERNAME`, y la llamada de login devuelve 401. Se adjunta la salida de la terminal.
 
 ## Claude
 
@@ -596,203 +367,7 @@ Si vuelve a fallar, pásame solo el principio del error.
 
 ## Usuario
 
-<pasted_content id="33c4">
-```
-
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> docker compose up -d
-[+] up 1/1
- ✔ Container oposiciones-postgres Started                                                                                                                                                                                       0.9s
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> Get-Content .env | Where-Object { $_ -match '^\s*[^#\s].*=' } | ForEach-Object { $k,$v = $_ -split '=',2; Set-Item "env:$k" $v }
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=prod"
-[INFO] Scanning for projects...
-[INFO] Loaded 24947 auto-discovered prefixes for remote repository central (prefixes-central.txt)
-[INFO] 
-[INFO] ----------------< com.example:proyecto-oposiciones-api >----------------
-[INFO] Building  0.0.1-SNAPSHOT
-[INFO]   from pom.xml
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO] 
-[INFO] >>> spring-boot:4.2.0:run (default-cli) > test-compile @ proyecto-oposiciones-api >>>
-[INFO] 
-[INFO] --- resources:3.5.0:resources (default-resources) @ proyecto-oposiciones-api ---
-[INFO] Copying 3 resources from src\main\resources to target\classes
-[INFO] Copying 0 resource from src\main\resources to target\classes
-[INFO] 
-[INFO] --- compiler:3.16.0:compile (default-compile) @ proyecto-oposiciones-api ---
-[INFO] Nothing to compile - all classes are up to date.
-[INFO] 
-[INFO] --- resources:3.5.0:testResources (default-testResources) @ proyecto-oposiciones-api ---
-[INFO] Copying 1 resource from src\test\resources to target\test-classes
-[INFO] 
-[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ proyecto-oposiciones-api ---
-[INFO] Nothing to compile - all classes are up to date.
-[INFO] 
-[INFO] <<< spring-boot:4.2.0:run (default-cli) < test-compile @ proyecto-oposiciones-api <<<
-[INFO] 
-[INFO] 
-[INFO] --- spring-boot:4.2.0:run (default-cli) @ proyecto-oposiciones-api ---
-[INFO] Attaching agents: []
-
-  .   ____          _            __ _ _
- /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
-( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
- \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
-  '  |____| .__|_| |_|_| |_\__, | / / / /
- =========|_|==============|___/=/_/_/_/
-
- :: Spring Boot ::                (v4.2.0)
-
-2026-12-18T10:40:24.543+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] c.e.p.ProyectoOposicionesApiApplication  : Starting ProyectoOposicionesApiApplication using Java 25.0.4.1 with PID 6132 (C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api\target\classes started by borrero.gufra25_tria in C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api)
-2026-12-18T10:40:24.546+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] c.e.p.ProyectoOposicionesApiApplication  : The following 1 profile is active: "prod"
-2026-12-18T10:40:25.325+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-18T10:40:25.431+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 91 ms. Found 10 JPA repository interfaces.
-2026-12-18T10:40:26.006+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2026-12-18T10:40:26.023+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-18T10:40:26.023+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-12-18T10:40:26.089+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1481 ms
-2026-12-18T10:40:26.306+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-18T10:40:26.359+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-12-18T10:40:26.769+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-18T10:40:26.802+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-18T10:40:27.961+01:00  WARN 6132 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 3D000
-2026-12-18T10:40:27.962+01:00  WARN 6132 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jdbc.error             : FATAL: database "oposiciones." does not exist
-2026-12-18T10:40:27.962+01:00  WARN 6132 --- [proyecto-oposiciones-api] [           main] org.hibernate.orm.jdbc                   : HHH100046: Could not obtain connection to query JDBC database metadata
-
-org.hibernate.exception.GenericJDBCException: Unable to obtain isolated JDBC connection [FATAL: database "oposiciones." does not exist] [n/a]
-        at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:39) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:101) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:51) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:366) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.relational.Database.<init>(Database.java:44) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:180) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1388) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1468) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1450) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131) ~[spring-boot-web-server-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343) ~[spring-boot-4.2.0.jar:4.2.0]
-        at com.example.proyecto_oposiciones_api.ProyectoOposicionesApiApplication.main(ProyectoOposicionesApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: FATAL: database "oposiciones." does not exist
-        at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.v3.QueryExecutorImpl.readStartupMessages(QueryExecutorImpl.java:3118) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.v3.QueryExecutorImpl.<init>(QueryExecutorImpl.java:251) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:398) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.Driver.makeConnection(Driver.java:437) ~[postgresql-42.7.14.jar:42.7.14]
-        at org.postgresql.Driver.connect(Driver.java:305) ~[postgresql-42.7.14.jar:42.7.14]
-        at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97) ~[HikariCP-7.1.0.jar:na]
-        at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111) ~[HikariCP-7.1.0.jar:na]
-        at org.hibernate.engine.jdbc.connections.internal.DataSourceConnectionProvider.getConnection(DataSourceConnectionProvider.java:149) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:508) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:48) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        ... 37 common frames omitted
-
-2026-12-18T10:40:27.967+01:00 ERROR 6132 --- [proyecto-oposiciones-api] [           main] j.LocalContainerEntityManagerFactoryBean : Failed to initialize JPA EntityManagerFactory: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-2026-12-18T10:40:27.968+01:00  WARN 6132 --- [proyecto-oposiciones-api] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-2026-12-18T10:40:27.970+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
-2026-12-18T10:40:27.980+01:00  INFO 6132 --- [proyecto-oposiciones-api] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-12-18T10:40:27.999+01:00 ERROR 6132 --- [proyecto-oposiciones-api] [           main] o.s.boot.SpringApplication               : Application run failed
-
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1828) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
-        at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131) ~[spring-boot-web-server-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.2.0.jar:4.2.0]
-        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343) ~[spring-boot-4.2.0.jar:4.2.0]
-        at com.example.proyecto_oposiciones_api.ProyectoOposicionesApiApplication.main(ProyectoOposicionesApiApplication.java:10) ~[classes/:na]
-Caused by: org.hibernate.service.spi.ServiceException: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:273) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.relational.Database.<init>(Database.java:44) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:180) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1388) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1468) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1450) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar:7.1.0]
-        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar:7.1.0]
-        ... 15 common frames omitted
-Caused by: org.hibernate.HibernateException: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
-        at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.determineDialect(DialectFactoryImpl.java:190) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.buildDialect(DialectFactoryImpl.java:86) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentWithDefaults(JdbcEnvironmentInitiator.java:200) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:452) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
-        ... 31 common frames omitted
-
-[INFO] ------------------------------------------------------------------------
-[ERROR] BUILD FAILURE
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time:  7.011 s
-[INFO] Finished at: 2026-12-18T10:40:28+01:00
-[INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.2.0:run (default-cli) on project proyecto-oposiciones-api: Process terminated with exit code: 1 -> [Help 1]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
-PS C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\api> 
-```
-</pasted_content id="33c4">
+Tras corregirlo, el contenedor de PostgreSQL arranca, pero la API no inicia con el perfil `prod`. Se adjunta la salida de la terminal.
 
 ## Claude
 
@@ -826,7 +401,7 @@ Esta vez debería salir `ADMIN inicial: creado el usuario 'admin'` en el log. Si
 
 ## Usuario
 
-como compruebo la base de datos?
+¿Cómo compruebo el contenido de la base de datos?
 
 ## Claude
 
@@ -885,7 +460,7 @@ Si prefieres una interfaz gráfica, puedes conectar DBeaver o pgAdmin a `localho
 
 ## Usuario
 
-como arrancaba la api como prod?
+¿Cómo se arrancaba la API con el perfil `prod`?
 
 ## Claude
 
@@ -925,15 +500,7 @@ Si sale algún error, pásame las primeras líneas.
 
 ## Usuario
 
-<!-- attach: Terminal | tab:6 -->
-> Get-Content : No se encuentra la ruta de acceso 
-> 'C:\Users\borrero.gufra25_tria\Desktop\Cosas\Proyecto-Oposiciones\.env' porque no existe.
-> En línea: 1 Carácter: 1
-> + Get-Content .env | Where-Object { $_ -match '^\s*[^#\s].*=' } | ForEa ...
-> + ~~~~~~~~~~~~~~~~
->     + CategoryInfo          : ObjectNotFound: (C:\Users\borrer...posiciones\.env:String) [Get-Content], ItemNotFoun 
->    dException
->     + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+Al cargar el fichero `.env` obtengo un error porque la ruta no existe. Se adjunta la salida de la terminal.
 
 ## Claude
 
@@ -957,7 +524,7 @@ Si ya estás en `api` y aun así falla, comprueba que el archivo existe con `Tes
 
 ## Usuario
 
-como compruebo la bs
+¿Cómo compruebo el estado de la base de datos?
 
 ## Claude
 
@@ -991,7 +558,7 @@ Si cambiaste `DB_USERNAME` en el `.env`, pon ese usuario en `-U`. Si la tabla `u
 
 ## Usuario
 
-como lo veo en postgress
+¿Cómo puedo consultar los datos directamente en PostgreSQL?
 
 ## Claude
 
@@ -1025,7 +592,7 @@ docker exec oposiciones-postgres psql -U oposiciones -d oposiciones -c "SELECT i
 
 ## Usuario
 
-abre la PR de T-31
+Abre la Pull Request de T-31.
 
 ## Claude
 
