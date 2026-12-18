@@ -119,6 +119,8 @@
                 <th scope="col">Editado</th>
                 @if (esAdmin()) {
                   <th scope="col">Acciones</th>
+                } @else {
+                  <th scope="col">Acción</th>
                 }
               </tr>
             </thead>
@@ -156,6 +158,22 @@
                     </td>
                   }
                   <td>{{ test.fechaEdicion | date: 'd MMM' }}</td>
+                  @if (!esAdmin()) {
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-aula"
+                        [disabled]="iniciandoId() !== null"
+                        [attr.aria-label]="'Empezar ' + test.nombre"
+                        (click)="iniciar(test)"
+                      >
+                        @if (iniciandoId() === test.id) {
+                          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                        }
+                        Empezar →
+                      </button>
+                    </td>
+                  }
                   @if (esAdmin()) {
                     <td>
                       <span class="d-flex gap-2">
@@ -246,4 +264,3 @@
     </div>
   </div>
 </ng-template>
-

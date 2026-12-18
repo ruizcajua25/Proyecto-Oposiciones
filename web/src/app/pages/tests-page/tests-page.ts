@@ -1,10 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal, TemplateRef, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from '../../core/services/auth.service';
 import { EtiquetaService } from '../../services/etiqueta.service';
+import { RealizacionService } from '../../services/realizacion.service';
 import { TestService } from '../../services/test.service';
 import { Etiqueta } from '../../shared/models/etiqueta.model';
 import { Test, TestEstado } from '../../shared/models/test.model';
@@ -27,6 +28,8 @@ export const TAMANO_PAGINA = 10;
 export class TestsPage implements OnInit {
   private readonly testService = inject(TestService);
   private readonly etiquetaService = inject(EtiquetaService);
+  private readonly realizacionService = inject(RealizacionService);
+  private readonly router = inject(Router);
   private readonly modales = inject(NgbModal);
   protected readonly esAdmin = inject(AuthService).esAdmin;
 
@@ -50,6 +53,7 @@ export class TestsPage implements OnInit {
   protected readonly errorCarga = signal<string | null>(null);
   protected readonly testAEliminar = signal<Test | null>(null);
   protected readonly borrandoId = signal<number | null>(null);
+  protected readonly iniciandoId = signal<number | null>(null);
   protected readonly exito = signal<string | null>(null);
   protected readonly errorAccion = signal<string | null>(null);
 
@@ -119,6 +123,28 @@ export class TestsPage implements OnInit {
       return;
     }
     this.testService.estado().subscribe({ next: (e) => this.estado.set(e), error: () => {} });
+  }
+
+  /** Inicia o recupera la realización EN_CURSO del usuario (RN-10), igual que el catálogo. */
+  protected iniciar(test: Test): void {
+    if (this.iniciandoId() !== null) {
+      return;
+    }
+
+    this.errorAccion.set(null);
+    this.iniciandoId.set(test.id);
+
+    this.realizacionService.iniciar(test.id).subscribe({
+      next: (realizacion) => {
+        this.iniciandoId.set(null);
+        this.router.navigate(['/realizaciones', realizacion.id], { state: { realizacion } });
+      },
+      error: (error: unknown) => {
+        this.iniciandoId.set(null);
+        // 409: test inactivo o sin preguntas (el detalle lo explica el backend).
+        this.errorAccion.set(mensajeErrorHttp(error));
+      },
+    });
   }
 
   protected pedirConfirmacion(test: Test): void {
