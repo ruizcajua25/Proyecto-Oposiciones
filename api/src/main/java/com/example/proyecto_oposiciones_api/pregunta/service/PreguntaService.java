@@ -158,12 +158,11 @@ public class PreguntaService {
     }
 
     private void validarReglasRespuestas(PreguntaRequest request) {
-        long correctas = request.respuestas().stream()
-                .filter(r -> Boolean.TRUE.equals(r.correcta()))
-                .count();
+        boolean hayCcorrecta = request.respuestas().stream()
+                .anyMatch(r -> Boolean.TRUE.equals(r.correcta()));
 
-        if (correctas != 1) {
-            throw new BusinessRuleException("La pregunta debe tener exactamente una respuesta correcta");
+        if (!hayCcorrecta) {
+            throw new BusinessRuleException("La pregunta debe tener al menos una respuesta correcta");
         }
     }
 
