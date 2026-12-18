@@ -41,6 +41,9 @@ export class CatalogoTestsPage implements OnInit {
   protected readonly errorCarga = signal<string | null>(null);
   protected readonly iniciandoId = signal<number | null>(null);
   protected readonly errorAccion = signal<string | null>(null);
+  protected readonly avisoNavegacion = signal<string | null>(
+    (history.state as { aviso?: string } | null)?.aviso ?? null,
+  );
 
   protected readonly vacio = computed(
     () => !this.cargando() && !this.errorCarga() && this.tests().length === 0,

@@ -39,6 +39,14 @@ public class RealizacionController {
     return realizacionService.detalle(id, authentication.getName());
   }
 
+  /** Recupera una realización propia EN_CURSO para reanudarla, sin revelar soluciones (RN-11). */
+  @GetMapping("/{id}/en-curso")
+  public IniciarRealizacionResponse obtenerEnCurso(
+          @PathVariable Long id, Authentication authentication) {
+    return realizacionService.obtenerEnCurso(id, authentication.getName());
+  }
+
+
   /** Preguntas falladas de una realización propia, sin incluir las soluciones. */
   @GetMapping("/{id}/repaso")
   public RepasoRealizacionResponse repaso(@PathVariable Long id, Authentication authentication) {
