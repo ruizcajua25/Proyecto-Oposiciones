@@ -132,9 +132,7 @@
                   <span>Test de práctica</span>
                   <button
                     type="button"
-                    class="btn"
-                    [class.btn-aula]="i === 0"
-                    [class.btn-aula-claro]="i !== 0"
+                    class="btn btn-aula"
                     [disabled]="iniciando() !== null"
                     (click)="empezar(test)"
                   >
