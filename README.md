@@ -110,16 +110,38 @@ El servidor de desarrollo de Angular (`ng serve`) arrancará en `http://localhos
 
 ### 4.1. Backend (`/api`)
 
-1. Configura las variables de entorno requeridas (ver sección 5).
-2. Empaqueta y ejecuta con el perfil `prod`:
+1. Copia `api/.env.example` a `api/.env` y rellena los valores (ver sección 5). `.env` está en `.gitignore`.
+2. Levanta PostgreSQL en local con Docker (el volumen `oposiciones-datos` conserva los datos):
 
 ```bash
 cd api
-./mvnw clean package -DskipTests
-java -jar target/*.jar --spring.profiles.active=prod
+docker compose up -d
 ```
 
-*(En Windows usa `.\mvnw.cmd clean package -DskipTests`).*
+3. Carga las variables del `.env` en la terminal y arranca la API con el perfil `prod`.
+
+PowerShell:
+
+```powershell
+Get-Content .env | Where-Object { $_ -match '^\s*[^#\s].*=' } | ForEach-Object { $k,$v = $_ -split '=',2; Set-Item "env:$k" $v }
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=prod"
+```
+
+Bash:
+
+```bash
+set -a; source .env; set +a
+./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+También se puede empaquetar: `./mvnw clean package -DskipTests` y `java -jar target/*.jar --spring.profiles.active=prod`.
+
+**Comportamiento de `prod`:**
+
+- Arranca con la base de datos vacía: no se cargan datos de prueba (solo existen en `dev`). El esquema se crea la primera vez (`ddl-auto=update`).
+- Los datos persisten entre reinicios de la API y del contenedor. Para empezar de cero: `docker compose down -v`.
+- **ADMIN inicial:** si defines `ADMIN_USERNAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`, la API crea ese ADMIN al arrancar, solo si todavía no existe ningún ADMIN (reiniciar no lo recrea ni cambia su contraseña). Sin las tres variables no se crea ninguno; si faltan algunas o no cumplen las reglas del registro, la API no arranca y indica cuál falla.
+- Comprobación rápida: `POST http://localhost:8080/api/auth/login` con el ADMIN inicial devuelve el token. Reinicia la API y repítelo para confirmar que persiste.
 
 ### 4.2. Frontend (`/web`)
 
@@ -141,14 +163,16 @@ Los archivos estáticos optimizados se generarán en `web/dist/` listos para ser
 
 | Variable | Entorno | Descripción | Ejemplo |
 | --- | --- | --- | --- |
-| `SPRING_PROFILES_ACTIVE` | `dev` / `prod` | Perfil activo de Spring Boot | `dev` |
-| `SPRING_DATASOURCE_URL` | `prod` | URL JDBC de conexión a la base de datos | `jdbc:postgresql://localhost:5432/oposiciones` |
-| `SPRING_DATASOURCE_USERNAME` | `prod` | Usuario de la base de datos | `oposiciones_user` |
-| `SPRING_DATASOURCE_PASSWORD` | `prod` | Contraseña de la base de datos | `********` |
-| `JWT_SECRET` | `prod` | Clave secreta para firmar/validar tokens JWT | `<clave-larga-aleatoria>` |
-| `CORS_ALLOWED_ORIGINS` | `prod` | Orígenes permitidos para peticiones del frontend | `https://tu-dominio.com` |
+| `SPRING_PROFILES_ACTIVE` | `dev` / `prod` | Perfil activo de Spring Boot (por defecto `dev`) | `prod` |
+| `DB_URL` | `prod` | URL JDBC de conexión a la base de datos | `jdbc:postgresql://localhost:5432/oposiciones` |
+| `DB_USERNAME` | `prod` | Usuario de la base de datos | `oposiciones` |
+| `DB_PASSWORD` | `prod` | Contraseña de la base de datos | `********` |
+| `JWT_SECRET` | `prod` | Clave secreta para firmar/validar tokens JWT (mínimo 32 caracteres) | `<clave-larga-aleatoria>` |
+| `ADMIN_USERNAME` | `prod` (opcional) | Usuario del ADMIN inicial | `admin` |
+| `ADMIN_EMAIL` | `prod` (opcional) | Correo del ADMIN inicial | `admin@tu-dominio.com` |
+| `ADMIN_PASSWORD` | `prod` (opcional) | Contraseña del ADMIN inicial (8-72 caracteres, letra y número) | `********` |
+| `APP_CORS_ALLOWED_ORIGINS` | `prod` (opcional) | Orígenes permitidos para el frontend (por defecto `http://localhost:4200`) | `https://tu-dominio.com` |
 
-*(Si algún nombre difiere en `api/src/main/resources/application-prod.properties`, ajústalo aquí para que coincida literalmente).*
 
 En el frontend (`/web`), la URL base de la API se configura en:
 - **Desarrollo:** `web/src/environments/environment.ts` (`apiUrl`)
