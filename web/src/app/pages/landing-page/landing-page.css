@@ -1,0 +1,77 @@
+.landing { min-height: 100vh; display: flex; flex-direction: column; background: var(--aula-fondo); color: var(--aula-marca); }
+.landing h1, .landing h2, .landing h3, .landing p { margin: 0; }
+
+.landing-acceso { background: var(--aula-naranja); color: var(--aula-marca); border-radius: 100px; padding: 6px 14px; font-size: 13px; font-weight: 700; line-height: 17px; text-decoration: none; }
+.landing-acceso:hover { background: #f08a30; }
+
+.landing-area { flex: 1; display: flex; flex-direction: column; gap: 32px; padding: 40px 84px; }
+
+.landing-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; background: #521c0d; border-radius: 18px; padding: 48px 44px; }
+.landing-intro { flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px; }
+.landing-sobretitulo { color: var(--aula-naranja); font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; text-transform: uppercase; }
+.landing-lema { color: #fff; font-size: 56px; font-weight: 600; line-height: 62px; }
+.landing-texto { color: #f4e7e1; font-size: 16px; line-height: 24px; max-width: 520px; }
+
+.landing-acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.landing-boton { display: inline-flex; align-items: center; gap: 9px; border-radius: 8px; padding: 13px 20px; font-size: 14px; font-weight: 600; line-height: 20px; text-decoration: none; }
+.landing-boton--principal { background: var(--aula-naranja); color: var(--aula-marca); }
+.landing-boton--principal:hover { background: #f08a30; }
+.landing-boton--secundario { border: 1px solid #ab6952; color: #f4e7e1; }
+.landing-boton--secundario:hover { background: #6b2a17; }
+.landing-boton:focus-visible, .landing-acceso:focus-visible { outline: 2px solid var(--aula-naranja); outline-offset: 2px; }
+
+.landing-ficha { flex: 0 0 258px; background: #6b2a17; border: 1px solid #d5451b; border-radius: 13px; padding: 17px 22px; color: #f4e7e1; }
+.landing-ficha-titulo { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; text-transform: uppercase; }
+.landing-estrella { color: var(--aula-naranja); }
+.landing-ficha-numero { color: var(--aula-naranja); font-size: 82px; line-height: 94px; }
+.landing-ficha-nota { margin-top: 9px !important; padding-top: 9px; border-top: 1px solid #d5451b; font-size: 12px; line-height: 17px; }
+
+.landing-enlaces { display: flex; gap: 18px; flex-wrap: wrap; }
+.landing-enlaces a { color: #71483c; text-decoration: none; }
+.landing-enlaces a:hover { color: var(--aula-marca); text-decoration: underline; }
+
+.landing-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.landing-cifra { background: var(--aula-superficie); border: 1px solid #e4c9bb; border-radius: 12px; padding: 14px 17px; display: flex; flex-direction: column; gap: 4px; }
+.landing-cifra strong { font-size: 32px; font-weight: 600; line-height: 36px; }
+.landing-cifra span { color: #71483c; font-size: 14px; }
+
+.landing-etiqueta { color: #71483c; font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; margin-bottom: 8px !important; }
+.landing-etiqueta--naranja { color: var(--aula-naranja); }
+.landing-titulo-seccion { font-size: 32px; font-weight: 600; line-height: 37px; margin-bottom: 10px !important; }
+.landing-titulo-seccion--claro { color: #fff; margin-bottom: 18px !important; }
+.landing-intro-seccion { color: #71483c; font-size: 16px; line-height: 24px; max-width: 640px; margin-bottom: 18px !important; }
+
+.landing-rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.landing-tarjeta { background: #fff; border: 1px solid #dac1b5; border-radius: 14px; padding: 19px; display: flex; flex-direction: column; gap: 8px; }
+.landing-tarjeta h3 { font-size: 20px; font-weight: 600; line-height: 28px; }
+.landing-tarjeta p { color: #71483c; font-size: 14px; line-height: 20px; }
+.landing-num { align-self: flex-start; background: #fff0e3; border-radius: 8px; padding: 6px 9px; font-size: 16px; font-weight: 700; line-height: 22px; }
+
+.landing-banda { background: #521c0d; border-radius: 18px; padding: 40px 44px; }
+.landing-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.landing-paso { background: #6b2a17; border: 1px solid #d5451b; border-radius: 13px; padding: 17px 20px; color: #f4e7e1; display: flex; flex-direction: column; gap: 8px; }
+.landing-paso-num { color: var(--aula-naranja); font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; }
+.landing-paso h3 { color: #fff; font-size: 20px; font-weight: 600; line-height: 28px; }
+.landing-paso p { font-size: 14px; line-height: 20px; }
+
+.landing-persona { align-items: flex-start; }
+.landing-avatar { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #521c0d; color: var(--aula-naranja); font-size: 22px; font-weight: 700; }
+.landing-rol { color: var(--aula-marca) !important; font-size: 11px !important; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+.landing-cita { margin: 18px 0 0; background: var(--aula-crema); border-left: 4px solid var(--aula-naranja); border-radius: 0 12px 12px 0; padding: 18px 22px; font-size: 18px; line-height: 26px; font-weight: 600; }
+.landing-cita cite { display: block; margin-top: 8px; color: #71483c; font-size: 13px; font-weight: 600; font-style: normal; }
+
+.landing-final { text-align: center; background: var(--aula-superficie); border: 1px solid #dac1b5; border-radius: 18px; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.landing-final h2 { font-size: 32px; font-weight: 600; line-height: 37px; }
+.landing-final p { color: #71483c; }
+.landing-final .landing-boton--secundario { border-color: #dac1b5; color: var(--aula-marca); }
+.landing-final .landing-boton--secundario:hover { background: var(--aula-crema); }
+
+html { scroll-behavior: smooth; }
+@media (max-width: 767.98px) {
+  .landing-area { padding: 24px 16px; }
+  .landing-hero { padding: 28px 22px; }
+  .landing-banda { padding: 28px 20px; }
+  .landing-enlaces { display: none; }
+  .landing-lema { font-size: 38px; line-height: 44px; }
+  .landing-ficha { flex-basis: 100%; }
+}

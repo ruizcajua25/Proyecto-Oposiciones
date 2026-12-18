@@ -1,0 +1,124 @@
+<div class="landing">
+  <header class="sitio-cabecera">
+    <div class="sitio-barra">
+      <a class="sitio-identidad" routerLink="/">
+        <span class="sitio-monograma" aria-hidden="true">a.</span>
+        <span class="sitio-nombre">Aula Opositora</span>
+      </a>
+      <div class="sitio-contexto">
+        <nav class="landing-enlaces" aria-label="Secciones">
+          <a href="#que-solucionamos">Qué solucionamos</a>
+          <a href="#como-lo-hacemos">Cómo lo hacemos</a>
+          <a href="#factor-humano">Factor humano</a>
+        </nav>
+        <a class="landing-acceso" routerLink="/login">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing-area">
+    <section class="landing-hero" aria-labelledby="titulo-landing">
+      <div class="landing-intro">
+        <p class="landing-sobretitulo">CUADERNO DE PRÁCTICA &nbsp;/&nbsp; JUNTA DE ANDALUCÍA</p>
+        <h1 id="titulo-landing" class="landing-lema">Practica hoy.<br />Progresa a tu ritmo.</h1>
+        <p class="landing-texto">
+          Responde preguntas tipo test, revisa tus errores y vuelve a intentarlo tantas veces como
+          quieras.
+        </p>
+        <div class="landing-acciones">
+          <a class="landing-boton landing-boton--principal" routerLink="/login">
+            Iniciar sesión <span aria-hidden="true">→</span>
+          </a>
+          <a class="landing-boton landing-boton--secundario" routerLink="/registro">Crear una cuenta</a>
+        </div>
+      </div>
+      <div class="landing-ficha" aria-hidden="true">
+        <p class="landing-ficha-titulo"><span>Tu preparación</span><span class="landing-estrella">✦</span></p>
+        <p class="landing-ficha-numero">∞</p>
+        <p class="landing-ficha-nota">El primer intento es solo el comienzo.</p>
+      </div>
+    </section>
+
+    <section class="landing-cifras" aria-label="Aula Opositora en cifras">
+      @for (c of cifras; track c.texto) {
+        <div class="landing-cifra">
+          <strong>{{ c.valor }}</strong>
+          <span>{{ c.texto }}</span>
+        </div>
+      }
+    </section>
+
+    <section id="que-solucionamos" aria-labelledby="titulo-solucionamos">
+      <p class="landing-etiqueta">01 &nbsp;/&nbsp; QUÉ SOLUCIONAMOS</p>
+      <h2 id="titulo-solucionamos" class="landing-titulo-seccion">Estudiar sin perder el rumbo</h2>
+      <p class="landing-intro-seccion">
+        Preparar una oposición es una carrera de fondo. Quitamos los obstáculos que más tiempo te
+        hacen perder.
+      </p>
+      <ul class="landing-rejilla">
+        @for (p of problemas; track p.num) {
+          <li class="landing-tarjeta">
+            <span class="landing-num">{{ p.num }}</span>
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.texto }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section id="como-lo-hacemos" class="landing-banda" aria-labelledby="titulo-como">
+      <p class="landing-etiqueta landing-etiqueta--naranja">02 &nbsp;/&nbsp; CÓMO LO HACEMOS</p>
+      <h2 id="titulo-como" class="landing-titulo-seccion landing-titulo-seccion--claro">
+        Un método sencillo, repetido cada día
+      </h2>
+      <ol class="landing-pasos">
+        @for (paso of pasos; track paso.num) {
+          <li class="landing-paso">
+            <span class="landing-paso-num">{{ paso.num }}</span>
+            <h3>{{ paso.titulo }}</h3>
+            <p>{{ paso.texto }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="factor-humano" aria-labelledby="titulo-humano">
+      <p class="landing-etiqueta">03 &nbsp;/&nbsp; FACTOR HUMANO</p>
+      <h2 id="titulo-humano" class="landing-titulo-seccion">Detrás de cada test hay personas</h2>
+      <p class="landing-intro-seccion">
+        La tecnología ayuda, pero lo que marca la diferencia es contar con gente que ha pasado por
+        lo mismo que tú.
+      </p>
+      <ul class="landing-rejilla">
+        @for (m of equipo; track m.nombre) {
+          <li class="landing-tarjeta landing-persona">
+            <span class="landing-avatar" aria-hidden="true">{{ m.inicial }}</span>
+            <h3>{{ m.nombre }}</h3>
+            <p class="landing-rol">{{ m.rol }}</p>
+            <p>{{ m.texto }}</p>
+          </li>
+        }
+      </ul>
+      <blockquote class="landing-cita">
+        «Aprobé a la segunda porque dejé de estudiar a ciegas: cada fallo me decía qué repasar.»
+        <cite>— Antonio, opositor de Administrativo</cite>
+      </blockquote>
+    </section>
+
+    <section class="landing-final" aria-labelledby="titulo-final">
+      <h2 id="titulo-final">Empieza hoy tu primer test</h2>
+      <p>Crea tu cuenta en un minuto y practica a tu ritmo.</p>
+      <div class="landing-acciones">
+        <a class="landing-boton landing-boton--principal" routerLink="/registro">Crear una cuenta <span aria-hidden="true">→</span></a>
+        <a class="landing-boton landing-boton--secundario" routerLink="/login">Ya tengo cuenta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie">
+    <div>
+      <span class="sitio-pie-marca">Aula Opositora &nbsp;/&nbsp; Preparación de oposiciones</span>
+      <span>Recurso de práctica no oficial</span>
+    </div>
+  </footer>
+</div>

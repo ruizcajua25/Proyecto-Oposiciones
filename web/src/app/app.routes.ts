@@ -1,15 +1,21 @@
 import { Routes } from '@angular/router';
 import { HomePage } from './pages/home-page/home-page';
+import { LandingPage } from './pages/landing-page/landing-page';
 import { authGuard } from './core/guards/auth.guard/auth.guard';
+import { autenticadoMatch, guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', component: HomePage },
+  // «/»: con sesión es el inicio (USER) o el resumen (ADMIN); sin sesión, la página de entrada pública.
+  { path: '', pathMatch: 'full', canMatch: [autenticadoMatch], component: HomePage },
+  { path: '', pathMatch: 'full', component: LandingPage },
   {
     path: 'registro',
+    canActivate: [guestGuard],
     loadComponent: () => import('./pages/registro-page/registro-page').then((m) => m.RegistroPage),
   },
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () => import('./pages/login-page/login-page').then((m) => m.LoginPage),
   },
   {
@@ -119,4 +125,5 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data: { roles: ['USER'] }, // RN-02: las estadísticas son del USER (solo cuentan sus realizaciones)
   },
+  { path: '**', redirectTo: '' },
 ];
