@@ -2,8 +2,6 @@
 
 Conversación con Claude Code (17/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
 
-> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
-
 ## Usuario
 
 Las vistas del proyecto están diseñadas en Figma ([Proyecto-Oposiciones](https://www.figma.com/design/DL77Ua2Towsnms8tKqFq73/Proyecto-Oposiciones)). Adapta las vistas de Angular para que se asemejen a ese diseño, trabajando en una rama nueva.
