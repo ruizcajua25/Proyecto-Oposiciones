@@ -19,6 +19,18 @@
         {{ pregunta()?.multiple ? 'Lee cada enunciado y marca todas las respuestas correctas.' : 'Lee cada enunciado y selecciona una sola respuesta.' }}
       </p>
 
+      <div class="form-check form-switch mb-4">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          role="switch"
+          id="orden-aleatorio"
+          [checked]="aleatorio()"
+          (change)="alternarAleatorio()"
+        />
+        <label class="form-check-label" for="orden-aleatorio">Orden aleatorio de preguntas y respuestas</label>
+      </div>
+
       @if (errorEnvio(); as mensaje) {
         <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
       }

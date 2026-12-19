@@ -10,6 +10,7 @@ import {
   PreguntaRealizacion,
   RealizacionIniciada,
 } from '../../shared/models/realizacion.model';
+import { barajar } from '../../shared/utils/barajar';
 import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
 
 /**
@@ -42,6 +43,11 @@ export class RealizarTestPage implements OnInit {
   protected readonly errorCarga = signal<string | null>(null);
   protected readonly enviando = signal(false);
   protected readonly errorEnvio = signal<string | null>(null);
+  /** Orden aleatorio de preguntas y respuestas (solo en pantalla: la corrección usa ids). */
+  protected readonly aleatorio = signal(false);
+
+  /** Preguntas y respuestas en el orden definido por el test. */
+  private ordenOriginal: PreguntaRealizacion[] = [];
 
   /** Los controles no son signals: este contador hace que los computed se recalculen al marcar. */
   private readonly cambios = signal(0);
@@ -160,6 +166,7 @@ export class RealizarTestPage implements OnInit {
     const preguntas = [...realizacion.preguntas]
       .sort((a, b) => a.orden - b.orden)
       .map((p) => ({ ...p, opciones: [...p.opciones].sort((a, b) => a.orden - b.orden) }));
+    this.ordenOriginal = preguntas;
 
     for (const p of preguntas) {
       if (p.multiple) {
@@ -178,6 +185,21 @@ export class RealizarTestPage implements OnInit {
 
     this.realizacion.set({ ...realizacion, preguntas });
     this.cargando.set(false);
+  }
+
+  /** Activa o desactiva el orden aleatorio; las respuestas ya marcadas se conservan (van por id). */
+  protected alternarAleatorio(): void {
+    const activar = !this.aleatorio();
+    this.aleatorio.set(activar);
+    const realizacion = this.realizacion();
+    if (!realizacion) {
+      return;
+    }
+    const preguntas = activar
+      ? barajar(this.ordenOriginal).map((p) => ({ ...p, opciones: barajar(p.opciones) }))
+      : this.ordenOriginal;
+    this.realizacion.set({ ...realizacion, preguntas });
+    this.actual.set(0);
   }
 
   /** Ids de las respuestas marcadas en una pregunta (vacío = en blanco). */
