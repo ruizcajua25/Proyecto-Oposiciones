@@ -74,7 +74,7 @@
 | T-39 | Brainstorming de funcionalidades extra                      | Juan     | Baja      | `docs`              | 1 h   | H3   |
 | T-40 | Extra: barajar preguntas y respuestas al realizar           | Chema    | Baja      | `api` `web`         | 3 h   | H3   |
 | T-41 | Extra: repetir solo las preguntas falladas                  | Marta    | Baja      | `api` `web`         | 4 h   | H3   |
-| T-42 | Extra: CI con GitHub Actions (build y tests)                | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
+| T-42 | ~~Extra: CI con GitHub Actions (build y tests)~~ **(descartada)** | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
 | T-43 | API: endpoint para iniciar una realización (pendiente de T-24) | Marta    | Alta      | `api`               | 4 h   | H3   |
 | T-44 | Web: quitar el mock de inicio de realización                | Juan     | Alta      | `web`               | 1,5 h | H3   |
 | T-45 | API: permitir varias respuestas correctas en una pregunta   | Chema    | Alta      | `api`               | 1 h   | H3   |
@@ -511,7 +511,9 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 - [ ] Desde un resultado se puede iniciar un repaso con las preguntas falladas, sin alterar las estadísticas del test original.
 
-#### T-42 · Extra: CI con GitHub Actions
+#### T-42 · ~~Extra: CI con GitHub Actions~~ (descartada)
+
+> **Descartada:** la tarea ya no es necesaria y no se implementa.
 
 **Asignado:** Fran · **Prioridad:** Baja · **Etiquetas:** `devops` `qa` · **Est.:** 2,5 h · **Depende de:** T-03, T-04
 **Criterios de aceptación:**
