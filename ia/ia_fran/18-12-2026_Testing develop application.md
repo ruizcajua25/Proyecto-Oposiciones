@@ -2,8 +2,6 @@
 
 Conversación con Claude Code (18/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
 
-> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
-
 ## Usuario
 
 Prueba la aplicación completa en `develop`. Al terminar, elabora una lista de los problemas detectados con una breve descripción de cada uno.

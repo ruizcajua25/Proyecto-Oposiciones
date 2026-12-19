@@ -2,8 +2,6 @@
 
 Conversación con Claude Code (18/12/2026). Se incluyen los mensajes del usuario y las respuestas del asistente; se omiten las salidas de herramientas.
 
-> **Nota:** los prompts del usuario se han reformulado para mejorar su redacción y adoptar un tono profesional. El contenido y la intención de cada petición son los originales. Las respuestas de Claude se reproducen tal cual.
-
 ## Usuario
 
 Cambia a una nueva rama para corregir el flujo entre vistas. La aplicación debe iniciarse en una página genérica de entrada, que deberás crear manteniendo la estética y el diseño de las vistas existentes, sin que sea demasiado elaborada. Debe incluir el botón para iniciar sesión (la página de login ya existe). Crea además la tarjeta correspondiente en el Kanban y asígnamela para que quede constancia.
