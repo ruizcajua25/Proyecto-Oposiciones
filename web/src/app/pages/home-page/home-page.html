@@ -105,7 +105,7 @@
           <h2 id="titulo-catalogo">Elige un test</h2>
           <p>Empieza por el tema que quieras repasar.</p>
         </div>
-        <span class="inicio-contador">{{ catalogo().length }} tests disponibles</span>
+        <span class="inicio-contador">{{ totalTests() }} tests disponibles</span>
       </div>
       @if (errorIniciar()) {
         <div class="alert alert-danger" role="alert">{{ errorIniciar() }}</div>

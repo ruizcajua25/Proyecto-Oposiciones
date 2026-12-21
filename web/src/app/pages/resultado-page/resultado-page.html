@@ -46,7 +46,7 @@
             <div class="d-flex justify-content-between gap-3">
               <h2 class="h5 mb-2">{{ i + 1 }}. {{ p.enunciado }}</h2>
               <span class="fw-semibold text-nowrap">
-                {{ p.correcta ? 'Acierto' : 'Fallo' }} ·
+                {{ p.correcta ? 'Acierto' : p.respuestasSeleccionadas.length === 0 ? 'En blanco' : 'Fallo' }} ·
                 {{ p.puntuacionObtenida | number: '1.0-2' }} /
                 {{ p.puntuacionMaxima | number: '1.0-2' }}
               </span>
