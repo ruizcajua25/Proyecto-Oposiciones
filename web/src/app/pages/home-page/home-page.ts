@@ -22,6 +22,8 @@ export class HomePage implements OnInit {
   protected readonly esAdmin = inject(AuthService).esAdmin;
 
   protected readonly catalogo = signal<Test[]>([]);
+  /** Total de tests disponibles: la vista previa solo carga una parte (catalogo). */
+  protected readonly totalTests = signal(0);
   protected readonly estado = signal<TestEstado | null>(null);
   protected readonly realizados = signal<number | null>(null);
   protected readonly cargando = signal(true);
@@ -44,6 +46,7 @@ export class HomePage implements OnInit {
     this.tests.listar({ page: 0, size: this.esAdmin() ? 3 : 6 }).subscribe({
       next: (p) => {
         this.catalogo.set(p.content);
+        this.totalTests.set(p.page.totalElements);
         this.cargando.set(false);
       },
       error: () => {

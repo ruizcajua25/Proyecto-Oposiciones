@@ -36,11 +36,11 @@
 
 | ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
 | ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-01 | Monorepo y estructura base                                  | Juan     | Alta      | `devops` `docs`     | 1,5 h | H0   |
-| T-02 | Protección de ramas, plantillas y GitHub Project            | Juan     | Alta      | `devops`            | 1,5 h | H0   |
+| T-01 | Monorepo y estructura base                                  | Fran     | Alta      | `devops` `docs`     | 1,5 h | H0   |
+| T-02 | Protección de ramas, plantillas y GitHub Project            | Fran     | Alta      | `devops`            | 1,5 h | H0   |
 | T-03 | Esqueleto API Spring Boot con perfiles dev/prod             | Fran     | Alta      | `api` `db` `devops` | 3 h   | H0   |
 | T-04 | Esqueleto Angular con environments dev/prod                 | Chema    | Alta      | `web`               | 3 h   | H0   |
-| T-05 | Figma: acceso, layout y menús por rol                       | Juan     | Alta      | `diseño`            | 2 h   | H0   |
+| T-05 | Figma: acceso, layout y menús por rol                       | Marta    | Alta      | `diseño`            | 2 h   | H0   |
 | T-06 | Figma: gestión de tests y etiquetas                         | Fran     | Alta      | `diseño`            | 2 h   | H0   |
 | T-07 | Figma: gestión de preguntas                                 | Chema    | Alta      | `diseño`            | 2 h   | H0   |
 | T-08 | Figma: realización, resultados y estadísticas               | Marta    | Alta      | `diseño`            | 2 h   | H0   |
@@ -54,15 +54,15 @@
 | T-16 | CRUD de etiquetas (API + Web)                               | Fran     | Alta      | `api` `web`         | 4,5 h | H1   |
 | T-17 | API CRUD de tests con paginación y filtros                  | Fran     | Alta      | `api`               | 5 h   | H1   |
 | T-18 | Web: gestión de tests                                       | Fran     | Alta      | `web`               | 6 h   | H2   |
-| T-19 | Asociar preguntas a un test con puntuación (API + Web)      | Fran     | Alta      | `api` `web`         | 6 h   | H2   |
-| T-20 | Entidades Pregunta y Respuesta                              | Chema    | Alta      | `api` `db`          | 3 h   | H1   |
+| T-19 | Asociar preguntas a un test con puntuación (API + Web)      | Marta    | Alta      | `api` `web`         | 6 h   | H2   |
+| T-20 | Entidades Pregunta y Respuesta                              | Marta    | Alta      | `api` `db`          | 3 h   | H1   |
 | T-21 | API CRUD de preguntas con respuestas                        | Chema    | Alta      | `api`               | 5 h   | H1   |
 | T-22 | Web: gestión de preguntas                                   | Chema    | Alta      | `web`               | 6 h   | H2   |
 | T-23 | Entidades RealizacionTest y RespuestaRealizacion            | Marta    | Alta      | `api` `db`          | 3 h   | H1   |
 | T-24 | API: iniciar una realización                                | Marta    | Alta      | `api`               | 4 h   | H2   |
 | T-26 | Web: catálogo de tests y pantalla de realización            | Marta    | Alta      | `web`               | 6 h   | H2   |
 | T-29 | Web: estadísticas con librería de gráficos                  | Marta    | Alta      | `web`               | 5 h   | H3   |
-| T-30 | Datos de prueba para el perfil dev                          | Chema    | Media     | `db` `api`          | 3 h   | H2   |
+| T-30 | Datos de prueba para el perfil dev                          | Juan     | Media     | `db` `api`          | 3 h   | H2   |
 | T-31 | Verificación del perfil prod con PostgreSQL y admin inicial | Fran     | Alta      | `devops` `db`       | 3 h   | H3   |
 | T-32 | Tests de integración API (auth, roles, cálculo)             | Juan     | Media     | `qa` `api`          | 4 h   | H3   |
 | T-33 | README de arranque y entornos                               | Chema    | Media     | `docs`              | 2,5 h | H3   |
@@ -70,38 +70,52 @@
 | T-35 | Exportar sesiones de IA a `/ia/fran/`                       | Fran     | Alta      | `ia` `docs`         | 0,5 h | H4   |
 | T-36 | Exportar sesiones de IA a `/ia/chema/`                      | Chema    | Alta      | `ia` `docs`         | 0,5 h | H4   |
 | T-37 | Exportar sesiones de IA a `/ia/marta/`                      | Marta    | Alta      | `ia` `docs`         | 0,5 h | H4   |
-| T-38 | Congelación, verificación final y tag `v1.0`                | Juan     | Alta      | `devops` `qa`       | 1,5 h | H4   |
-| T-39 | Brainstorming de funcionalidades extra                      | Juan     | Baja      | `docs`              | 1 h   | H3   |
-| T-40 | Extra: barajar preguntas y respuestas al realizar           | Chema    | Baja      | `api` `web`         | 3 h   | H3   |
+| T-38 | Congelación, verificación final y tag `v1.0`                | Fran     | Alta      | `devops` `qa`       | 1,5 h | H4   |
+| T-39 | Brainstorming de funcionalidades extra                      | Fran     | Baja      | `docs`              | 1 h   | H3   |
+| T-40 | Extra: barajar preguntas y respuestas al realizar           | Fran     | Baja      | `api` `web`         | 3 h   | H3   |
 | T-41 | Extra: repetir solo las preguntas falladas                  | Marta    | Baja      | `api` `web`         | 4 h   | H3   |
 | T-42 | ~~Extra: CI con GitHub Actions (build y tests)~~ **(descartada)** | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
 | T-43 | API: endpoint para iniciar una realización (pendiente de T-24) | Marta    | Alta      | `api`               | 4 h   | H3   |
-| T-44 | Web: quitar el mock de inicio de realización                | Juan     | Alta      | `web`               | 1,5 h | H3   |
+| T-44 | Web: quitar el mock de inicio de realización                | Chema    | Alta      | `web`               | 1,5 h | H3   |
 | T-45 | API: permitir varias respuestas correctas en una pregunta   | Chema    | Alta      | `api`               | 1 h   | H3   |
 | T-46 | QA: arreglar tests de PreguntaIntegracionTest y cubrir RN-05 | Fran     | Alta      | `qa` `api`          | 1,5 h | H3   |
 | T-47 | Web: recarga de una realización en curso                    | Marta    | Media     | `web` `api`         | 2 h   | H3   |
 | T-48 | Web: revisar el menú (estadísticas, iconos y duplicados)    | Chema    | Baja      | `web` `diseño`      | 1,5 h | H3   |
 | T-49 | Limpieza de avisos de build y de la API                     | Fran     | Baja      | `api` `web`         | 1,5 h | H3   |
-| T-62 | Extra: desmarcar la respuesta seleccionada de una pregunta  | Fran     | Media     | `web`               | 2 h   | H3   |
-| T-63 | Extra: modo simulacro con cronómetro o modo práctica        | Chema    | Media     | `api` `web`         | 6 h   | H3   |
-| T-64 | Extra: test con todas mis preguntas falladas o en blanco    | Marta    | Media     | `api` `web`         | 5 h   | H3   |
 
 ### En progreso
 
-_(vacío — máx. 2 por persona, 8 en total)_
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-63 | Extra: modo simulacro con cronómetro o modo práctica        | Chema    | Media     | `api` `web`         | 6 h   | H3   |
+| T-64 | Extra: test con todas mis preguntas falladas o en blanco    | Marta    | Media     | `api` `web`         | 5 h   | H3   |
 
 ### En revisión
 
 | ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
 | ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-28 | API de estadísticas del usuario                             | Marta    | Alta      | `api`               | 3,5 h | H3   |
+| T-28 | API de estadísticas del usuario                             | Juan     | Alta      | `api`               | 3,5 h | H3   |
 
 ### Terminado
 
 | ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
 | ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-25 | API: enviar respuestas y calcular resultado                 | Marta    | Alta      | `api`               | 5 h   | H2   |
-| T-27 | Resultado e historial de realizaciones (API + Web)          | Marta    | Alta      | `api` `web`         | 5 h   | H3   |
+| T-25 | API: enviar respuestas y calcular resultado                 | Fran     | Alta      | `api`               | 5 h   | H2   |
+| T-27 | Resultado e historial de realizaciones (API + Web)          | Fran     | Alta      | `api` `web`         | 5 h   | H3   |
+| T-43b | Web: página de inicio pública y flujo entre vistas          | Fran     | Media     | `web`               | 2 h   | H3   |
+| T-50 | Web: mostrar aciertos y fallos al entregar un test          | Fran     | Alta      | `web`               | 2 h   | H3   |
+| T-51 | Web: el historial no se actualiza al finalizar un test      | Fran     | Alta      | `web`               | 1,5 h | H3   |
+| T-52 | Web: «Tests realizados» del inicio no se actualiza ni distingue finalizados | Fran     | Alta      | `web`               | 1,5 h | H3   |
+| T-53 | Web: «Ver tests» del inicio debe llevar directamente al test | Chema    | Media     | `web` `diseño`      | 1,5 h | H3   |
+| T-54 | Web: unificar el color de los botones «Ver tests» (#F08A30) | Chema    | Baja      | `web` `diseño`      | 1 h   | H3   |
+| T-55 | Web (opcional): mejorar la vista principal                  | Juan     | Baja      | `web` `diseño`      | 2 h   | H3   |
+| T-56 | Web: los tests de práctica no son accesibles desde su listado | Marta    | Media     | `web`               | 2 h   | H3   |
+| T-57 | Extra: indicar en cuántos tests aparece cada pregunta       | Juan     | Baja      | `api` `web`         | 2 h   | H3   |
+| T-58 | Web: el banco de preguntas de un test usa datos mock        | Juan     | Alta      | `web`               | 1,5 h | H3   |
+| T-59 | Más datos de prueba para probar paginación y filtros        | Juan     | Media     | `api` `db`          | 1,5 h | H3   |
+| T-60 | Web: que solo haga scroll el contenedor de contenido (aside y footer fijos) | Marta    | Media     | `web` `diseño`      | —     | H3   |
+| T-61 | Web: estadísticas del historial en cada test del catálogo   | Chema    | Media     | `api` `web`         | —     | H3   |
+| T-62 | Extra: desmarcar la respuesta seleccionada de una pregunta  | Fran     | Media     | `web`               | 2 h   | H3   |
 
 
 ### Carga por persona
@@ -123,7 +137,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-01 · Monorepo y estructura base
 
-**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `devops` `docs` · **Est.:** 1,5 h · **Depende de:** —
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `devops` `docs` · **Est.:** 1,5 h · **Depende de:** —
 **Descripción:** Crear el repositorio con las carpetas `/api`, `/web` y `/ia/<nombre>/` (una por miembro), más `.gitignore`, `.editorconfig`, `README.md` mínimo y los tres ficheros de documentación en la raíz. Crear las ramas `main` y `develop`.
 **Criterios de aceptación:**
 
@@ -134,7 +148,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-02 · Protección de ramas, plantillas y GitHub Project
 
-**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `devops` · **Est.:** 1,5 h · **Depende de:** T-01
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `devops` · **Est.:** 1,5 h · **Depende de:** T-01
 **Descripción:** Proteger `develop` (PR obligatoria + 2 aprobaciones, sin push directo, ramas actualizadas antes de fusionar) y `main` (solo PR desde `develop`). Crear plantillas de PR e issue, las etiquetas y el GitHub Project con las 4 columnas.
 **Criterios de aceptación:**
 
@@ -169,7 +183,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-05 · Figma: acceso, layout y menús por rol
 
-**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `diseño` · **Est.:** 2 h · **Depende de:** T-01
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `diseño` · **Est.:** 2 h · **Depende de:** T-01
 **Descripción:** Diseñar login, registro (rol USER), cambio de contraseña, layout general y los menús diferenciados USER/ADMIN. Establecer en el fichero de Figma los estilos base (colores, tipografía, componentes) que reutilizarán T-06, T-07 y T-08.
 **Criterios de aceptación:**
 
@@ -315,7 +329,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-19 · Asociar preguntas a un test con puntuación (API + Web)
 
-**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 6 h · **Depende de:** T-17, T-21
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 6 h · **Depende de:** T-17, T-21
 **Descripción:** Añadir, quitar y reordenar preguntas de un test y fijar su puntuación dentro de ese test. Si el test ya tiene realizaciones, la composición queda bloqueada.
 **Criterios de aceptación:**
 
@@ -327,7 +341,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-20 · Entidades Pregunta y Respuesta
 
-**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 3 h · **Depende de:** T-09
+**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 3 h · **Depende de:** T-09
 **Descripción:** Implementar `Pregunta` y `Respuesta` (1:N, cascada y `orphanRemoval`) con la validación de negocio: mínimo 2 respuestas y al menos 1 correcta.
 **Criterios de aceptación:**
 
@@ -378,7 +392,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-25 · API: enviar respuestas y calcular resultado
 
-**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 5 h · **Depende de:** T-24
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 5 h · **Depende de:** T-24
 **Descripción:** `PUT /api/realizaciones/{id}/finalizar` recibe las respuestas seleccionadas, calcula la puntuación por pregunta y total, fija `FINALIZADA` y devuelve el resultado.
 **Criterios de aceptación:**
 
@@ -399,7 +413,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-27 · Resultado e historial de realizaciones (API + Web)
 
-**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 5 h · **Depende de:** T-25, T-26
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `api` `web` · **Est.:** 5 h · **Depende de:** T-25, T-26
 **Descripción:** Endpoint de detalle del resultado (con aciertos y respuestas correctas) y de historial paginado del usuario, más sus pantallas.
 **Criterios de aceptación:**
 
@@ -411,7 +425,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-28 · API de estadísticas del usuario
 
-**Asignado:** Marta · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 3,5 h · **Depende de:** T-25
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `api` · **Est.:** 3,5 h · **Depende de:** T-25
 **Descripción:** Endpoints con datos agregados del usuario: evolución de la nota por fecha, media por etiqueta y número de realizaciones por test.
 **Criterios de aceptación:**
 
@@ -433,7 +447,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-30 · Datos de prueba para el perfil dev
 
-**Asignado:** Chema · **Prioridad:** Media · **Etiquetas:** `db` `api` · **Est.:** 3 h · **Depende de:** T-20, T-23
+**Asignado:** Juan · **Prioridad:** Media · **Etiquetas:** `db` `api` · **Est.:** 3 h · **Depende de:** T-20, T-23
 **Descripción:** Cargador de datos solo activo en `dev`: usuarios `admin` y `user` de prueba, etiquetas, preguntas, varios tests y realizaciones de ejemplo.
 **Criterios de aceptación:**
 
@@ -482,7 +496,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-38 · Congelación, verificación final y tag `v1.0`
 
-**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `devops` `qa` · **Est.:** 1,5 h · **Depende de:** todas las tarjetas Alta
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `devops` `qa` · **Est.:** 1,5 h · **Depende de:** todas las tarjetas Alta
 **Descripción:** El mar 22-12 a las 18:00 se congela `develop`. Se abre la PR `develop` → `main`, el equipo hace la verificación final y se crea el tag `v1.0` sobre el commit de `main` que se entrega.
 **Criterios de aceptación:**
 
@@ -494,7 +508,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-39 · Brainstorming de funcionalidades extra
 
-**Asignado:** Juan · **Prioridad:** Baja · **Etiquetas:** `docs` · **Est.:** 1 h · **Depende de:** —
+**Asignado:** Fran · **Prioridad:** Baja · **Etiquetas:** `docs` · **Est.:** 1 h · **Depende de:** —
 **Descripción:** Sesión de equipo, apoyada en la IA que prefiráis, para analizar apps similares y proponer funcionalidades que destaquen. Se recogen en una sección «Ideas» del README, y la sesión se incluye en `/ia`.
 **Criterios de aceptación:**
 
@@ -502,7 +516,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 #### T-40 · Extra: barajar preguntas y respuestas al realizar
 
-**Asignado:** Chema · **Prioridad:** Baja · **Etiquetas:** `api` `web` · **Est.:** 3 h · **Depende de:** T-24, T-26
+**Asignado:** Fran · **Prioridad:** Baja · **Etiquetas:** `api` `web` · **Est.:** 3 h · **Depende de:** T-24, T-26
 **Criterios de aceptación:**
 
 - [ ] El usuario puede activar orden aleatorio al iniciar y el resultado se calcula igual.
@@ -535,9 +549,21 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 - [ ] Reutiliza la realización `EN_CURSO` del usuario para ese test (RN-10); 409 si el test está inactivo o vacío.
 - [ ] Test de integración que cubre los tres casos.
 
+#### T-43b · Web: página de inicio pública y flujo entre vistas
+
+**Asignado:** Fran · **Prioridad:** Media · **Etiquetas:** `web` · **Est.:** 2 h · **Depende de:** —
+**Descripción:** La issue #80 se creó con el mismo ID que la T-43 de la API (#82); se anota como T-43b para distinguirlas.
+**Criterios de aceptación:**
+
+- [x] La aplicación arranca en una página genérica pública (`/`) con la estética del resto de vistas y un botón de **Iniciar sesión** (más acceso al registro).
+- [x] Con sesión iniciada, `/` muestra el inicio del usuario o el resumen del administrador.
+- [x] Con sesión iniciada, `/login` y `/registro` redirigen a `/`.
+- [x] Al cerrar sesión se vuelve a la página de inicio pública.
+- [x] Las rutas desconocidas redirigen a `/`.
+
 #### T-44 · Web: quitar el mock de inicio de realización
 
-**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 1,5 h · **Depende de:** T-43
+**Asignado:** Chema · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 1,5 h · **Depende de:** T-43
 **Descripción:** `USAR_MOCK_INICIAR = true` en `realizacion.service.ts`: iniciar un test muestra datos de ejemplo (id -1) y finalizar no guarda nada, así que historial y estadísticas no reciben realizaciones desde la interfaz.
 **Criterios de aceptación:**
 
@@ -590,6 +616,120 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 - [ ] `ng build` sin avisos de presupuesto o presupuesto justificado.
 - [ ] Sin avisos `HV000271` ni de `PageImpl` al arrancar la API.
+
+#### T-50 · Web: mostrar aciertos y fallos al entregar un test
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 2 h · **Depende de:** —
+**Descripción:** Tras entregar, `realizaciones/:id/resultado` (`resultado-realizacion-page.ts`) es una pantalla provisional que solo muestra la puntuación y «Volver al catálogo». El detalle por pregunta ya existe en `resultado-page` (`/historial/:id`).
+**Criterios de aceptación:**
+
+- [ ] Al entregar se muestran las preguntas acertadas y falladas (con respuestas elegidas y correctas).
+- [ ] Reutilizar `ResultadoPage` en lugar de mantener dos pantallas; eliminar la provisional.
+- [ ] Enlaces a «Repasar falladas» y «Volver al catálogo/historial».
+
+#### T-51 · Web: el historial no se actualiza al finalizar un test
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** Tras finalizar un test, el historial de realizaciones (`/historial`) no refleja la nueva realización. Por el código el componente vuelve a pedir `GET /api/realizaciones` en cada visita, así que hay que localizar la causa real (ver también T-52; la pantalla de resultado provisional no lleva al historial).
+**Criterios de aceptación:**
+
+- [ ] Tras entregar un test aparece enseguida en el historial, con su estado y puntuación.
+- [ ] Causa documentada en el PR y cubierta con un test.
+
+#### T-52 · Web: «Tests realizados» del inicio no se actualiza ni distingue finalizados
+
+**Asignado:** Fran · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** En el inicio del USER, «Tests realizados» (`home-page.ts`) usa `historial(0, 1).page.totalElements`, que cuenta todas las realizaciones, incluidas las `EN_CURSO`, y no se actualiza al completar uno nuevo.
+**Criterios de aceptación:**
+
+- [x] Cuenta solo realizaciones `FINALIZADA` (filtro en API o endpoint de resumen).
+- [x] Se actualiza al volver al inicio tras entregar un test.
+
+#### T-53 · Web: «Ver tests» del inicio debe llevar directamente al test
+
+**Asignado:** Chema · **Prioridad:** Media · **Etiquetas:** `web` `diseño` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** En el inicio del USER, cada tarjeta de «Elige un test» tiene el botón «Ver tests →» con `routerLink="/catalogo"` (`home-page.html`), por lo que lleva al catálogo y no al test elegido.
+**Criterios de aceptación:**
+
+- [x] Cada tarjeta inicia/continúa su test (`RealizacionService.iniciar`) y abre `realizaciones/:id`, como en el catálogo.
+- [x] El texto del botón refleja la acción («Empezar» / «Continuar»).
+
+#### T-54 · Web: unificar el color de los botones «Ver tests» (#F08A30)
+
+**Asignado:** Chema · **Prioridad:** Baja · **Etiquetas:** `web` `diseño` · **Est.:** 1 h · **Depende de:** —
+**Descripción:** En el inicio solo el primer botón es naranja (`i === 0 ? btn-aula : btn-aula-claro`). Además `--aula-naranja` es `#ff9b45` y `#F08A30` solo se aplica en hover. Los botones «Ver tests» de inicio e historial deben ser iguales.
+**Criterios de aceptación:**
+
+- [ ] Todos los botones «Ver tests» usan el mismo estilo con fondo `#F08A30`.
+- [ ] Valor definido como variable en `styles.css`, coherente con Figma.
+
+#### T-55 · Web (opcional): mejorar la vista principal
+
+**Asignado:** Juan · **Prioridad:** Baja · **Etiquetas:** `web` `diseño` · **Est.:** 2 h · **Depende de:** —
+**Descripción:** Opcional. Mejorar la vista principal (inicio del USER y página de entrada pública): jerarquía visual, espaciado y llamadas a la acción, siguiendo Figma. Coordinar con T-53 y T-54, que tocan `home-page.html`.
+**Criterios de aceptación:**
+
+- [ ] Propuesta revisada por el equipo y aplicada sin romper accesibilidad ni responsive.
+
+#### T-56 · Web: los tests de práctica no son accesibles desde su listado
+
+**Asignado:** Marta · **Prioridad:** Media · **Etiquetas:** `web` · **Est.:** 2 h · **Depende de:** —
+**Descripción:** «Tests de práctica» (`/tests`) lista todos los tests al USER pero las filas no tienen enlace ni botón: solo el ADMIN tiene acciones (`tests-page.html`). Para empezar hay que ir al catálogo.
+**Criterios de aceptación:**
+
+- [x] El USER puede empezar/continuar un test desde la lista de todos los tests de práctica.
+- [x] Comportamiento coherente con el catálogo (RN-10).
+
+#### T-57 · Extra: indicar en cuántos tests aparece cada pregunta
+
+**Asignado:** Juan · **Prioridad:** Baja · **Etiquetas:** `api` `web` · **Est.:** 2 h · **Depende de:** —
+**Descripción:** Extra para el ADMIN: mostrar en cuántos tests aparece cada pregunta (`PreguntaResponse` no lo incluye hoy).
+**Criterios de aceptación:**
+
+- [x] La API devuelve el número de tests por pregunta sin N+1.
+- [x] Se muestra en el listado de preguntas y en el banco de preguntas de un test.
+
+#### T-58 · Web: el banco de preguntas de un test usa datos mock
+
+**Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `web` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** `TestComposicionService.listarPreguntasDisponibles()` devuelve `PREGUNTAS_MOCK` (TODO T-19). Por eso las preguntas nuevas no aparecen en el banco al añadir preguntas a un test.
+**Criterios de aceptación:**
+
+- [x] El banco se carga de `GET /api/preguntas` y quita el mock.
+- [x] Una pregunta recién creada aparece en el banco; búsqueda y paginación funcionan con muchas preguntas.
+
+#### T-59 · Más datos de prueba para probar paginación y filtros
+
+**Asignado:** Juan · **Prioridad:** Media · **Etiquetas:** `api` `db` · **Est.:** 1,5 h · **Depende de:** —
+**Descripción:** `DatosPruebaDev` carga 6 tests y 15 preguntas; con páginas de 10 apenas se ve la paginación y los filtros por etiqueta/estado quedan sin probar.
+**Criterios de aceptación:**
+
+- [x] Más de 25 tests (publicados y borradores) con etiquetas variadas, y más de 40 preguntas.
+- [x] Varias realizaciones de `user` y `maria` para probar historial paginado y estadísticas.
+- [x] Sigue siendo idempotente y no afecta a los tests de integración.
+
+#### T-60 · Web: que solo haga scroll el contenedor de contenido (aside y footer fijos)
+
+**Asignado:** Marta · **Prioridad:** Media · **Etiquetas:** `web` `diseño` · **Est.:** — · **Depende de:** —
+**Descripción:** Ahora scrollea la página entera, de modo que el aside y el footer se desplazan con el contenido. El layout debe ocupar toda la altura de la ventana (`100dvh`) sin scroll global: solo el contenedor de contenido principal tiene scroll (`overflow-y: auto`), y el aside y el footer permanecen siempre en su sitio.
+**Criterios de aceptación:**
+
+- [x] La página (`body`/`html`) no muestra scroll vertical en ninguna vista.
+- [x] Solo el contenedor de contenido principal hace scroll cuando el contenido excede la altura disponible.
+- [x] El aside y el footer se mantienen siempre visibles y fijos en su posición.
+- [x] Funciona en todas las vistas y en resoluciones de escritorio y móvil.
+
+#### T-61 · Web: estadísticas del historial en cada test del catálogo
+
+**Asignado:** Chema · **Prioridad:** Media · **Etiquetas:** `api` `web` · **Est.:** — · **Depende de:** —
+**Descripción:** En el catálogo de tests, cada test debe mostrar información basada en el historial de realizaciones del usuario: cuántas veces lo ha hecho, su nota media y otros datos útiles. Si el usuario no ha hecho nunca el test, se muestra un estado vacío ("Aún no lo has realizado"). Número de veces que el usuario ha realizado el test. Nota media de sus intentos. Mejor y última nota (con fecha del último intento). Evolución (tendencia respecto al intento anterior), tiempo medio empleado y porcentaje de aciertos.
+**Criterios de aceptación:**
+
+- [x] Cada tarjeta/fila del catálogo muestra intentos y nota media calculados a partir del historial real (no mock).
+- [x] Se muestra información adicional por test (mejor nota, última nota y fecha, tiempo medio).
+- [x] La API expone estos datos (endpoint nuevo o ampliando el del catálogo) sin hacer una petición por test.
+- [x] Un test sin intentos muestra un estado vacío correcto.
+- [x] Los datos coinciden con los de la pantalla de historial/estadísticas.
 
 #### T-62 · Extra: desmarcar la respuesta seleccionada de una pregunta
 

@@ -107,9 +107,9 @@ export interface ResultadoRealizacion {
 
 /** GET /realizaciones/{id}/repaso: no expone las respuestas correctas. */
 export interface RepasoRealizacion {
-  realizacionId: number;
-  testId: number;
-  testNombre: string;
+  realizacionId?: number;
+  testId?: number;
+  testNombre?: string;
   preguntas: PreguntaRepaso[];
 }
 export interface PreguntaRepaso {
