@@ -38,4 +38,11 @@ it('USER ve Catálogo de tests y Estadísticas, y no Etiquetas; ambos ven cambia
   it('ADMIN ve Etiquetas', () => {
     expect(crear('ADMIN').textContent).toContain('Etiquetas');
   });
+
+  it('ADMIN no ve el historial (no realiza tests) y USER sí', () => {
+    const admin = crear('ADMIN');
+    expect(admin.querySelector('a[href="/historial"]')).toBeNull();
+    TestBed.resetTestingModule();
+    expect(crear('USER').querySelector('a[href="/historial"]')).not.toBeNull();
+  });
 });
