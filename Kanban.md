@@ -82,6 +82,9 @@
 | T-47 | Web: recarga de una realización en curso                    | Marta    | Media     | `web` `api`         | 2 h   | H3   |
 | T-48 | Web: revisar el menú (estadísticas, iconos y duplicados)    | Chema    | Baja      | `web` `diseño`      | 1,5 h | H3   |
 | T-49 | Limpieza de avisos de build y de la API                     | Fran     | Baja      | `api` `web`         | 1,5 h | H3   |
+| T-62 | Extra: desmarcar la respuesta seleccionada de una pregunta  | Fran     | Media     | `web`               | 2 h   | H3   |
+| T-63 | Extra: modo simulacro con cronómetro o modo práctica        | Chema    | Media     | `api` `web`         | 6 h   | H3   |
+| T-64 | Extra: test con todas mis preguntas falladas o en blanco    | Marta    | Media     | `api` `web`         | 5 h   | H3   |
 
 ### En progreso
 
@@ -587,6 +590,39 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 - [ ] `ng build` sin avisos de presupuesto o presupuesto justificado.
 - [ ] Sin avisos `HV000271` ni de `PageImpl` al arrancar la API.
+
+#### T-62 · Extra: desmarcar la respuesta seleccionada de una pregunta
+
+**Asignado:** Fran · **Prioridad:** Media · **Etiquetas:** `web` · **Est.:** 2 h · **Depende de:** T-26
+**Descripción:** Idea del equipo. Al realizar un test, poder quitar la selección de una pregunta concreta (no del test entero), por si el usuario prefiere no contestarla. Con un botón «Limpiar respuesta» que aparece cuando hay alguna opción marcada, y que sirve también en preguntas de varias respuestas.
+**Criterios de aceptación:**
+
+- [ ] En cada pregunta con respuestas marcadas hay un botón para limpiar la selección de esa pregunta, sin afectar a las demás.
+- [ ] Una pregunta sin respuesta cuenta como en blanco al corregir, y no como fallada.
+- [ ] Si la realización se guarda o se recarga (T-47), la pregunta limpiada queda sin respuesta.
+
+#### T-63 · Extra: modo simulacro con cronómetro o modo práctica
+
+**Asignado:** Chema · **Prioridad:** Media · **Etiquetas:** `api` `web` · **Est.:** 6 h · **Depende de:** T-24, T-26, T-40
+**Descripción:** Idea del equipo. Antes de iniciar un test se pregunta si se quiere en **modo simulacro** (con cronómetro y tiempo límite) o en **modo práctica** (se muestra si la respuesta es correcta al momento). En simulacro, al agotarse el tiempo la realización se entrega automáticamente con lo respondido.
+**Criterios de aceptación:**
+
+- [ ] Al iniciar un test aparece la elección entre simulacro y práctica.
+- [ ] En simulacro se ve el cronómetro con cuenta atrás, y al llegar a cero se entrega la realización con las respuestas dadas.
+- [ ] En práctica, al responder una pregunta se muestra al momento si es correcta y cuál era la respuesta.
+- [ ] El modo y el tiempo utilizado quedan guardados en la realización y se ven en el resultado y en el historial.
+- [ ] La nota se calcula igual en ambos modos.
+
+#### T-64 · Extra: test con todas mis preguntas falladas o en blanco
+
+**Asignado:** Marta · **Prioridad:** Media · **Etiquetas:** `api` `web` · **Est.:** 5 h · **Depende de:** T-41
+**Descripción:** Idea del equipo. Generar un test con todas las preguntas que el usuario ha fallado o dejado en blanco en **todos** sus tests, no solo en uno (la T-41 repasa solo las de un resultado). Reutiliza el repaso de la T-41 sin alterar las estadísticas de los tests originales.
+**Criterios de aceptación:**
+
+- [ ] Hay una acción para iniciar el test con todas las falladas o en blanco del usuario, sin repetir preguntas.
+- [ ] Si el usuario no tiene ninguna, se muestra un estado vacío en lugar de iniciar un test vacío.
+- [ ] No altera las estadísticas ni el historial de los tests originales.
+- [ ] Las preguntas de tests no publicados no aparecen.
 
 ---
 
