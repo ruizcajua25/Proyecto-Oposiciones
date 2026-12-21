@@ -218,7 +218,7 @@ En el perfil de desarrollo se utilizan los siguientes usuarios de prueba para ve
 
 ## 9. Ideas
 
-Resultado de la sesión de brainstorming de la T-39 (sesión en `ia/ia_fran/`). Se partió de las funcionalidades ya implementadas y de lo que ofrecen apps similares de preparación de oposiciones y tests (OpositaTest, Metodea, OpositApp, Testea, Sólo Test, EUREKA opoTEST), según sus fichas en tiendas de apps y comparativas.
+Resultado de la sesión de brainstorming de la T-39 (sesión en `ia/ia_fran_borrero/`). Se partió de las funcionalidades ya implementadas y de lo que ofrecen apps similares de preparación de oposiciones y tests (OpositaTest, Metodea, OpositApp, Testea, Sólo Test, EUREKA opoTEST), según sus fichas en tiendas de apps y comparativas.
 
 ### 9.1. Ya implementado
 
