@@ -13,6 +13,68 @@
       <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
     }
 
+    <form
+      [formGroup]="filtros"
+      (ngSubmit)="buscar()"
+      class="d-flex flex-wrap align-items-end gap-2 mb-3"
+      role="search"
+      aria-label="Filtrar preguntas"
+    >
+      <div>
+        <label for="filtro-texto" class="form-label small mb-1">Enunciado</label>
+        <input
+          id="filtro-texto"
+          type="search"
+          class="form-control"
+          placeholder="Buscar por enunciado"
+          formControlName="texto"
+          autocomplete="off"
+        />
+      </div>
+      <div>
+        <label for="filtro-desde" class="form-label small mb-1">Creada desde</label>
+        <input
+          id="filtro-desde"
+          type="date"
+          class="form-control"
+          formControlName="desde"
+          [class.is-invalid]="fechasInvalidas()"
+          [attr.aria-invalid]="fechasInvalidas()"
+          aria-describedby="filtro-fechas-error"
+          (change)="buscar()"
+        />
+      </div>
+      <div>
+        <label for="filtro-hasta" class="form-label small mb-1">Creada hasta</label>
+        <input
+          id="filtro-hasta"
+          type="date"
+          class="form-control"
+          formControlName="hasta"
+          [class.is-invalid]="fechasInvalidas()"
+          [attr.aria-invalid]="fechasInvalidas()"
+          aria-describedby="filtro-fechas-error"
+          (change)="buscar()"
+        />
+      </div>
+      <div>
+        <label for="filtro-orden" class="form-label small mb-1">Ordenar por</label>
+        <select id="filtro-orden" class="form-select" formControlName="orden" (change)="buscar()">
+          <option value="antiguas">Más antiguas primero</option>
+          <option value="recientes">Más recientes primero</option>
+          <option value="masTests">Más tests asociados</option>
+          <option value="menosTests">Menos tests asociados</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-aula">Buscar</button>
+      <button type="button" class="btn btn-aula-claro" (click)="limpiarFiltros()">Limpiar</button>
+    </form>
+    @if (fechasInvalidas()) {
+      <p id="filtro-fechas-error" class="text-danger small" role="alert">
+        La fecha «desde» no puede ser posterior a la fecha «hasta».
+      </p>
+    }
+
     @if (cargando()) {
       <div class="d-flex align-items-center gap-2" role="status">
         <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
@@ -26,7 +88,11 @@
         </button>
       </div>
     } @else if (vacio()) {
-      <p>Todavía no hay preguntas.</p>
+      @if (hayFiltros()) {
+        <p>Ninguna pregunta coincide con los filtros.</p>
+      } @else {
+        <p>Todavía no hay preguntas.</p>
+      }
     } @else {
       <div class="aula-superficie overflow-hidden">
         <div class="table-responsive">
