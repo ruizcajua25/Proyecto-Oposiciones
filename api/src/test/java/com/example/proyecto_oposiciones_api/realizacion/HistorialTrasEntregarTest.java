@@ -8,11 +8,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.example.proyecto_oposiciones_api.pregunta.domain.Pregunta;
 import com.example.proyecto_oposiciones_api.pregunta.repository.PreguntaRepository;
+import com.example.proyecto_oposiciones_api.realizacion.repository.RealizacionTestRepository;
 import com.example.proyecto_oposiciones_api.test.repository.TestRepository;
 import com.example.proyecto_oposiciones_api.usuario.domain.Rol;
 import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
 import com.example.proyecto_oposiciones_api.usuario.repository.UsuarioRepository;
 import java.math.BigDecimal;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,6 +37,22 @@ class HistorialTrasEntregarTest {
   @Autowired private UsuarioRepository usuarioRepository;
   @Autowired private PreguntaRepository preguntaRepository;
   @Autowired private TestRepository testRepository;
+  @Autowired private RealizacionTestRepository realizacionRepository;
+
+  /** Este test confirma datos de verdad: se borran al acabar para no contaminar a los demás. */
+  @AfterEach
+  void limpiar() {
+    realizacionRepository.deleteAll();
+    testRepository.findAll().stream()
+        .filter(t -> "Test T-51".equals(t.getNombre()))
+        .forEach(testRepository::delete);
+    preguntaRepository.findAll().stream()
+        .filter(p -> "Pregunta T-51".equals(p.getEnunciado()))
+        .forEach(preguntaRepository::delete);
+    usuarioRepository.findAll().stream()
+        .filter(u -> u.getUsername().startsWith("t51"))
+        .forEach(usuarioRepository::delete);
+  }
 
   @Test
   @WithMockUser(username = "t51user")
