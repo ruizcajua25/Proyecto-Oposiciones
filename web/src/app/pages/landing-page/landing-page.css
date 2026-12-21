@@ -14,7 +14,7 @@
 
 /* Cabecera y pie: solo cambian dentro de la landing. */
 .landing .sitio-barra { min-height: 75px; padding-block: 0; }
-.landing .sitio-monograma { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; background: #521c0d; font-size: 22px; line-height: 24px; }
+.landing .sitio-monograma { width: 38px; height: 38px; }
 .landing .sitio-identidad { gap: 12px; }
 .landing .sitio-nombre { font-size: 21px; line-height: 26px; color: var(--aula-marca); }
 .landing .sitio-contexto { gap: 26px; }
