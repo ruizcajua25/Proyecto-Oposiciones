@@ -307,7 +307,12 @@ public class RealizacionService {
               item.preguntaId(),
               item.respuestaIds() == null ? Set.of() : new HashSet<>(item.respuestaIds()));
     }
-    Map<Long, List<Respuesta>> opciones = opcionesDe(delRepaso);
+    Map<Long, List<Respuesta>> opciones = new HashMap<>();
+    if (!falladas.isEmpty()) {
+      for (Respuesta r : respuestaRepository.findByPreguntaIds(falladas.keySet())) {
+        opciones.computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>()).add(r);
+      }
+    }
     List<ResultadoRepasoResponse.PreguntaCorregida> corregidas = new ArrayList<>();
     int aciertos = 0;
     for (TestPregunta tp :
