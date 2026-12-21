@@ -240,52 +240,35 @@ public class RealizacionService {
   /** Devuelve exclusivamente las preguntas falladas, sin revelar las respuestas correctas. */
   @Transactional(readOnly = true)
   public RepasoRealizacionResponse obtenerRepaso(Long id, String username) {
-    RealizacionTest realizacion =
-            realizacionRepository
-                    .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
-                    .orElseThrow(() -> new NotFoundException("Realización", id));
-    if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
-      throw new ConflictException("La realización " + id + " todavía no está finalizada");
-    }
-    List<Long> falladas =
-            realizacion.getRespuestas().stream()
-                    .filter(rr -> !rr.isCorrecta())
-                    .map(rr -> rr.getPregunta().getId())
-                    .toList();
-    Map<Long, List<Respuesta>> opciones = new HashMap<>();
-    if (!falladas.isEmpty()) {
-      for (Respuesta r : respuestaRepository.findByPreguntaIds(falladas)) {
-        opciones.computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>()).add(r);
-      }
-    }
-    List<RepasoRealizacionResponse.PreguntaRepaso> preguntas = new ArrayList<>();
-    for (TestPregunta tp :
-            testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(
-                    realizacion.getTest().getId())) {
-      Pregunta pregunta = tp.getPregunta();
-      if (!falladas.contains(pregunta.getId())) continue;
-      List<Respuesta> respuestas = opciones.getOrDefault(pregunta.getId(), List.of());
-      boolean multiple = respuestas.stream().filter(Respuesta::isCorrecta).count() > 1;
-      preguntas.add(
-              new RepasoRealizacionResponse.PreguntaRepaso(
-                      pregunta.getId(),
-                      pregunta.getEnunciado(),
-                      multiple,
-                      respuestas.stream()
-                              .map(
-                                      r ->
-                                              new RepasoRealizacionResponse.OpcionRepaso(
-                                                      r.getId(), r.getTexto(), r.getOrden()))
-                              .toList()));
-    }
+    RealizacionTest realizacion = realizacionFinalizada(id, username);
+    List<Pregunta> delTest = falladasDeRealizacion(realizacion);
     return new RepasoRealizacionResponse(
-            id, realizacion.getTest().getId(), realizacion.getTest().getNombre(), preguntas);
+            id, realizacion.getTest().getId(), realizacion.getTest().getNombre(),
+            aPreguntasRepaso(delTest));
+  }
+
+  /** T-64: todas las preguntas falladas o en blanco del usuario en tests publicados, sin repetir. */
+  @Transactional(readOnly = true)
+  public RepasoGlobalResponse obtenerRepasoGlobal(String username) {
+    return new RepasoGlobalResponse(aPreguntasRepaso(falladasEnTestsActivos(username)));
   }
 
   /** Corrige un repaso sin crear ni modificar entidades de realización. */
   @Transactional(readOnly = true)
   public ResultadoRepasoResponse corregirRepaso(
           Long id, String username, CorregirRepasoRequest request) {
+    RealizacionTest realizacion = realizacionFinalizada(id, username);
+    return corregirPreguntas(falladasDeRealizacion(realizacion), request);
+  }
+
+  /** T-64: corrige el repaso global sin persistir nada. */
+  @Transactional(readOnly = true)
+  public ResultadoRepasoResponse corregirRepasoGlobal(
+          String username, CorregirRepasoRequest request) {
+    return corregirPreguntas(falladasEnTestsActivos(username), request);
+  }
+
+  private RealizacionTest realizacionFinalizada(Long id, String username) {
     RealizacionTest realizacion =
             realizacionRepository
                     .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
@@ -293,13 +276,73 @@ public class RealizacionService {
     if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
       throw new ConflictException("La realización " + id + " todavía no está finalizada");
     }
-    Map<Long, RespuestaRealizacion> falladas =
+    return realizacion;
+  }
+
+  /** Preguntas falladas (o en blanco) de una realización, en el orden del test. */
+  private List<Pregunta> falladasDeRealizacion(RealizacionTest realizacion) {
+    Set<Long> falladas =
             realizacion.getRespuestas().stream()
                     .filter(rr -> !rr.isCorrecta())
-                    .collect(Collectors.toMap(rr -> rr.getPregunta().getId(), rr -> rr));
+                    .map(rr -> rr.getPregunta().getId())
+                    .collect(Collectors.toSet());
+    return testPreguntaRepository
+            .findConPreguntaByTestIdOrderByOrdenAsc(realizacion.getTest().getId())
+            .stream()
+            .map(TestPregunta::getPregunta)
+            .filter(p -> falladas.contains(p.getId()))
+            .toList();
+  }
+
+  private List<Pregunta> falladasEnTestsActivos(String username) {
+    return realizacionRepository.findPreguntasFalladasEnTestsActivos(
+            username, EstadoRealizacion.FINALIZADA);
+  }
+
+  /** DTO de repaso (T-41 y T-64), sin revelar las soluciones (RN-11). */
+  private List<RepasoRealizacionResponse.PreguntaRepaso> aPreguntasRepaso(
+          List<Pregunta> delRepaso) {
+    Map<Long, List<Respuesta>> opciones = opcionesDe(delRepaso);
+    return delRepaso.stream()
+            .map(
+                    pregunta -> {
+                      List<Respuesta> respuestas =
+                              opciones.getOrDefault(pregunta.getId(), List.of());
+                      boolean multiple =
+                              respuestas.stream().filter(Respuesta::isCorrecta).count() > 1;
+                      return new RepasoRealizacionResponse.PreguntaRepaso(
+                              pregunta.getId(),
+                              pregunta.getEnunciado(),
+                              multiple,
+                              respuestas.stream()
+                                      .map(
+                                              r ->
+                                                      new RepasoRealizacionResponse.OpcionRepaso(
+                                                              r.getId(), r.getTexto(), r.getOrden()))
+                                      .toList());
+                    })
+            .toList();
+  }
+
+  /** Opciones de todas las preguntas en una sola consulta. */
+  private Map<Long, List<Respuesta>> opcionesDe(List<Pregunta> preguntas) {
+    Map<Long, List<Respuesta>> opciones = new HashMap<>();
+    if (!preguntas.isEmpty()) {
+      List<Long> ids = preguntas.stream().map(Pregunta::getId).toList();
+      for (Respuesta r : respuestaRepository.findByPreguntaIds(ids)) {
+        opciones.computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>()).add(r);
+      }
+    }
+    return opciones;
+  }
+
+  /** Corrección en memoria común a T-41 y T-64 (RN-09). */
+  private ResultadoRepasoResponse corregirPreguntas(
+          List<Pregunta> delRepaso, CorregirRepasoRequest request) {
+    Set<Long> admitidas = delRepaso.stream().map(Pregunta::getId).collect(Collectors.toSet());
     Map<Long, Set<Long>> marcadas = new HashMap<>();
     for (CorregirRepasoRequest.RespuestaRepaso item : request.respuestas()) {
-      if (!falladas.containsKey(item.preguntaId()) || marcadas.containsKey(item.preguntaId())) {
+      if (!admitidas.contains(item.preguntaId()) || marcadas.containsKey(item.preguntaId())) {
         throw new BusinessRuleException(
                 "El repaso solo admite una respuesta por pregunta fallada");
       }
@@ -307,19 +350,11 @@ public class RealizacionService {
               item.preguntaId(),
               item.respuestaIds() == null ? Set.of() : new HashSet<>(item.respuestaIds()));
     }
-    Map<Long, List<Respuesta>> opciones = new HashMap<>();
-    if (!falladas.isEmpty()) {
-      for (Respuesta r : respuestaRepository.findByPreguntaIds(falladas.keySet())) {
-        opciones.computeIfAbsent(r.getPregunta().getId(), k -> new ArrayList<>()).add(r);
-      }
-    }
+    Map<Long, List<Respuesta>> opciones = opcionesDe(delRepaso);
     List<ResultadoRepasoResponse.PreguntaCorregida> corregidas = new ArrayList<>();
     int aciertos = 0;
-    for (TestPregunta tp :
-            testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(
-                    realizacion.getTest().getId())) {
-      Long preguntaId = tp.getPregunta().getId();
-      if (!falladas.containsKey(preguntaId)) continue;
+    for (Pregunta pregunta : delRepaso) {
+      Long preguntaId = pregunta.getId();
       List<Respuesta> respuestas = opciones.getOrDefault(preguntaId, List.of());
       Set<Long> validas = respuestas.stream().map(Respuesta::getId).collect(Collectors.toSet());
       Set<Long> elegidas = marcadas.getOrDefault(preguntaId, Set.of());
@@ -337,7 +372,7 @@ public class RealizacionService {
       corregidas.add(
               new ResultadoRepasoResponse.PreguntaCorregida(
                       preguntaId,
-                      tp.getPregunta().getEnunciado(),
+                      pregunta.getEnunciado(),
                       correcta,
                       elegidas.stream().sorted().toList(),
                       respuestas.stream()
