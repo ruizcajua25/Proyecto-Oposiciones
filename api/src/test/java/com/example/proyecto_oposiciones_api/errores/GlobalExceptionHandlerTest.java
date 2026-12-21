@@ -91,4 +91,27 @@ class GlobalExceptionHandlerTest {
                 .andExpect(content().string(not(containsString("IllegalStateException"))))
                 .andExpect(content().string(not(containsString("com.example"))));
     }
+
+    @Test
+    void ordenacionPorPropiedadInexistenteDevuelve400() throws Exception {
+        mockMvc.perform(get("/api/tests").param("sort", "zzz"))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(content().string(not(containsString("com.example"))))
+                .andExpect(content().string(not(containsString("zzz"))));
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void ordenacionInvalidaEnPreguntasDevuelve400() throws Exception {
+        mockMvc.perform(get("/api/preguntas").param("sort", "zzz"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void ordenacionValidaSigueFuncionando() throws Exception {
+        mockMvc.perform(get("/api/tests").param("sort", "nombre,desc"))
+                .andExpect(status().isOk());
+    }
 }
