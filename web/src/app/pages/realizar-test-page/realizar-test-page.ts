@@ -202,6 +202,11 @@ export class RealizarTestPage implements OnInit {
     this.actual.set(0);
   }
 
+  /** Quita las respuestas marcadas de una sola pregunta; queda en blanco y las demás no cambian. */
+  protected limpiarRespuesta(p: PreguntaRealizacion): void {
+    this.form.get(this.clave(p.id))?.reset();
+  }
+
   /** Ids de las respuestas marcadas en una pregunta (vacío = en blanco). */
   private seleccionadas(p: PreguntaRealizacion): number[] {
     const control = this.form.get(this.clave(p.id));
