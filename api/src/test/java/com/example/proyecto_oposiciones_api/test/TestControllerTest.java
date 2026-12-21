@@ -15,6 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.example.proyecto_oposiciones_api.etiqueta.domain.Etiqueta;
 import com.example.proyecto_oposiciones_api.etiqueta.repository.EtiquetaRepository;
+import com.example.proyecto_oposiciones_api.realizacion.repository.RealizacionTestRepository;
 import com.example.proyecto_oposiciones_api.test.domain.Test;
 import com.example.proyecto_oposiciones_api.test.repository.TestRepository;
 import com.example.proyecto_oposiciones_api.usuario.domain.Rol;
@@ -47,11 +48,14 @@ class TestControllerTest {
   @Autowired EtiquetaRepository etiquetaRepository;
   @Autowired UsuarioRepository usuarioRepository;
   @Autowired EntityManager entityManager;
-
+  @Autowired RealizacionTestRepository realizacionTestRepository;
   private Usuario admin;
 
   @BeforeEach
   void crearAdmin() {
+    realizacionTestRepository.deleteAll();
+    testRepository.deleteAll();
+    testRepository.flush();
     admin = usuarioRepository.saveAndFlush(new Usuario(ADMIN, "admin-tests@mail.com", "x", Rol.ADMIN));
   }
 

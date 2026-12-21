@@ -34,7 +34,9 @@
             <thead>
               <tr>
                 <th scope="col">Test</th>
+                <th scope="col">Modo</th>
                 <th scope="col">Fecha</th>
+                <th scope="col">Tiempo</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Puntuación</th>
                 <th scope="col"><span class="visually-hidden">Acciones</span></th>
@@ -44,7 +46,17 @@
               @for (r of realizaciones(); track r.id) {
                 <tr>
                   <td class="fw-semibold">{{ r.testNombre }}</td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.text-bg-warning]="r.modo === 'SIMULACRO'"
+                      [class.text-bg-secondary]="r.modo !== 'SIMULACRO'"
+                    >
+                      {{ r.modo === 'SIMULACRO' ? 'Simulacro' : 'Práctica' }}
+                    </span>
+                  </td>
                   <td>{{ r.fechaInicio | date: 'd MMM y, HH:mm' }}</td>
+                  <td>{{ formatearTiempo(r.tiempoUtilizadoSegundos) }}</td>
                   <td>{{ r.estado === 'FINALIZADA' ? 'Finalizada' : 'En curso' }}</td>
                   <td>
                     @if (r.puntuacionObtenida !== null && r.puntuacionMaxima !== null) {

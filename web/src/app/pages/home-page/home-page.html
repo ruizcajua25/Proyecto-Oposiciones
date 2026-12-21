@@ -128,8 +128,28 @@
               </div>
               <div class="inicio-tarjeta-acceso">
                 <hr />
+                <div class="btn-group btn-group-sm w-100 mb-2" role="group" [attr.aria-label]="'Modo para ' + test.nombre">
+                  <button
+                    type="button"
+                    class="btn"
+                    [class.btn-aula]="modoDe(test.id) === 'PRACTICA'"
+                    [class.btn-aula-claro]="modoDe(test.id) !== 'PRACTICA'"
+                    (click)="cambiarModo(test.id, 'PRACTICA')"
+                  >
+                    Práctica
+                  </button>
+                  <button
+                    type="button"
+                    class="btn"
+                    [class.btn-aula]="modoDe(test.id) === 'SIMULACRO'"
+                    [class.btn-aula-claro]="modoDe(test.id) !== 'SIMULACRO'"
+                    (click)="cambiarModo(test.id, 'SIMULACRO')"
+                  >
+                    Simulacro
+                  </button>
+                </div>
                 <div>
-                  <span>Test de práctica</span>
+                  <span>{{ modoDe(test.id) === 'SIMULACRO' ? 'Simulacro con tiempo' : 'Test de práctica' }}</span>
                   <button
                     type="button"
                     class="btn btn-aula"

@@ -121,20 +121,44 @@
               } @else {
                 <p class="small text-muted fst-italic mb-3">Aún no lo has realizado</p>
               }
-              <div class="d-flex justify-content-between align-items-center border-top pt-3">
-                <small>Actualizado {{ test.fechaEdicion | date: 'd MMM' }}</small>
-                <button
-                  type="button"
-                  class="btn btn-aula"
-                  [disabled]="iniciandoId() !== null"
-                  [attr.aria-label]="(test.realizacionEnCursoId ? 'Continuar ' : 'Empezar ') + test.nombre"
-                  (click)="iniciar(test)"
-                >
-                  @if (iniciandoId() === test.id) {
-                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-                  }
-                  {{ test.realizacionEnCursoId ? 'Continuar' : 'Empezar' }} →
-                </button>
+              <div class="border-top pt-3">
+                @if (!test.realizacionEnCursoId) {
+                  <div class="btn-group btn-group-sm w-100 mb-2" role="group" [attr.aria-label]="'Modo para ' + test.nombre">
+                    <button
+                      type="button"
+                      class="btn"
+                      [class.btn-aula]="modoDe(test.id) === 'PRACTICA'"
+                      [class.btn-aula-claro]="modoDe(test.id) !== 'PRACTICA'"
+                      (click)="cambiarModo(test.id, 'PRACTICA')"
+                    >
+                      Práctica
+                    </button>
+                    <button
+                      type="button"
+                      class="btn"
+                      [class.btn-aula]="modoDe(test.id) === 'SIMULACRO'"
+                      [class.btn-aula-claro]="modoDe(test.id) !== 'SIMULACRO'"
+                      (click)="cambiarModo(test.id, 'SIMULACRO')"
+                    >
+                      Simulacro
+                    </button>
+                  </div>
+                }
+                <div class="d-flex justify-content-between align-items-center">
+                  <small>Actualizado {{ test.fechaEdicion | date: 'd MMM' }}</small>
+                  <button
+                    type="button"
+                    class="btn btn-aula"
+                    [disabled]="iniciandoId() !== null"
+                    [attr.aria-label]="(test.realizacionEnCursoId ? 'Continuar ' : 'Empezar ') + test.nombre"
+                    (click)="iniciar(test)"
+                  >
+                    @if (iniciandoId() === test.id) {
+                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    }
+                    {{ test.realizacionEnCursoId ? 'Continuar' : 'Empezar' }} →
+                  </button>
+                </div>
               </div>
             </article>
           </li>

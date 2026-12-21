@@ -5,11 +5,23 @@
         <p class="aula-migas">Mi actividad / Historial</p>
         <h1>Resultado</h1>
         @if (resultado(); as r) {
-          <p>
-            Puntuación: <strong>{{ r.puntuacionObtenida | number: '1.0-2' }}</strong> /
-            {{ r.puntuacionMaxima | number: '1.0-2' }}
+          <p class="d-flex align-items-center flex-wrap gap-2 mb-0">
+            <span
+              class="badge"
+              [class.text-bg-warning]="r.modo === 'SIMULACRO'"
+              [class.text-bg-secondary]="r.modo !== 'SIMULACRO'"
+            >
+              {{ r.modo === 'SIMULACRO' ? 'Modo Simulacro' : 'Modo Práctica' }}
+            </span>
+            <span>
+              Puntuación: <strong>{{ r.puntuacionObtenida | number: '1.0-2' }}</strong> /
+              {{ r.puntuacionMaxima | number: '1.0-2' }}
+            </span>
+            @if (r.tiempoUtilizadoSegundos !== null) {
+              <span>· Tiempo: <strong>{{ formatearTiempo(r.tiempoUtilizadoSegundos) }}</strong></span>
+            }
             @if (r.fechaFin) {
-              · {{ r.fechaFin | date: 'd MMM y, HH:mm' }}
+              <span>· {{ r.fechaFin | date: 'd MMM y, HH:mm' }}</span>
             }
           </p>
         }
