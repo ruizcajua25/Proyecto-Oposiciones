@@ -67,6 +67,20 @@ public class RealizacionController {
     return realizacionService.corregirRepaso(id, authentication.getName(), request);
   }
 
+  /** T-64: falladas o en blanco de todos los tests publicados, sin soluciones. */
+  @GetMapping("/repaso")
+  public RepasoGlobalResponse repasoGlobal(Authentication authentication) {
+    return realizacionService.obtenerRepasoGlobal(authentication.getName());
+  }
+
+  /** T-64: corrección efímera del repaso global. */
+  @PostMapping("/repaso/corregir")
+  public ResultadoRepasoResponse corregirRepasoGlobal(
+          Authentication authentication, @Valid @RequestBody CorregirRepasoRequest request) {
+    return realizacionService.corregirRepasoGlobal(authentication.getName(), request);
+  }
+
+
   /** Finaliza una realización del usuario autenticado y devuelve su resultado. */
   @PutMapping("/{id}/finalizar")
   public ResultadoRealizacionResponse finalizar(

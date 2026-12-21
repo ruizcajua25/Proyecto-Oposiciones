@@ -3,8 +3,8 @@
     <header class="aula-cabecera mb-4">
       <div>
         <p class="aula-migas">Mi actividad / Repaso</p>
-        <h1>Repasar preguntas falladas</h1>
-        @if (repaso(); as r) { <p class="mb-0">{{ r.testNombre }}</p> }
+        <h1>{{ id() === undefined ? 'Repasar falladas y en blanco' : 'Repasar preguntas falladas' }}</h1>
+        @if (repaso(); as r) { <p class="mb-0">{{ r.testNombre ?? 'Todos tus tests publicados' }}</p> }
       </div>
       <span class="badge text-bg-info">Modo repaso</span>
     </header>
@@ -19,7 +19,11 @@
       <div class="alert alert-danger" role="alert">
         {{ mensaje }}
         <div class="d-flex gap-2 mt-2">
-          <a class="btn btn-sm btn-aula-claro" [routerLink]="['/historial', id()]">Volver al resultado original</a>
+          @if (id() !== undefined) {
+            <a class="btn btn-sm btn-aula-claro" [routerLink]="['/historial', id()]">Volver al resultado original</a>
+          } @else {
+            <a class="btn btn-sm btn-aula-claro" routerLink="/historial">Volver al historial</a>
+          }
           <a class="btn btn-sm btn-aula-claro" routerLink="/catalogo">Volver al catálogo</a>
         </div>
       </div>
@@ -48,7 +52,11 @@
             </article>
           }
           <div class="d-flex flex-wrap gap-2 mt-3">
-            <a class="btn btn-aula" [routerLink]="['/historial', id()]">Volver al resultado original</a>
+            @if (id() !== undefined) {
+              <a class="btn btn-aula" [routerLink]="['/historial', id()]">Volver al resultado original</a>
+            } @else {
+              <a class="btn btn-aula" routerLink="/historial">Volver al historial</a>
+            }
             <a class="btn btn-aula-claro" routerLink="/catalogo">Volver al catálogo</a>
           </div>
         </section>
@@ -81,6 +89,12 @@
         <button class="btn btn-aula mt-3" type="button" [disabled]="enviando()" (click)="corregir()">
           {{ enviando() ? 'Corrigiendo…' : 'Finalizar repaso' }}
         </button>
+      } @else if (id() === undefined) {
+        <section class="aula-superficie rounded-4 p-4 text-center">
+          <h2 class="h4">No tienes preguntas pendientes de repaso</h2>
+          <p>No hay preguntas falladas ni en blanco en tus tests publicados.</p>
+          <a class="btn btn-aula" routerLink="/catalogo">Ir al catálogo</a>
+        </section>
       }
     }
   </div>

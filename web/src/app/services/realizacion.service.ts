@@ -58,15 +58,19 @@ export class RealizacionService {
   }
 
   /** Preguntas falladas de una realización; el endpoint no revela sus soluciones. */
-  obtenerRepaso(id: number): Observable<RepasoRealizacion> {
-    return this.http.get<RepasoRealizacion>(`${environment.apiUrl}/realizaciones/${id}/repaso`);
+  obtenerRepaso(id?: number): Observable<RepasoRealizacion> {
+    return this.http.get<RepasoRealizacion>(this.urlRepaso(id));
   }
 
   /** Corrección efímera del repaso, sin persistir una nueva realización. */
-  corregirRepaso(id: number, cuerpo: CorregirRepasoRequest): Observable<ResultadoRepaso> {
-    return this.http.post<ResultadoRepaso>(
-      `${environment.apiUrl}/realizaciones/${id}/repaso/corregir`, cuerpo,
-    );
+  corregirRepaso(id: number | undefined, cuerpo: CorregirRepasoRequest): Observable<ResultadoRepaso> {
+    return this.http.post<ResultadoRepaso>(`${this.urlRepaso(id)}/corregir`, cuerpo);
+  }
+
+  /** Sin id es el repaso global (T-64); con id, el de esa realización (T-41). */
+  private urlRepaso(id?: number): string {
+    const base = `${environment.apiUrl}/realizaciones`;
+    return id === undefined ? `${base}/repaso` : `${base}/${id}/repaso`;
   }
 
 
