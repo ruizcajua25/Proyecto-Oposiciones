@@ -9,6 +9,8 @@ import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -86,6 +88,28 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
                 .map(GlobalExceptionHandler::aCampoInvalido)
                 .toList();
         return problemaValidacion(campos);
+    }
+
+    /**
+     * Ordenación por una propiedad que no existe (p. ej. {@code ?sort=zzz}). Spring Data la lanza
+     * directa o envuelta en {@link InvalidDataAccessApiUsageException}; es un error del cliente.
+     */
+    @ExceptionHandler({PropertyReferenceException.class, InvalidDataAccessApiUsageException.class})
+    public ProblemDetail handleOrdenacionInvalida(RuntimeException ex) {
+        if (!esPropiedadInexistente(ex)) {
+            return handleUnexpected(ex);
+        }
+        return problema(HttpStatus.BAD_REQUEST, "Parámetro no válido",
+                "La ordenación solicitada (sort) no es válida.");
+    }
+
+    private static boolean esPropiedadInexistente(Throwable ex) {
+        for (Throwable causa = ex; causa != null; causa = causa.getCause()) {
+            if (causa instanceof PropertyReferenceException) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // ---------- Seguridad (401 / 403) ----------
