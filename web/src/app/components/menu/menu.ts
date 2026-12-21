@@ -50,9 +50,8 @@ const SECCIONES: Record<Rol, Seccion[]> = {
       ],
     },
     {
-      titulo: 'Gestión',
+      titulo: 'Cuenta',
       opciones: [
-        { texto: 'Historial', ruta: '/historial', icono: 'chart', roles: ['ADMIN'] },
         { texto: 'Cambiar contraseña', ruta: '/cuenta/password', icono: 'users', roles: ['ADMIN'] },
       ],
     },

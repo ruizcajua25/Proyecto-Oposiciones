@@ -79,14 +79,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/historial-page/historial-page').then((m) => m.HistorialPage),
     canActivate: [authGuard],
-    data: { roles: ['USER', 'ADMIN'] },
+    data: { roles: ['USER'] }, // el ADMIN no realiza tests: no tiene historial
   },
   {
     path: 'historial/:id',
     loadComponent: () =>
       import('./pages/resultado-page/resultado-page').then((m) => m.ResultadoPage),
     canActivate: [authGuard],
-    data: { roles: ['USER', 'ADMIN'] },
+    data: { roles: ['USER'] }, // el ADMIN no realiza tests: no tiene historial
   },
   {
     path: 'catalogo',
