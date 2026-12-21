@@ -36,6 +36,9 @@
 .inicio-tarjeta-acceso hr { margin: 0 0 11px; border: 0; border-top: 1px solid #dac1b5; opacity: 1; }
 .inicio-tarjeta-acceso > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .inicio-tarjeta-acceso span { color: #71483c; font-size: 11px; font-weight: 600; }
+/* El botón nunca se parte en dos líneas y el texto del modo cede el espacio: así la caja no cambia al alternar Práctica / Simulacro. */
+.inicio-tarjeta-acceso .inicio-empezar { flex-shrink: 0; white-space: nowrap; }
+.inicio-tarjeta-acceso .inicio-modo-texto { min-width: 0; }
 
 .inicio-nota { margin-top: 18px !important; color: #71483c; font-size: 13px; font-weight: 600; }
 .inicio-nota span { font-size: 20px; margin-right: 8px; color: var(--aula-marca); }
