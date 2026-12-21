@@ -64,11 +64,16 @@ export class RealizacionService {
     );
   }
 
-  obtenerRepaso(id: number): Observable<RepasoRealizacion> {
-    return this.http.get<RepasoRealizacion>(`${this.baseUrl}/${id}/repaso`);
+  /** Sin id es el repaso global (T-64); con id, el de esa realización (T-41). */
+  obtenerRepaso(id?: number): Observable<RepasoRealizacion> {
+    return this.http.get<RepasoRealizacion>(this.urlRepaso(id));
   }
 
-  corregirRepaso(id: number, body: CorregirRepasoRequest): Observable<ResultadoRepaso> {
-    return this.http.post<ResultadoRepaso>(`${this.baseUrl}/${id}/repaso/corregir`, body);
+  corregirRepaso(id: number | undefined, body: CorregirRepasoRequest): Observable<ResultadoRepaso> {
+    return this.http.post<ResultadoRepaso>(`${this.urlRepaso(id)}/corregir`, body);
+  }
+
+  private urlRepaso(id?: number): string {
+    return id === undefined ? `${this.baseUrl}/repaso` : `${this.baseUrl}/${id}/repaso`;
   }
 }
