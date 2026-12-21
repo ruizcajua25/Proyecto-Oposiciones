@@ -12,10 +12,15 @@ import { mensajeErrorHttp } from '../../shared/utils/mensaje-error-http';
   styleUrl: './repaso-page.css',
 })
 export class RepasoPage implements OnInit {
-  readonly id = input.required({ transform: numberAttribute });
+  // [T-64] INICIO CAMBIO
+  /** Sin id (ruta /repaso) es el repaso global de falladas y en blanco (T-64). */
+  readonly id = input(undefined, {
+    transform: (v: unknown) => (v === undefined ? undefined : numberAttribute(v)),
+  });
   private readonly servicio = inject(RealizacionService);
 
-  protected readonly repaso = signal<{ testNombre: string; preguntas: PreguntaRepaso[] } | null>(null);
+  protected readonly repaso = signal<{ testNombre?: string; preguntas: PreguntaRepaso[] } | null>(null);
+  // [T-64] FIN CAMBIO
   protected readonly respuestas = signal<Record<number, number[]>>({});
   protected readonly resultado = signal<ResultadoRepaso | null>(null);
   protected readonly cargando = signal(true);
@@ -28,7 +33,9 @@ export class RepasoPage implements OnInit {
       next: (r) => {
         this.repaso.set(r);
         this.cargando.set(false);
-        if (!r.preguntas.length) this.error.set('Esta realización no tiene preguntas falladas que repasar.');
+        // [T-64] INICIO CAMBIO
+        if (!r.preguntas.length && this.id() !== undefined) this.error.set('Esta realización no tiene preguntas falladas que repasar.');
+        // [T-64] FIN CAMBIO
       },
       error: (e: unknown) => { this.error.set(mensajeErrorHttp(e)); this.cargando.set(false); },
     });
