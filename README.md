@@ -213,3 +213,39 @@ En el perfil de desarrollo se utilizan los siguientes usuarios de prueba para ve
 - **Puerto `8080` o `4200` ocupado:** Cierra el proceso que lo esté utilizando o cambia el puerto (`--server.port=8081` en Spring Boot o `ng serve --port 4201` en Angular).
 - **Error de CORS en el navegador:** Comprueba que el origen del frontend (`http://localhost:4200`) está permitido en la configuración de CORS del backend.
 - **Error `401 Unauthorized` o `403 Forbidden`:** Asegúrate de haber iniciado sesión con un usuario cuyo rol (`ADMIN` / `USER`) tenga permisos sobre la ruta solicitada y de que el token JWT se envía en la cabecera `Authorization: Bearer <token>`.
+
+---
+
+## 9. Ideas
+
+Resultado de la sesión de brainstorming de la T-39 (sesión en `ia/ia_fran/`). Se partió de las funcionalidades ya implementadas y de lo que ofrecen apps similares de preparación de oposiciones y tests (OpositaTest, Metodea, OpositApp, Testea, Sólo Test, EUREKA opoTEST), según sus fichas en tiendas de apps y comparativas.
+
+### 9.1. Ya implementado
+
+- Registro, login con JWT, cambio de contraseña y menú por rol (ADMIN / USER).
+- Gestión de etiquetas, preguntas (con varias respuestas correctas) y tests, con puntuación por pregunta y filtros.
+- Catálogo de tests, realización con recarga de una realización en curso y resultado detallado.
+- Historial de realizaciones y estadísticas del usuario con gráficos.
+- Extras: barajar preguntas y respuestas al realizar (T-40) y repasar solo las falladas (T-41).
+
+### 9.2. Ideas priorizadas
+
+Prioridad según el valor para el opositor frente al esfuerzo. Entre paréntesis, apps que ya lo ofrecen.
+
+| # | Idea | Prioridad | Justificación |
+| --- | --- | --- | --- |
+| 1 | Test personalizado: elegir etiquetas, número de preguntas, tiempo y penalización por fallo (OpositaTest, Testea, Sólo Test) | Alta | Es lo más repetido en las apps; reutiliza etiquetas y realizaciones. |
+| 2 | Test con todas mis preguntas falladas o en blanco, de todos los tests (OpositaTest) | Alta | Hoy el repaso es por resultado; unificarlo cubre el hueco principal de estudio. |
+| 3 | Simulacro con cronómetro y penalización configurable (Testea) | Alta | Reproduce las condiciones reales del examen y hace realista la nota. |
+| 4 | Explicación o justificación en cada respuesta (OpositaTest) | Media | Convierte cada fallo en aprendizaje; solo añade un campo de texto a la respuesta. |
+| 5 | Seguimiento de preguntas falladas de forma repetida | Media | Señala los puntos débiles reales; los datos ya están en las realizaciones. |
+| 6 | Progreso por temas, agrupando estadísticas por etiqueta (OpositApp) | Media | Indica qué repasar; las estadísticas actuales son solo por test. |
+| 7 | Racha diaria y objetivo semanal de tests (OpositApp, gamificación) | Media | Fomenta la constancia, que es lo que más pesa en una preparación larga. |
+| 8 | Marcar preguntas para revisar antes de entregar | Media | Permite dejar dudas y volver a ellas, como en el examen real. |
+| 9 | Exámenes oficiales anteriores como tests etiquetados (OpositaTest, EUREKA opoTEST) | Media | Es cargar contenido con una etiqueta, sin programar; aporta mucho valor. |
+| 10 | Importar preguntas desde CSV o Excel | Baja | Ahorra mucho tiempo al administrador al cargar bancos grandes. |
+| 11 | Repaso espaciado y flashcards (Metodea, OpositApp, Anki) | Baja | Mejora la retención, pero exige un algoritmo y un modelo de datos nuevo. |
+| 12 | Planificador de estudio por ciclos (Opotracker, OpoTime) | Baja | Útil, pero es otro producto dentro de la aplicación. |
+| 13 | Retos y ranking entre opositores (OpositaTest) | Baja | Motiva, pero exige decisiones de privacidad y de anonimato. |
+| 14 | Modo sin conexión (Metodea) | Baja | Costoso en una aplicación web con API; mucho esfuerzo para el valor que aporta aquí. |
+| 15 | Tutor con IA (Metodea) | Baja | El más caro y no es necesario para el alcance actual. |
