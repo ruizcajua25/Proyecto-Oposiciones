@@ -33,6 +33,13 @@ export class HistorialPage implements OnInit {
     this.cargar(0);
   }
 
+  protected formatearTiempo(segundos: number | null): string {
+    if (segundos == null) return '—';
+    const min = Math.floor(segundos / 60);
+    const seg = segundos % 60;
+    return min > 0 ? `${min}m ${seg}s` : `${seg}s`;
+  }
+
   protected cargar(pagina = this.pagina()): void {
     this.cargando.set(true);
     this.error.set(null);

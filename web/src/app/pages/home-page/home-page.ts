@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ModoRealizacion } from '../../shared/models/realizacion.model';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { RealizacionService } from '../../services/realizacion.service';
@@ -26,6 +27,15 @@ export class HomePage implements OnInit {
   protected readonly cargando = signal(true);
   protected readonly error = signal(false);
   protected readonly iniciando = signal<number | null>(null);
+  protected readonly modosSeleccionados = signal<Record<number, ModoRealizacion>>({});
+
+  protected modoDe(testId: number): ModoRealizacion {
+    return this.modosSeleccionados()[testId] ?? 'PRACTICA';
+  }
+
+  protected cambiarModo(testId: number, modo: ModoRealizacion): void {
+    this.modosSeleccionados.update((actual) => ({ ...actual, [testId]: modo }));
+  }
   protected readonly errorIniciar = signal<string | null>(null);
 
   protected readonly realizadosTexto = computed(() => String(this.realizados() ?? 0).padStart(2, '0'));
@@ -57,7 +67,7 @@ export class HomePage implements OnInit {
     this.iniciando.set(test.id);
     this.errorIniciar.set(null);
 
-    this.realizaciones.iniciar(test.id).subscribe({
+    this.realizaciones.iniciar(test.id, this.modoDe(test.id)).subscribe({
       next: (r) => {
         this.iniciando.set(null);
         this.router.navigate(['/realizaciones', r.id], { state: { realizacion: r } });

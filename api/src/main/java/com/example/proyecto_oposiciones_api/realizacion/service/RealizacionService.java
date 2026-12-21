@@ -5,24 +5,26 @@ import com.example.proyecto_oposiciones_api.common.error.ConflictException;
 import com.example.proyecto_oposiciones_api.common.error.NotFoundException;
 import com.example.proyecto_oposiciones_api.pregunta.domain.Pregunta;
 import com.example.proyecto_oposiciones_api.pregunta.domain.Respuesta;
+import com.example.proyecto_oposiciones_api.pregunta.repository.RespuestaRepository;
 import com.example.proyecto_oposiciones_api.realizacion.domain.EstadoRealizacion;
+import com.example.proyecto_oposiciones_api.realizacion.domain.ModoRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.domain.RealizacionTest;
 import com.example.proyecto_oposiciones_api.realizacion.domain.RespuestaRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.*;
+import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest.RespuestaPreguntaRequest;
 import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse.OpcionRealizacion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionResponse.PreguntaRealizacion;
-import com.example.proyecto_oposiciones_api.realizacion.dto.FinalizarRealizacionRequest.RespuestaPreguntaRequest;
-import com.example.proyecto_oposiciones_api.pregunta.repository.RespuestaRepository;
 import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse.Opcion;
 import com.example.proyecto_oposiciones_api.realizacion.dto.ResultadoRealizacionResponse.ResultadoPregunta;
 import com.example.proyecto_oposiciones_api.realizacion.repository.RealizacionTestRepository;
 import com.example.proyecto_oposiciones_api.test.domain.Test;
 import com.example.proyecto_oposiciones_api.test.domain.TestPregunta;
+import com.example.proyecto_oposiciones_api.test.repository.TestPreguntaRepository;
 import com.example.proyecto_oposiciones_api.test.repository.TestRepository;
 import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
 import com.example.proyecto_oposiciones_api.usuario.repository.UsuarioRepository;
-import com.example.proyecto_oposiciones_api.test.repository.TestPreguntaRepository;
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -67,7 +69,7 @@ public class RealizacionService {
    * (409). Hace un número fijo de consultas, sin importar cuántas preguntas tenga el test.
    */
   @Transactional
-  public InicioRealizacion iniciar(Long testId, String username) {
+  public InicioRealizacion iniciar(Long testId, String username, ModoRealizacion modo) {
     Test test =
             testRepository.findById(testId).orElseThrow(() -> new NotFoundException("Test", testId));
     if (!test.isActivo()) {
@@ -89,7 +91,15 @@ public class RealizacionService {
                     usuario.getId(), testId, EstadoRealizacion.EN_CURSO);
     boolean creada = enCurso.isEmpty();
     RealizacionTest realizacion =
-            enCurso.orElseGet(() -> realizacionRepository.save(new RealizacionTest(usuario, test)));
+            enCurso.orElseGet(
+                    () -> {
+                      RealizacionTest nueva = new RealizacionTest(usuario, test);
+                      nueva.setModo(modo);
+                      if (modo == ModoRealizacion.SIMULACRO) {
+                        nueva.setTiempoLimiteSegundos(preguntasTest.size() * 90);
+                      }
+                      return realizacionRepository.save(nueva);
+                    });
 
     return new InicioRealizacion(aRespuestaInicio(realizacion, test, preguntasTest), creada);
   }
@@ -101,7 +111,8 @@ public class RealizacionService {
   @Transactional(readOnly = true)
   public IniciarRealizacionResponse obtenerEnCurso(Long id, String username) {
     RealizacionTest realizacion =
-            realizacionRepository.findByIdAndUsuarioUsernameIgnoreCase(id, username)
+            realizacionRepository
+                    .findByIdAndUsuarioUsernameIgnoreCase(id, username)
                     .orElseThrow(() -> new NotFoundException("Realización", id));
     if (realizacion.getEstado() != EstadoRealizacion.EN_CURSO) {
       throw new ConflictException("La realización " + id + " ya no está en curso");
@@ -148,6 +159,8 @@ public class RealizacionService {
             test.getNombre(),
             test.getDescripcion(),
             realizacion.getEstado(),
+            realizacion.getModo(),
+            realizacion.getTiempoLimiteSegundos(),
             realizacion.getFechaInicio(),
             maxima,
             preguntas);
@@ -156,12 +169,12 @@ public class RealizacionService {
   /** Historial del usuario autenticado, paginado. */
   @Transactional(readOnly = true)
   public Page<RealizacionResumenResponse> historial(
-      String username, EstadoRealizacion estado, Pageable pageable) {
+          String username, EstadoRealizacion estado, Pageable pageable) {
     Page<RealizacionTest> pagina =
-        estado == null
-            ? realizacionRepository.findByUsuarioUsernameIgnoreCase(username, pageable)
-            : realizacionRepository.findByUsuarioUsernameIgnoreCaseAndEstado(
-                username, estado, pageable);
+            estado == null
+                    ? realizacionRepository.findByUsuarioUsernameIgnoreCase(username, pageable)
+                    : realizacionRepository.findByUsuarioUsernameIgnoreCaseAndEstado(
+                    username, estado, pageable);
     return pagina.map(RealizacionResumenResponse::de);
   }
 
@@ -193,7 +206,8 @@ public class RealizacionService {
     }
 
     List<ResultadoPregunta> preguntas = new ArrayList<>();
-    for (TestPregunta tp : testPreguntaRepository.findByTestIdOrderByOrdenAsc(realizacion.getTest().getId())) {
+    for (TestPregunta tp :
+            testPreguntaRepository.findByTestIdOrderByOrdenAsc(realizacion.getTest().getId())) {
       RespuestaRealizacion rr = porPregunta.get(tp.getPregunta().getId());
       if (rr == null) {
         continue;
@@ -214,6 +228,8 @@ public class RealizacionService {
             realizacion.getId(),
             realizacion.getTest().getId(),
             realizacion.getEstado(),
+            realizacion.getModo(),
+            realizacion.getTiempoUtilizadoSegundos(),
             realizacion.getFechaInicio(),
             realizacion.getFechaFin(),
             realizacion.getPuntuacionObtenida(),
@@ -221,18 +237,21 @@ public class RealizacionService {
             preguntas);
   }
 
-
   /** Devuelve exclusivamente las preguntas falladas, sin revelar las respuestas correctas. */
   @Transactional(readOnly = true)
   public RepasoRealizacionResponse obtenerRepaso(Long id, String username) {
-    RealizacionTest realizacion = realizacionRepository
-            .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
-            .orElseThrow(() -> new NotFoundException("Realización", id));
+    RealizacionTest realizacion =
+            realizacionRepository
+                    .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
+                    .orElseThrow(() -> new NotFoundException("Realización", id));
     if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
       throw new ConflictException("La realización " + id + " todavía no está finalizada");
     }
-    List<Long> falladas = realizacion.getRespuestas().stream()
-            .filter(rr -> !rr.isCorrecta()).map(rr -> rr.getPregunta().getId()).toList();
+    List<Long> falladas =
+            realizacion.getRespuestas().stream()
+                    .filter(rr -> !rr.isCorrecta())
+                    .map(rr -> rr.getPregunta().getId())
+                    .toList();
     Map<Long, List<Respuesta>> opciones = new HashMap<>();
     if (!falladas.isEmpty()) {
       for (Respuesta r : respuestaRepository.findByPreguntaIds(falladas)) {
@@ -240,39 +259,53 @@ public class RealizacionService {
       }
     }
     List<RepasoRealizacionResponse.PreguntaRepaso> preguntas = new ArrayList<>();
-    for (TestPregunta tp : testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(realizacion.getTest().getId())) {
+    for (TestPregunta tp :
+            testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(
+                    realizacion.getTest().getId())) {
       Pregunta pregunta = tp.getPregunta();
       if (!falladas.contains(pregunta.getId())) continue;
       List<Respuesta> respuestas = opciones.getOrDefault(pregunta.getId(), List.of());
       boolean multiple = respuestas.stream().filter(Respuesta::isCorrecta).count() > 1;
-      preguntas.add(new RepasoRealizacionResponse.PreguntaRepaso(pregunta.getId(),
-              pregunta.getEnunciado(), multiple, respuestas.stream()
-              .map(r -> new RepasoRealizacionResponse.OpcionRepaso(r.getId(), r.getTexto(), r.getOrden()))
-              .toList()));
+      preguntas.add(
+              new RepasoRealizacionResponse.PreguntaRepaso(
+                      pregunta.getId(),
+                      pregunta.getEnunciado(),
+                      multiple,
+                      respuestas.stream()
+                              .map(
+                                      r ->
+                                              new RepasoRealizacionResponse.OpcionRepaso(
+                                                      r.getId(), r.getTexto(), r.getOrden()))
+                              .toList()));
     }
-    return new RepasoRealizacionResponse(id, realizacion.getTest().getId(),
-            realizacion.getTest().getNombre(), preguntas);
+    return new RepasoRealizacionResponse(
+            id, realizacion.getTest().getId(), realizacion.getTest().getNombre(), preguntas);
   }
 
   /** Corrige un repaso sin crear ni modificar entidades de realización. */
   @Transactional(readOnly = true)
-  public ResultadoRepasoResponse corregirRepaso(Long id, String username, CorregirRepasoRequest request) {
-    RealizacionTest realizacion = realizacionRepository
-            .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
-            .orElseThrow(() -> new NotFoundException("Realización", id));
+  public ResultadoRepasoResponse corregirRepaso(
+          Long id, String username, CorregirRepasoRequest request) {
+    RealizacionTest realizacion =
+            realizacionRepository
+                    .findDetalleByIdAndUsuarioUsernameIgnoreCase(id, username)
+                    .orElseThrow(() -> new NotFoundException("Realización", id));
     if (realizacion.getEstado() != EstadoRealizacion.FINALIZADA) {
       throw new ConflictException("La realización " + id + " todavía no está finalizada");
     }
-    Map<Long, RespuestaRealizacion> falladas = realizacion.getRespuestas().stream()
-            .filter(rr -> !rr.isCorrecta())
-            .collect(Collectors.toMap(rr -> rr.getPregunta().getId(), rr -> rr));
+    Map<Long, RespuestaRealizacion> falladas =
+            realizacion.getRespuestas().stream()
+                    .filter(rr -> !rr.isCorrecta())
+                    .collect(Collectors.toMap(rr -> rr.getPregunta().getId(), rr -> rr));
     Map<Long, Set<Long>> marcadas = new HashMap<>();
     for (CorregirRepasoRequest.RespuestaRepaso item : request.respuestas()) {
       if (!falladas.containsKey(item.preguntaId()) || marcadas.containsKey(item.preguntaId())) {
-        throw new BusinessRuleException("El repaso solo admite una respuesta por pregunta fallada");
+        throw new BusinessRuleException(
+                "El repaso solo admite una respuesta por pregunta fallada");
       }
-      marcadas.put(item.preguntaId(), item.respuestaIds() == null
-              ? Set.of() : new HashSet<>(item.respuestaIds()));
+      marcadas.put(
+              item.preguntaId(),
+              item.respuestaIds() == null ? Set.of() : new HashSet<>(item.respuestaIds()));
     }
     List<Long> ids = new ArrayList<>(falladas.keySet());
     Map<Long, List<Respuesta>> opciones = new HashMap<>();
@@ -281,30 +314,85 @@ public class RealizacionService {
     }
     List<ResultadoRepasoResponse.PreguntaCorregida> corregidas = new ArrayList<>();
     int aciertos = 0;
-    for (TestPregunta tp : testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(realizacion.getTest().getId())) {
+    for (TestPregunta tp :
+            testPreguntaRepository.findConPreguntaByTestIdOrderByOrdenAsc(
+                    realizacion.getTest().getId())) {
       Long preguntaId = tp.getPregunta().getId();
       if (!falladas.containsKey(preguntaId)) continue;
       List<Respuesta> respuestas = opciones.getOrDefault(preguntaId, List.of());
       Set<Long> validas = respuestas.stream().map(Respuesta::getId).collect(Collectors.toSet());
       Set<Long> elegidas = marcadas.getOrDefault(preguntaId, Set.of());
       if (!validas.containsAll(elegidas)) {
-        throw new BusinessRuleException("Alguna respuesta no pertenece a la pregunta " + preguntaId);
+        throw new BusinessRuleException(
+                "Alguna respuesta no pertenece a la pregunta " + preguntaId);
       }
-      Set<Long> correctas = respuestas.stream().filter(Respuesta::isCorrecta)
-              .map(Respuesta::getId).collect(Collectors.toSet());
+      Set<Long> correctas =
+              respuestas.stream()
+                      .filter(Respuesta::isCorrecta)
+                      .map(Respuesta::getId)
+                      .collect(Collectors.toSet());
       boolean correcta = esCorrecta(elegidas, correctas);
       if (correcta) aciertos++;
-      corregidas.add(new ResultadoRepasoResponse.PreguntaCorregida(preguntaId,
-              tp.getPregunta().getEnunciado(), correcta, elegidas.stream().sorted().toList(),
-              respuestas.stream().map(r -> new ResultadoRepasoResponse.OpcionCorregida(
-                      r.getId(), r.getTexto(), elegidas.contains(r.getId()), r.isCorrecta())).toList()));
+      corregidas.add(
+              new ResultadoRepasoResponse.PreguntaCorregida(
+                      preguntaId,
+                      tp.getPregunta().getEnunciado(),
+                      correcta,
+                      elegidas.stream().sorted().toList(),
+                      respuestas.stream()
+                              .map(
+                                      r ->
+                                              new ResultadoRepasoResponse.OpcionCorregida(
+                                                      r.getId(), r.getTexto(), elegidas.contains(r.getId()), r.isCorrecta()))
+                              .toList()));
     }
     return new ResultadoRepasoResponse(aciertos, corregidas.size() - aciertos, corregidas);
   }
 
   /**
+   * Comprueba una pregunta al momento en modo PRÁCTICA (RN-11, RN-14).
+   * En modo SIMULACRO se rechaza con 409 para no revelar respuestas correctas antes de finalizar.
+   */
+  @Transactional(readOnly = true)
+  public ComprobarPreguntaResponse comprobarPregunta(
+          Long realizacionId, String username, ComprobarPreguntaRequest request) {
+    RealizacionTest realizacion =
+            realizacionRepository
+                    .findById(realizacionId)
+                    .filter(r -> r.getUsuario().getUsername().equalsIgnoreCase(username))
+                    .orElseThrow(() -> new NotFoundException("Realización", realizacionId));
+
+    if (realizacion.getEstado() != EstadoRealizacion.EN_CURSO) {
+      throw new ConflictException("La realización " + realizacionId + " ya está finalizada");
+    }
+    if (realizacion.getModo() != ModoRealizacion.PRACTICA) {
+      throw new ConflictException("Solo se puede comprobar al momento en modo práctica");
+    }
+
+    Pregunta pregunta =
+            realizacion.getTest().getPreguntas().stream()
+                    .map(TestPregunta::getPregunta)
+                    .filter(p -> p.getId().equals(request.preguntaId()))
+                    .findFirst()
+                    .orElseThrow(() -> new NotFoundException("La pregunta no pertenece a este test"));
+
+    Set<Long> correctas =
+            pregunta.getRespuestas().stream()
+                    .filter(Respuesta::isCorrecta)
+                    .map(Respuesta::getId)
+                    .collect(Collectors.toSet());
+
+    Set<Long> marcadas =
+            request.respuestaIds() == null ? Set.of() : Set.copyOf(request.respuestaIds());
+    boolean correcta = esCorrecta(marcadas, correctas);
+
+    return new ComprobarPreguntaResponse(
+            pregunta.getId(), correcta, correctas.stream().sorted().toList());
+  }
+
+  /**
    * Corrige y finaliza una realización (RN-09, RN-12, RN-14). Crea una {@link RespuestaRealizacion}
-   * por cada pregunta del test, también las no respondidas, y guarda las puntuaciones.
+   * por cada pregunta del test, también las no respondidas, y guarda las puntuaciones y el tiempo.
    */
   @Transactional
   public ResultadoRealizacionResponse finalizar(
@@ -354,6 +442,13 @@ public class RealizacionService {
     realizacion.setPuntuacionObtenida(total);
     realizacion.setPuntuacionMaxima(maxima);
     realizacion.setFechaFin(Instant.now());
+    int segundos =
+            (int)
+                    Math.max(
+                            0,
+                            Duration.between(realizacion.getFechaInicio(), realizacion.getFechaFin())
+                                    .getSeconds());
+    realizacion.setTiempoUtilizadoSegundos(segundos);
     realizacion.setEstado(EstadoRealizacion.FINALIZADA);
     realizacionRepository.saveAndFlush(realizacion);
 
@@ -361,6 +456,8 @@ public class RealizacionService {
             realizacion.getId(),
             realizacion.getTest().getId(),
             realizacion.getEstado(),
+            realizacion.getModo(),
+            realizacion.getTiempoUtilizadoSegundos(),
             realizacion.getFechaInicio(),
             realizacion.getFechaFin(),
             total,
@@ -386,7 +483,8 @@ public class RealizacionService {
             opciones.stream()
                     .map(
                             r ->
-                                    new Opcion(r.getId(), r.getTexto(), seleccionadas.contains(r.getId()), r.isCorrecta()))
+                                    new Opcion(
+                                            r.getId(), r.getTexto(), seleccionadas.contains(r.getId()), r.isCorrecta()))
                     .toList());
   }
 
@@ -395,7 +493,7 @@ public class RealizacionService {
     return !correctas.isEmpty() && seleccionadas.equals(correctas);
   }
 
-  /** Valida que preguntas y respuestas enviadas pertenezcan al test y agrupa por pregunta. */
+  /** Válida que preguntas y respuestas enviadas pertenezcan al test y agrupa por pregunta. */
   private Map<Long, Set<Long>> agruparMarcadas(
           FinalizarRealizacionRequest request, List<TestPregunta> preguntasTest) {
     Map<Long, Set<Long>> respuestasValidas = new HashMap<>();

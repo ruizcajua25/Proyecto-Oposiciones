@@ -4,6 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { EtiquetaService } from '../../services/etiqueta.service';
 import { RealizacionService } from '../../services/realizacion.service';
+import { ModoRealizacion } from '../../shared/models/realizacion.model';
 import { TestService } from '../../services/test.service';
 import { Etiqueta } from '../../shared/models/etiqueta.model';
 import { EstadisticasPorTest, FiltroTests, Test } from '../../shared/models/test.model';
@@ -54,6 +55,15 @@ export class CatalogoTestsPage implements OnInit {
   protected readonly cargando = signal(false);
   protected readonly errorCarga = signal<string | null>(null);
   protected readonly iniciandoId = signal<number | null>(null);
+  protected readonly modosSeleccionados = signal<Record<number, ModoRealizacion>>({});
+
+  protected modoDe(testId: number): ModoRealizacion {
+    return this.modosSeleccionados()[testId] ?? 'PRACTICA';
+  }
+
+  protected cambiarModo(testId: number, modo: ModoRealizacion): void {
+    this.modosSeleccionados.update((actual) => ({ ...actual, [testId]: modo }));
+  }
   protected readonly errorAccion = signal<string | null>(null);
   protected readonly avisoNavegacion = signal<string | null>(
     (history.state as { aviso?: string } | null)?.aviso ?? null,
@@ -162,6 +172,7 @@ constructor() {
     }
     this.errorAccion.set(null);
     this.iniciandoId.set(test.id);
+    const modo = this.modoDe(test.id);
     this.realizacionService.iniciar(test.id).subscribe({
       next: (realizacion) => {
         this.iniciandoId.set(null);

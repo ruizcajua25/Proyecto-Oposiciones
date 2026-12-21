@@ -1,4 +1,5 @@
 export type EstadoRealizacion = 'EN_CURSO' | 'FINALIZADA';
+export type ModoRealizacion = 'PRACTICA' | 'SIMULACRO';
 
 /** Fila del historial (GET /api/realizaciones). */
 export interface RealizacionResumen {
@@ -10,6 +11,8 @@ export interface RealizacionResumen {
   fechaFin: string | null;
   puntuacionObtenida: number | null;
   puntuacionMaxima: number | null;
+  modo: ModoRealizacion;
+  tiempoUtilizadoSegundos: number | null;
 }
 
 /** Opción de una pregunta ya corregida, con lo que marcó el usuario y la solución. */
@@ -47,6 +50,8 @@ export interface RealizacionIniciada {
   testId: number;
   testNombre: string;
   estado: EstadoRealizacion;
+  modo: ModoRealizacion;
+  tiempoLimiteSegundos: number | null;
   fechaInicio: string;
   preguntas: PreguntaRealizacion[];
 }
@@ -59,6 +64,18 @@ export interface RespuestaPreguntaRequest {
 
 export interface FinalizarRealizacionRequest {
   respuestas: RespuestaPreguntaRequest[];
+}
+
+/** Cuerpo y respuesta de POST /api/realizaciones/{id}/comprobar (solo modo PRACTICA). */
+export interface ComprobarPreguntaRequest {
+  preguntaId: number;
+  respuestaIds: number[];
+}
+
+export interface ComprobarPreguntaResponse {
+  preguntaId: number;
+  correcta: boolean;
+  respuestasCorrectas: number[];
 }
 
 export interface ResultadoPregunta {
@@ -77,6 +94,8 @@ export interface ResultadoRealizacion {
   id: number;
   testId: number;
   estado: EstadoRealizacion;
+  modo: ModoRealizacion;
+  tiempoUtilizadoSegundos: number | null;
   fechaInicio: string;
   fechaFin: string | null;
   puntuacionObtenida: number;

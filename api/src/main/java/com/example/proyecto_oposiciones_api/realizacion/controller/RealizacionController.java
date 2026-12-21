@@ -67,6 +67,15 @@ public class RealizacionController {
     return realizacionService.corregirRepaso(id, authentication.getName(), request);
   }
 
+  /** Comprueba una pregunta al instante (solo permitido en modo PRACTICA). */
+  @PostMapping("/{id}/comprobar")
+  public ComprobarPreguntaResponse comprobarPregunta(
+          @PathVariable Long id,
+          Authentication authentication,
+          @Valid @RequestBody ComprobarPreguntaRequest request) {
+    return realizacionService.comprobarPregunta(id, authentication.getName(), request);
+  }
+
   /** Finaliza una realización del usuario autenticado y devuelve su resultado. */
   @PutMapping("/{id}/finalizar")
   public ResultadoRealizacionResponse finalizar(

@@ -1,11 +1,22 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, DestroyRef, inject, input, OnInit, signal, TemplateRef, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  OnInit,
+  signal,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RealizacionService } from '../../services/realizacion.service';
 import {
+  ComprobarPreguntaResponse,
   FinalizarRealizacionRequest,
   PreguntaRealizacion,
   RealizacionIniciada,
@@ -46,6 +57,14 @@ export class RealizarTestPage implements OnInit {
   /** Orden aleatorio de preguntas y respuestas (solo en pantalla: la corrección usa ids). */
   protected readonly aleatorio = signal(false);
 
+  /** Feedback inmediato por preguntaId (solo en modo PRACTICA). */
+  protected readonly comprobaciones = signal<Record<number, ComprobarPreguntaResponse>>({});
+  protected readonly comprobandoId = signal<number | null>(null);
+
+  /** Segundos restantes del cronómetro en modo SIMULACRO. */
+  protected readonly segundosRestantes = signal<number | null>(null);
+  private temporizador: ReturnType<typeof setInterval> | null = null;
+
   /** Preguntas y respuestas en el orden definido por el test. */
   private ordenOriginal: PreguntaRealizacion[] = [];
 
@@ -55,6 +74,8 @@ export class RealizarTestPage implements OnInit {
   protected readonly preguntas = computed(() => this.realizacion()?.preguntas ?? []);
   protected readonly pregunta = computed(() => this.preguntas()[this.actual()] ?? null);
   protected readonly esUltima = computed(() => this.actual() === this.preguntas().length - 1);
+  protected readonly esPractica = computed(() => this.realizacion()?.modo === 'PRACTICA');
+  protected readonly esSimulacro = computed(() => this.realizacion()?.modo === 'SIMULACRO');
   protected readonly respondidas = computed(() => {
     this.cambios();
     return this.preguntas().map((p) => this.seleccionadas(p).length > 0);
@@ -64,10 +85,23 @@ export class RealizarTestPage implements OnInit {
   protected readonly progreso = computed(() =>
     this.preguntas().length ? (this.totalRespondidas() / this.preguntas().length) * 100 : 0,
   );
+  protected readonly tiempoFormateado = computed(() => {
+    const total = this.segundosRestantes();
+    if (total === null) return '';
+    const min = Math.floor(total / 60);
+    const seg = total % 60;
+    return `${String(min).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+  });
+  protected readonly comprobacionActual = computed(() => {
+    const p = this.pregunta();
+    return p ? this.comprobaciones()[p.id] ?? null : null;
+  });
 
   ngOnInit(): void {
+    this.destroyRef.onDestroy(() => this.detenerTemporizador());
+
     // La API valida siempre el estado actual: history.state puede estar obsoleto tras finalizar.
-    this.servicio.obtener(Number(this.id())).subscribe({
+    this.servicio.obtenerEnCurso(Number(this.id())).subscribe({
       next: (r) => this.montar(r),
       error: (error: unknown) => {
         this.cargando.set(false);
@@ -106,6 +140,45 @@ export class RealizarTestPage implements OnInit {
     }
   }
 
+  protected esOpcionCorrecta(preguntaId: number, opcionId: number): boolean {
+    const comp = this.comprobaciones()[preguntaId];
+    return !!comp && comp.respuestasCorrectas.includes(opcionId);
+  }
+
+  protected esOpcionFallada(p: PreguntaRealizacion, opcionId: number): boolean {
+    const comp = this.comprobaciones()[p.id];
+    if (!comp) return false;
+    return this.seleccionadas(p).includes(opcionId) && !comp.respuestasCorrectas.includes(opcionId);
+  }
+
+  protected comprobarActual(): void {
+    const realizacion = this.realizacion();
+    const p = this.pregunta();
+    if (!realizacion || !p || !this.esPractica() || this.comprobaciones()[p.id] || this.comprobandoId() !== null) {
+      return;
+    }
+    const seleccionadas = this.seleccionadas(p);
+    if (seleccionadas.length === 0) {
+      return;
+    }
+
+    this.comprobandoId.set(p.id);
+    this.errorEnvio.set(null);
+    this.servicio
+      .comprobarPregunta(realizacion.id, { preguntaId: p.id, respuestaIds: seleccionadas })
+      .subscribe({
+        next: (res) => {
+          this.comprobaciones.update((actual) => ({ ...actual, [p.id]: res }));
+          this.form.get(this.clave(p.id))?.disable({ emitEvent: false });
+          this.comprobandoId.set(null);
+        },
+        error: (error: unknown) => {
+          this.comprobandoId.set(null);
+          this.errorEnvio.set(mensajeErrorHttp(error));
+        },
+      });
+  }
+
   /** Salir: si hay respuestas se pide confirmación porque no se guardan (modal 02a). */
   protected volver(): void {
     if (this.totalRespondidas() === 0) {
@@ -136,9 +209,10 @@ export class RealizarTestPage implements OnInit {
 
   private enviar(): void {
     const realizacion = this.realizacion();
-    if (!realizacion) {
+    if (!realizacion || this.enviando()) {
       return;
     }
+    this.detenerTemporizador();
     const cuerpo: FinalizarRealizacionRequest = {
       respuestas: realizacion.preguntas.map((p) => ({
         preguntaId: p.id,
@@ -156,6 +230,37 @@ export class RealizarTestPage implements OnInit {
         this.errorEnvio.set(mensajeErrorHttp(error));
       },
     });
+  }
+
+  private iniciarTemporizador(realizacion: RealizacionIniciada): void {
+    this.detenerTemporizador();
+    if (realizacion.modo !== 'SIMULACRO' || !realizacion.tiempoLimiteSegundos) {
+      return;
+    }
+    const inicioMs = new Date(realizacion.fechaInicio).getTime();
+    const limiteMs = inicioMs + realizacion.tiempoLimiteSegundos * 1000;
+
+    const actualizar = () => {
+      const restantes = Math.max(0, Math.ceil((limiteMs - Date.now()) / 1000));
+      this.segundosRestantes.set(restantes);
+      if (restantes <= 0) {
+        this.detenerTemporizador();
+        this.modales.dismissAll();
+        this.enviar();
+      }
+    };
+
+    actualizar();
+    if ((this.segundosRestantes() ?? 0) > 0) {
+      this.temporizador = setInterval(actualizar, 1000);
+    }
+  }
+
+  private detenerTemporizador(): void {
+    if (this.temporizador !== null) {
+      clearInterval(this.temporizador);
+      this.temporizador = null;
+    }
   }
 
   private montar(realizacion: RealizacionIniciada): void {
@@ -185,6 +290,7 @@ export class RealizarTestPage implements OnInit {
 
     this.realizacion.set({ ...realizacion, preguntas });
     this.cargando.set(false);
+    this.iniciarTemporizador(realizacion);
   }
 
   /** Activa o desactiva el orden aleatorio; las respuestas ya marcadas se conservan (van por id). */
@@ -209,10 +315,10 @@ export class RealizarTestPage implements OnInit {
       return [];
     }
     if (p.multiple) {
-      const marcadas = control.value as Record<string, boolean>;
+      const marcadas = control.getRawValue() as Record<string, boolean>;
       return p.opciones.filter((r) => marcadas[this.clavePregunta(r.id)]).map((r) => r.id);
     }
-    const elegida = control.value as number | null;
+    const elegida = control.getRawValue() as number | null;
     return elegida === null ? [] : [elegida];
   }
 }

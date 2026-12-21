@@ -4,11 +4,14 @@ import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionRe
 import com.example.proyecto_oposiciones_api.realizacion.service.RealizacionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.example.proyecto_oposiciones_api.realizacion.domain.ModoRealizacion;
+import com.example.proyecto_oposiciones_api.realizacion.dto.IniciarRealizacionRequest;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Inicio de realizaciones de un test concreto. Cualquier usuario autenticado puede iniciar. */
@@ -29,8 +32,12 @@ public class TestRealizacionController {
   @PostMapping
   @PreAuthorize("isAuthenticated()")
   public ResponseEntity<IniciarRealizacionResponse> iniciar(
-      @PathVariable Long id, Authentication authentication) {
-    RealizacionService.InicioRealizacion inicio = realizacionService.iniciar(id, authentication.getName());
+          @PathVariable Long id,
+          @RequestBody(required = false) IniciarRealizacionRequest body,
+          Authentication authentication) {
+    ModoRealizacion modo = body != null ? body.modoEfectivo() : ModoRealizacion.PRACTICA;
+    RealizacionService.InicioRealizacion inicio =
+            realizacionService.iniciar(id, authentication.getName(), modo);
     HttpStatus status = inicio.creada() ? HttpStatus.CREATED : HttpStatus.OK;
     return ResponseEntity.status(status).body(inicio.realizacion());
   }

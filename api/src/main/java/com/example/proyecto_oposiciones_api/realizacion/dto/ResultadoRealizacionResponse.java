@@ -1,6 +1,8 @@
 package com.example.proyecto_oposiciones_api.realizacion.dto;
 
 import com.example.proyecto_oposiciones_api.realizacion.domain.EstadoRealizacion;
+import com.example.proyecto_oposiciones_api.realizacion.domain.ModoRealizacion;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -10,6 +12,8 @@ public record ResultadoRealizacionResponse(
     Long id,
     Long testId,
     EstadoRealizacion estado,
+    ModoRealizacion modo,
+    Integer tiempoUtilizadoSegundos,
     Instant fechaInicio,
     Instant fechaFin,
     BigDecimal puntuacionObtenida,

@@ -28,10 +28,17 @@ export class ResultadoPage implements OnInit {
     this.cargar();
   }
 
+  protected formatearTiempo(segundos: number | null): string {
+    if (segundos == null) return '—';
+    const min = Math.floor(segundos / 60);
+    const seg = segundos % 60;
+    return min > 0 ? `${min}m ${seg}s` : `${seg}s`;
+  }
+
   protected cargar(): void {
     this.cargando.set(true);
     this.error.set(null);
-    this.servicio.resultado(this.id()).subscribe({
+    this.servicio.detalle(this.id()).subscribe({
       next: (r) => {
         this.resultado.set(r);
         this.cargando.set(false);

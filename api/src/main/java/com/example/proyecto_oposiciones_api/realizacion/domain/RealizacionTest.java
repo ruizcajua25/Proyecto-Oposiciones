@@ -65,6 +65,19 @@ public class RealizacionTest {
     @Setter
     private BigDecimal puntuacionMaxima;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    @Setter
+    private ModoRealizacion modo = ModoRealizacion.PRACTICA;
+
+    @Column(name = "tiempo_limite_segundos")
+    @Setter
+    private Integer tiempoLimiteSegundos;
+
+    @Column(name = "tiempo_utilizado_segundos")
+    @Setter
+    private Integer tiempoUtilizadoSegundos;
+
     @OneToMany(
             mappedBy = "realizacion",
             fetch = FetchType.LAZY,
