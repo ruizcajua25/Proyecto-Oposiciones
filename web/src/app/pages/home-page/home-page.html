@@ -149,10 +149,10 @@
                   </button>
                 </div>
                 <div>
-                  <span>{{ modoDe(test.id) === 'SIMULACRO' ? 'Simulacro con tiempo' : 'Test de práctica' }}</span>
+                  <span class="inicio-modo-texto">{{ modoDe(test.id) === 'SIMULACRO' ? 'Simulacro con tiempo' : 'Test de práctica' }}</span>
                   <button
                     type="button"
-                    class="btn btn-aula"
+                    class="btn btn-aula inicio-empezar"
                     [disabled]="iniciando() !== null"
                     (click)="empezar(test)"
                   >
