@@ -16,12 +16,17 @@ import com.example.proyecto_oposiciones_api.usuario.domain.Usuario;
 import com.example.proyecto_oposiciones_api.usuario.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -35,10 +40,34 @@ public class PreguntaService {
     private final TestPreguntaRepository testPreguntaRepository;
     private final RespuestaRealizacionRepository respuestaRealizacionRepository;
 
-    public Page<PreguntaResponse> listar(String texto, Pageable pageable) {
-        Page<Pregunta> pagina = texto == null || texto.isBlank()
-                ? preguntaRepository.findAll(pageable)
-                : preguntaRepository.findByEnunciadoContainingIgnoreCase(texto.strip(), pageable);
+    /** Propiedad de ordenación virtual: número de tests a los que está asociada la pregunta. */
+    public static final String ORDEN_POR_TESTS = "numeroTests";
+
+    private static final Instant SIN_LIMITE_INFERIOR = Instant.parse("1970-01-01T00:00:00Z");
+    private static final Instant SIN_LIMITE_SUPERIOR = Instant.parse("9999-01-01T00:00:00Z");
+
+    /**
+     * Listado con filtros opcionales: texto del enunciado y fechas de creación (días completos en
+     * UTC, ambos extremos incluidos). Se puede ordenar también por {@value #ORDEN_POR_TESTS}.
+     */
+    public Page<PreguntaResponse> listar(String texto, LocalDate desde, LocalDate hasta, Pageable pageable) {
+        if (desde != null && hasta != null && desde.isAfter(hasta)) {
+            throw new BusinessRuleException("La fecha «desde» no puede ser posterior a la fecha «hasta»");
+        }
+        String textoBuscado = texto == null ? "" : texto.strip();
+        Instant inicio = desde == null ? SIN_LIMITE_INFERIOR : desde.atStartOfDay(ZoneOffset.UTC).toInstant();
+        Instant fin = hasta == null ? SIN_LIMITE_SUPERIOR : hasta.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
+
+        Sort.Order ordenPorTests = pageable.getSort().getOrderFor(ORDEN_POR_TESTS);
+        Page<Pregunta> pagina;
+        if (ordenPorTests == null) {
+            pagina = preguntaRepository.buscar(textoBuscado, inicio, fin, pageable);
+        } else {
+            Pageable sinOrden = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
+            pagina = ordenPorTests.isAscending()
+                    ? preguntaRepository.buscarOrdenadasPorTestsAsc(textoBuscado, inicio, fin, sinOrden)
+                    : preguntaRepository.buscarOrdenadasPorTestsDesc(textoBuscado, inicio, fin, sinOrden);
+        }
 
         // Inicializa las respuestas de toda la página en una sola consulta
         List<Long> ids = pagina.map(Pregunta::getId).getContent();

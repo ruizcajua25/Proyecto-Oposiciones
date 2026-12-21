@@ -224,6 +224,62 @@ class PreguntaIntegracionTest {
                 .andExpect(jsonPath("$.content[1].tests[0].nombre").value("Test de prueba"));
     }
 
+    @org.junit.jupiter.api.Test
+    void listarOrdenaPorNumeroDeTestsAsociados() throws Exception {
+        Pregunta ninguno = guardarPregunta("Zzorden ninguno");
+        Pregunta dos = guardarPregunta("Zzorden dos");
+        Pregunta uno = guardarPregunta("Zzorden uno");
+        guardarTestCon(dos);
+        guardarTestCon(dos);
+        guardarTestCon(uno);
+        limpiar();
+
+        mockMvc.perform(get(URL).param("texto", "zzorden").param("sort", "numeroTests,desc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(dos.getId()))
+                .andExpect(jsonPath("$.content[1].id").value(uno.getId()))
+                .andExpect(jsonPath("$.content[2].id").value(ninguno.getId()))
+                .andExpect(jsonPath("$.totalElements").value(3));
+
+        mockMvc.perform(get(URL).param("texto", "zzorden").param("sort", "numeroTests,asc").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(ninguno.getId()))
+                .andExpect(jsonPath("$.content[1].id").value(uno.getId()))
+                .andExpect(jsonPath("$.totalElements").value(3));
+    }
+
+    @org.junit.jupiter.api.Test
+    void listarFiltraPorRangoDeFechas() throws Exception {
+        guardarPregunta("Zzfecha uno");
+        limpiar();
+        String hoy = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString();
+        String manana = java.time.LocalDate.now(java.time.ZoneOffset.UTC).plusDays(1).toString();
+        String ayer = java.time.LocalDate.now(java.time.ZoneOffset.UTC).minusDays(1).toString();
+
+        // Ambos extremos son inclusivos
+        mockMvc.perform(get(URL).param("texto", "zzfecha").param("desde", hoy).param("hasta", hoy))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1));
+        mockMvc.perform(get(URL).param("texto", "zzfecha").param("desde", manana))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(0));
+        mockMvc.perform(get(URL).param("texto", "zzfecha").param("hasta", ayer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(0));
+    }
+
+    @org.junit.jupiter.api.Test
+    void listarConFechaDesdePosteriorAHastaDevuelve422() throws Exception {
+        mockMvc.perform(get(URL).param("desde", "2026-12-20").param("hasta", "2026-12-01"))
+                .andExpect(status().isUnprocessableEntity());
+    }
+
+    @org.junit.jupiter.api.Test
+    void listarConFechaMalFormadaDevuelve400() throws Exception {
+        mockMvc.perform(get(URL).param("desde", "ayer"))
+                .andExpect(status().isBadRequest());
+    }
+
     // ---------- Utilidades ----------
 
     private Pregunta guardarPregunta(String enunciado) {
