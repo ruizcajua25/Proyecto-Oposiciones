@@ -173,7 +173,7 @@ constructor() {
     this.errorAccion.set(null);
     this.iniciandoId.set(test.id);
     const modo = this.modoDe(test.id);
-    this.realizacionService.iniciar(test.id).subscribe({
+    this.realizacionService.iniciar(test.id, modo).subscribe({
       next: (realizacion) => {
         this.iniciandoId.set(null);
         this.router.navigate(['/realizaciones', realizacion.id], { state: { realizacion } });
