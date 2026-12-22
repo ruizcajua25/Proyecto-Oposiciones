@@ -113,7 +113,7 @@ set -a; source .env; set +a
 ```
 
 - La base de datos empieza vacía y persiste entre reinicios (`ddl-auto=update`). Para empezar de cero: `docker compose down -v`.
-- Si defines `ADMIN_USERNAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`, la API crea ese administrador cuando todavía no existe ninguno.
+- Si defines `ADMIN_USERNAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`, la API crea ese administrador cuando todavía no existe ninguno. Puede hacerse en cualquier arranque, no solo en el primero. Si ya hay un ADMIN, las variables se ignoran y su contraseña no cambia.
 
 Web:
 
@@ -192,6 +192,7 @@ npm test
 ## 9. Solución de problemas
 
 - **Puerto `8080` o `4200` ocupado:** cierra el proceso que lo usa o cambia el puerto (`--server.port=8081`, `ng serve --port 4201`).
+- **`Unable to establish loopback connection` al arrancar la API en Windows:** usa un directorio temporal corto (crea `C:\jtmp` y define `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\jtmp`).
 - **Error de CORS:** comprueba que el origen de la web está en `APP_CORS_ALLOWED_ORIGINS`.
 - **`401` o `403`:** inicia sesión con un usuario cuyo rol tenga permiso sobre la ruta.
 
