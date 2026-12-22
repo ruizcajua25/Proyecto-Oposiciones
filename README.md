@@ -1,151 +1,121 @@
-# Proyecto Oposiciones
+# Aula Opositora (Proyecto Oposiciones)
 
-## Datos de prueba (perfil `dev`)
+Aplicación web full-stack para preparar oposiciones mediante tests. El administrador gestiona etiquetas, preguntas y tests; el opositor los realiza en modo práctica o simulacro, repasa sus fallos y consulta su historial y estadísticas.
 
-Al arrancar la API en `dev` (H2 en memoria, perfil por defecto) se cargan datos de ejemplo. No se cargan en `prod`.
+Monorepo con una API REST en **Spring Boot** (`/api`) y un cliente **Angular** (`/web`).
 
-| Usuario | Contraseña   | Rol   |
-| ------- | ------------ | ----- |
-| `admin` | `Admin1234`  | ADMIN |
-| `user`  | `User1234`   | USER  |
-| `maria` | `Maria1234`  | USER  |
+- **Diseño en Figma:** [Proyecto Oposiciones](https://www.figma.com/design/DL77Ua2Towsnms8tKqFq73/Proyecto-Oposiciones?node-id=0-1&p=f&t=gaM8VCh00oxBmqEs-0)
+- **Modelo de datos:** [Entidades.md](Entidades.md)
+- **Guía del equipo:** [Intrucciones_equipo.md](Intrucciones_equipo.md)
+- **Tablero:** [Kanban.md](Kanban.md)
 
-Contenido: 8 etiquetas, 15 preguntas (con varias de respuesta múltiple), 6 tests (uno de ellos borrador, no visible para los usuarios) y realizaciones de ejemplo: acertadas, falladas, una de respuesta múltiple incompleta (todo o nada) y una en curso.
+## 1. Funcionalidades
 
-Los datos se recrean en cada arranque. Los tests de integración los desactivan (`app.datos-prueba.contenido=false`).
+**Opositor (rol `USER`)**
 
-Aplicación web full-stack para la gestión y realización de tests de oposiciones, compuesta por una API REST en **Spring Boot** (`/api`) y un cliente web en **Angular** (`/web`).
+- Registro, inicio de sesión (con usuario o correo) y cambio de contraseña.
+- Catálogo de tests con estadísticas propias de cada uno (intentos, nota media, mejor y última nota, tendencia y tiempo medio).
+- Realización de tests en **modo práctica** (corrección al momento) o **modo simulacro** (cuenta atrás de 90 segundos por pregunta y entrega automática).
+- Preguntas y respuestas en orden aleatorio, botón para limpiar una respuesta y recuperación de una realización en curso.
+- Resultado detallado, historial paginado y estadísticas con gráficos.
+- Repaso de las preguntas falladas o en blanco, de un resultado o de todos los tests.
 
-- **Diseño en Figma:** [Proyecto Oposiciones — Figma](https://www.figma.com/design/DL77Ua2Towsnms8tKqFq73/Proyecto-Oposiciones?node-id=0-1&p=f&t=gaM8VCh00oxBmqEs-0)
-- **Librería de gráficos:** *Pendiente de instalar* — Actualmente la interfaz utiliza **Bootstrap 5.3.8** y **ng-bootstrap 21.0.0** para componentes y estilos. *(<!-- TODO: añadir nombre y versión de la librería de gráficos cuando se instale en web/package.json -->)*
+**Administrador (rol `ADMIN`)**
 
----
+- Gestión de etiquetas, preguntas (de 2 a 6 respuestas, una o varias correctas) y tests (publicados o borradores).
+- Composición de cada test con puntuación y orden por pregunta.
+- Filtros de preguntas por enunciado y fechas, y orden por número de tests en los que aparecen.
 
-## 1. Requisitos previos
+**Limitaciones conocidas**
 
-Asegúrate de tener instaladas las siguientes herramientas antes de arrancar el proyecto:
+- El tiempo límite del simulacro solo lo controla el navegador; la API no lo comprueba al entregar.
+- No hay penalización por fallo.
 
-| Herramienta | Versión / Notas |
+## 2. Tecnologías
+
+| Parte | Tecnologías |
 | --- | --- |
-| **Java (JDK)** | Versión configurada en `api/pom.xml` (21 recomendada) |
-| **Maven** | Incluido mediante el wrapper (`./mvnw` o `mvnw.cmd`) |
-| **Node.js** | Versión LTS compatible con Angular 22 |
-| **npm** | `11.19.0` (indicado en `packageManager` de `web/package.json`) |
-| **Angular CLI** | `^22.2.2` (se instala con `npm install` dentro de `/web`) |
-| **Git** | Para clonar y gestionar ramas |
+| API | Java 25, Spring Boot 4.2 (Web MVC, Data JPA, Validation, Security, OAuth2 Resource Server para JWT), Lombok |
+| Base de datos | H2 en memoria (`dev`), PostgreSQL 17 (`prod`) |
+| Web | Angular 22 (componentes standalone), TypeScript 6, Bootstrap 5.3, ng-bootstrap 21 |
+| Gráficos | Chart.js 4.6 con ng2-charts 11 |
+| Pruebas | JUnit y MockMvc (API), Vitest (web) |
 
----
+## 3. Requisitos previos
 
-## 2. Estructura del repositorio
+| Herramienta | Versión / notas |
+| --- | --- |
+| JDK | **25**, con `JAVA_HOME` apuntando a él |
+| Maven | No hace falta: se usa el wrapper (`mvnw` / `mvnw.cmd`) |
+| Node.js | 22 o superior |
+| npm | 11 (`packageManager` de `web/package.json`) |
+| Docker | Solo para probar `prod` en local |
 
-```text
-Proyecto-Oposiciones/
-├── api/                          # Backend REST en Spring Boot
-│   ├── src/main/java/.../
-│   │   ├── common/error/         # Excepciones de dominio y GlobalExceptionHandler (ProblemDetail RFC 7807)
-│   │   ├── config/               # Configuraciones generales de Spring
-│   │   ├── etiqueta/             # Gestión de etiquetas de tests
-│   │   ├── health/               # Endpoint de comprobación de estado
-│   │   ├── pregunta/             # Dominio, DTOs, repositorio, servicio y controlador CRUD de preguntas/respuestas
-│   │   ├── realizacion/          # Registro y corrección de realizaciones de tests
-│   │   ├── security/             # Configuración de Spring Security y JWT
-│   │   ├── test/                 # Gestión de tests y relación TestPregunta
-│   │   └── usuario/              # Entidad Usuario, roles y repositorio
-│   ├── src/main/resources/       # application*.properties / yml y datos iniciales
-│   ├── src/test/java/.../        # Tests de integración (MockMvc)
-│   └── pom.xml                   # Dependencias Maven del backend
-├── web/                          # Frontend en Angular 22 (componentes standalone)
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── core/             # Servicios singleton, guards, interceptores y modelos
-│   │   │   ├── shared/           # Componentes, pipes y utilidades reutilizables
-│   │   │   ├── components/       # Componentes de layout/navegación (p. ej. menú por rol)
-│   │   │   ├── pages/            # Vistas principales (login, registro, etiquetas, preguntas, etc.)
-│   │   │   ├── app.config.ts     # Proveedores e interceptores globales
-│   │   │   └── app.routes.ts     # Definición de rutas y guards
-│   │   └── environments/         # environment.ts (dev) y environment.prod.ts (prod)
-│   ├── angular.json              # Configuración de build y fileReplacements
-│   └── package.json              # Dependencias y scripts npm
-└── README.md
-```
+## 4. Arranque en desarrollo (`dev`)
 
----
+API (perfil `dev` por defecto, sin configurar nada). En Windows:
 
-## 3. Arranque en desarrollo (`dev`)
-
-### 3.1. Backend (`/api`)
-
-Desde la raíz del repositorio:
-
-```bash
+```powershell
 cd api
+.\mvnw.cmd spring-boot:run
 ```
 
-- **Linux / macOS:**
-  ```bash
-  ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
-  ```
-- **Windows (PowerShell / CMD):**
-  ```powershell
-  .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev
-  ```
+En Linux o macOS: `./mvnw spring-boot:run`.
 
-La API quedará disponible por defecto en `http://localhost:8080`.
-
-### 3.2. Frontend (`/web`)
-
-En otra terminal, desde la raíz del repositorio:
+Web, en otra terminal:
 
 ```bash
 cd web
-npm install
+npm ci      # solo la primera vez o si cambia package-lock.json
 npm start
 ```
 
-El servidor de desarrollo de Angular (`ng serve`) arrancará en `http://localhost:4200` usando la configuración de `src/environments/environment.ts`.
+| Servicio | URL |
+| --- | --- |
+| Web | http://localhost:4200 |
+| API | http://localhost:8080/api |
+| Consola H2 | http://localhost:8080/h2-console (JDBC `jdbc:h2:mem:oposiciones`, usuario `sa`, sin contraseña) |
 
----
+### Datos de prueba
 
-## 4. Arranque y compilación en producción (`prod`)
+Solo en `dev`. Se recrean en cada arranque.
 
-### 4.1. Backend (`/api`)
+| Usuario | Contraseña | Rol |
+| --- | --- | --- |
+| `admin` | `Admin1234` | ADMIN |
+| `user` | `User1234` | USER |
+| `maria` | `Maria1234` | USER |
 
-1. Copia `api/.env.example` a `api/.env` y rellena los valores (ver sección 5). `.env` está en `.gitignore`.
-2. Levanta PostgreSQL en local con Docker (el volumen `oposiciones-datos` conserva los datos). El contenedor publica el puerto **5433** (no el 5432) para no chocar con un PostgreSQL ya instalado en el equipo; por eso `DB_URL` apunta a `localhost:5433`:
+Incluyen 10 etiquetas, unas 50 preguntas (varias de respuesta múltiple), 31 tests (25 publicados y 6 borradores) y realizaciones de ejemplo, entre ellas una en curso.
+
+## 5. Producción (`prod`)
+
+1. Copia `api/.env.example` a `api/.env` y rellena los valores. `.env` está en `.gitignore`.
+2. Levanta PostgreSQL con Docker. Publica el puerto **5433** para no chocar con un PostgreSQL ya instalado:
 
 ```bash
 cd api
 docker compose up -d
 ```
 
-3. Carga las variables del `.env` en la terminal y arranca la API con el perfil `prod`.
-
-PowerShell:
+3. Carga las variables y arranca la API. En PowerShell:
 
 ```powershell
 Get-Content .env | Where-Object { $_ -match '^\s*[^#\s].*=' } | ForEach-Object { $k,$v = $_ -split '=',2; Set-Item "env:$k" $v }
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=prod"
 ```
 
-Bash:
+En Bash:
 
 ```bash
 set -a; source .env; set +a
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
 ```
 
-También se puede empaquetar: `./mvnw clean package -DskipTests` y `java -jar target/*.jar --spring.profiles.active=prod`.
+- La base de datos empieza vacía y persiste entre reinicios (`ddl-auto=update`). Para empezar de cero: `docker compose down -v`.
+- Si defines `ADMIN_USERNAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`, la API crea ese administrador cuando todavía no existe ninguno.
 
-**Comportamiento de `prod`:**
-
-- Arranca con la base de datos vacía: no se cargan datos de prueba (solo existen en `dev`). El esquema se crea la primera vez (`ddl-auto=update`).
-- Los datos persisten entre reinicios de la API y del contenedor. Para empezar de cero: `docker compose down -v`.
-- **ADMIN inicial:** si defines `ADMIN_USERNAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`, la API crea ese ADMIN al arrancar, solo si todavía no existe ningún ADMIN (reiniciar no lo recrea ni cambia su contraseña). Sin las tres variables no se crea ninguno; si faltan algunas o no cumplen las reglas del registro, la API no arranca y indica cuál falla.
-- Comprobación rápida: `POST http://localhost:8080/api/auth/login` con el ADMIN inicial devuelve el token. Reinicia la API y repítelo para confirmar que persiste.
-
-### 4.2. Frontend (`/web`)
-
-Al compilar en producción, Angular aplica el `fileReplacements` definido en `angular.json` para sustituir `environment.ts` por `environment.prod.ts`:
+Web:
 
 ```bash
 cd web
@@ -153,99 +123,101 @@ npm ci
 npm run build
 ```
 
-Los archivos estáticos optimizados se generarán en `web/dist/` listos para servirse desde tu servidor web (Nginx, Apache, etc.).
+Los estáticos se generan en `web/dist/`. Antes de desplegar, cambia `apiUrl` en `web/src/environments/environment.prod.ts`: ahora contiene una URL de ejemplo.
 
----
+### Variables de entorno
 
-## 5. Variables de entorno
+Nunca subas contraseñas ni claves reales al repositorio.
 
-> **Importante:** Nunca subas contraseñas ni claves JWT reales al repositorio. En producción, define estas variables en el entorno de ejecución o en un archivo `.env` ignorado por Git.
+| Variable | Obligatoria en `prod` | Descripción |
+| --- | --- | --- |
+| `DB_URL` | Sí | URL JDBC, p. ej. `jdbc:postgresql://localhost:5433/oposiciones` |
+| `DB_USERNAME` | Sí | Usuario de la base de datos |
+| `DB_PASSWORD` | Sí | Contraseña de la base de datos |
+| `JWT_SECRET` | Sí | Clave de firma del JWT (mínimo 32 caracteres) |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | No | Administrador inicial |
+| `APP_CORS_ALLOWED_ORIGINS` | No | Orígenes permitidos (por defecto `http://localhost:4200`) |
 
-| Variable | Entorno | Descripción | Ejemplo |
-| --- | --- | --- | --- |
-| `SPRING_PROFILES_ACTIVE` | `dev` / `prod` | Perfil activo de Spring Boot (por defecto `dev`) | `prod` |
-| `DB_URL` | `prod` | URL JDBC de conexión a la base de datos | `jdbc:postgresql://localhost:5433/oposiciones` |
-| `DB_USERNAME` | `prod` | Usuario de la base de datos | `oposiciones` |
-| `DB_PASSWORD` | `prod` | Contraseña de la base de datos | `********` |
-| `JWT_SECRET` | `prod` | Clave secreta para firmar/validar tokens JWT (mínimo 32 caracteres) | `<clave-larga-aleatoria>` |
-| `ADMIN_USERNAME` | `prod` (opcional) | Usuario del ADMIN inicial | `admin` |
-| `ADMIN_EMAIL` | `prod` (opcional) | Correo del ADMIN inicial | `admin@tu-dominio.com` |
-| `ADMIN_PASSWORD` | `prod` (opcional) | Contraseña del ADMIN inicial (8-72 caracteres, letra y número) | `********` |
-| `APP_CORS_ALLOWED_ORIGINS` | `prod` (opcional) | Orígenes permitidos para el frontend (por defecto `http://localhost:4200`) | `https://tu-dominio.com` |
+## 6. API
 
+Todas las rutas exigen un token `Authorization: Bearer <token>` salvo el registro, el login y la comprobación de estado. Los errores se devuelven como Problem Details.
 
-En el frontend (`/web`), la URL base de la API se configura en:
-- **Desarrollo:** `web/src/environments/environment.ts` (`apiUrl`)
-- **Producción:** `web/src/environments/environment.prod.ts` (`apiUrl`)
+| Ruta | Acceso | Uso |
+| --- | --- | --- |
+| `GET /api/health` | Público | Estado del servicio |
+| `POST /api/auth/register`, `POST /api/auth/login` | Público | Registro y login |
+| `PUT /api/auth/password` | Autenticado | Cambio de contraseña |
+| `/api/etiquetas` | Lectura: autenticado; escritura: ADMIN | CRUD de etiquetas |
+| `/api/preguntas` | ADMIN | CRUD, filtros `texto`, `desde`, `hasta` y orden `numeroTests` |
+| `/api/tests` | Lectura: autenticado; escritura y `/estado`: ADMIN | CRUD con filtros; borrado lógico |
+| `/api/tests/{id}/preguntas` | ADMIN | Composición del test |
+| `POST /api/tests/{id}/realizaciones` | Autenticado | Iniciar o continuar (`PRACTICA` o `SIMULACRO`) |
+| `/api/realizaciones` | Autenticado (solo las propias) | Historial, detalle, `/{id}/en-curso`, `/{id}/comprobar`, `/{id}/finalizar` y repaso |
+| `GET /api/estadisticas` | Autenticado | Resumen, evolución y aciertos por etiqueta y test |
+| `GET /api/estadisticas/por-test` | USER | Datos de cada test para el catálogo |
 
----
+## 7. Estructura del repositorio
 
-## 6. Usuarios de prueba (entorno `dev`)
+```text
+Proyecto-Oposiciones/
+├── api/src/main/java/com/example/proyecto_oposiciones_api/
+│   ├── common/error/   # Excepciones de dominio y manejador ProblemDetail
+│   ├── config/         # Datos de prueba (dev), admin inicial (prod), JWT
+│   ├── security/       # Spring Security y JWT
+│   ├── usuario/        # Autenticación y usuarios
+│   ├── etiqueta/  pregunta/  test/  realizacion/  estadistica/  health/
+├── web/src/app/
+│   ├── core/           # Guards, interceptor y servicios globales
+│   ├── components/     # Menú y formularios reutilizables
+│   ├── pages/          # Vistas
+│   ├── services/       # Llamadas a la API
+│   └── shared/         # Modelos y utilidades
+├── ia/                 # Conversaciones con IA de cada miembro
+├── .claude/skills/run/ # Skill /run para levantar el proyecto
+└── Entidades.md · Intrucciones_equipo.md · Kanban.md · README.md
+```
 
-En el perfil de desarrollo se utilizan los siguientes usuarios de prueba para verificar los distintos roles:
+## 8. Pruebas
 
-| Rol | Usuario (`username`) | Contraseña | Acceso |
-| --- | --- | --- | --- |
-| `ADMIN` | `admin` | *(definida en la carga inicial de `dev`)* | Gestión completa (etiquetas, preguntas, tests, etc.) |
-| `USER` | `user` | *(definida en la carga inicial de `dev`)* | Realización de tests y consulta de resultados |
+```bash
+cd api
+./mvnw test
+```
 
-*(Nota: verifica y actualiza aquí las credenciales exactas creadas en tu clase `DataInitializer` / `data.sql` de `api/src/main/resources/`).*
+```bash
+cd web
+npm test
+```
 
----
+## 9. Solución de problemas
 
-## 7. Ejecutar los tests
+- **Puerto `8080` o `4200` ocupado:** cierra el proceso que lo usa o cambia el puerto (`--server.port=8081`, `ng serve --port 4201`).
+- **Error de CORS:** comprueba que el origen de la web está en `APP_CORS_ALLOWED_ORIGINS`.
+- **`401` o `403`:** inicia sesión con un usuario cuyo rol tenga permiso sobre la ruta.
 
-- **Backend (`/api`):**
-  ```bash
-  cd api
-  ./mvnw test
-  ```
-- **Frontend (`/web`, usando Vitest):**
-  ```bash
-  cd web
-  npm test
-  ```
+## 10. Ideas
 
----
+Resultado del brainstorming de la T-39 (sesión en `ia/ia_fran_borrero/`), a partir de lo que ofrecen apps como OpositaTest, Metodea, OpositApp, Testea, Sólo Test y EUREKA opoTEST.
 
-## 8. Solución de problemas frecuentes
+### 10.1. Ideas ya incorporadas
 
-- **Puerto `8080` o `4200` ocupado:** Cierra el proceso que lo esté utilizando o cambia el puerto (`--server.port=8081` en Spring Boot o `ng serve --port 4201` en Angular).
-- **Error de CORS en el navegador:** Comprueba que el origen del frontend (`http://localhost:4200`) está permitido en la configuración de CORS del backend.
-- **Error `401 Unauthorized` o `403 Forbidden`:** Asegúrate de haber iniciado sesión con un usuario cuyo rol (`ADMIN` / `USER`) tenga permisos sobre la ruta solicitada y de que el token JWT se envía en la cabecera `Authorization: Bearer <token>`.
+- Repasar con todas las preguntas falladas o en blanco (T-64).
+- Simulacro con cronómetro (T-63). La penalización configurable queda pendiente.
 
----
-
-## 9. Ideas
-
-Resultado de la sesión de brainstorming de la T-39 (sesión en `ia/ia_fran_borrero/`). Se partió de las funcionalidades ya implementadas y de lo que ofrecen apps similares de preparación de oposiciones y tests (OpositaTest, Metodea, OpositApp, Testea, Sólo Test, EUREKA opoTEST), según sus fichas en tiendas de apps y comparativas.
-
-### 9.1. Ya implementado
-
-- Registro, login con JWT, cambio de contraseña y menú por rol (ADMIN / USER).
-- Gestión de etiquetas, preguntas (con varias respuestas correctas) y tests, con puntuación por pregunta y filtros.
-- Catálogo de tests, realización con recarga de una realización en curso y resultado detallado.
-- Historial de realizaciones y estadísticas del usuario con gráficos.
-- Extras: barajar preguntas y respuestas al realizar (T-40) y repasar solo las falladas (T-41).
-
-### 9.2. Ideas priorizadas
-
-Prioridad según el valor para el opositor frente al esfuerzo. Entre paréntesis, apps que ya lo ofrecen.
+### 10.2. Ideas pendientes
 
 | # | Idea | Prioridad | Justificación |
 | --- | --- | --- | --- |
-| 1 | Test personalizado: elegir etiquetas, número de preguntas, tiempo y penalización por fallo (OpositaTest, Testea, Sólo Test) | Alta | Es lo más repetido en las apps; reutiliza etiquetas y realizaciones. |
-| 2 | Test con todas mis preguntas falladas o en blanco, de todos los tests (OpositaTest) | Alta | Hoy el repaso es por resultado; unificarlo cubre el hueco principal de estudio. |
-| 3 | Simulacro con cronómetro y penalización configurable (Testea) | Alta | Reproduce las condiciones reales del examen y hace realista la nota. |
-| 4 | Explicación o justificación en cada respuesta (OpositaTest) | Media | Convierte cada fallo en aprendizaje; solo añade un campo de texto a la respuesta. |
-| 5 | Seguimiento de preguntas falladas de forma repetida | Media | Señala los puntos débiles reales; los datos ya están en las realizaciones. |
-| 6 | Progreso por temas, agrupando estadísticas por etiqueta (OpositApp) | Media | Indica qué repasar; las estadísticas actuales son solo por test. |
-| 7 | Racha diaria y objetivo semanal de tests (OpositApp, gamificación) | Media | Fomenta la constancia, que es lo que más pesa en una preparación larga. |
-| 8 | Marcar preguntas para revisar antes de entregar | Media | Permite dejar dudas y volver a ellas, como en el examen real. |
-| 9 | Exámenes oficiales anteriores como tests etiquetados (OpositaTest, EUREKA opoTEST) | Media | Es cargar contenido con una etiqueta, sin programar; aporta mucho valor. |
-| 10 | Importar preguntas desde CSV o Excel | Baja | Ahorra mucho tiempo al administrador al cargar bancos grandes. |
-| 11 | Repaso espaciado y flashcards (Metodea, OpositApp, Anki) | Baja | Mejora la retención, pero exige un algoritmo y un modelo de datos nuevo. |
-| 12 | Planificador de estudio por ciclos (Opotracker, OpoTime) | Baja | Útil, pero es otro producto dentro de la aplicación. |
-| 13 | Retos y ranking entre opositores (OpositaTest) | Baja | Motiva, pero exige decisiones de privacidad y de anonimato. |
-| 14 | Modo sin conexión (Metodea) | Baja | Costoso en una aplicación web con API; mucho esfuerzo para el valor que aporta aquí. |
-| 15 | Tutor con IA (Metodea) | Baja | El más caro y no es necesario para el alcance actual. |
+| 1 | Test personalizado: elegir etiquetas, número de preguntas, tiempo y penalización | Alta | Es lo más repetido en las apps; reutiliza etiquetas y realizaciones. |
+| 2 | Penalización configurable en el simulacro | Alta | Hace realista la nota. |
+| 3 | Explicación en cada respuesta | Media | Convierte cada fallo en aprendizaje. |
+| 4 | Seguimiento de preguntas falladas repetidamente | Media | Señala los puntos débiles reales. |
+| 5 | Racha diaria y objetivo semanal | Media | Fomenta la constancia. |
+| 6 | Marcar preguntas para revisar antes de entregar | Media | Permite volver a las dudas, como en el examen. |
+| 7 | Exámenes oficiales anteriores como tests etiquetados | Media | Es cargar contenido, sin programar. |
+| 8 | Importar preguntas desde CSV o Excel | Baja | Ahorra tiempo al cargar bancos grandes. |
+| 9 | Repaso espaciado y flashcards | Baja | Exige un algoritmo y un modelo nuevo. |
+| 10 | Planificador de estudio | Baja | Es otro producto dentro de la aplicación. |
+| 11 | Retos y ranking | Baja | Exige decisiones de privacidad. |
+| 12 | Modo sin conexión | Baja | Mucho esfuerzo para su valor aquí. |
+| 13 | Tutor con IA | Baja | Caro y fuera del alcance actual. |

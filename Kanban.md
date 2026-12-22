@@ -2,7 +2,7 @@
 
 > **Entrega:** commit con tag `v1.0` en `main` **antes de las 11:00 del 23-12-2026**. Objetivo interno: tag creado a las 10:00.
 > **Equipo:** Juan (Team Leader) · Fran · Chema · Marta
-> **Repositorio:** monorepo con `/api` (Spring Boot) y `/web` (Angular). Detalles en `INSTRUCCIONES_EQUIPO.md` y `ENTIDADES.md`.
+> **Repositorio:** monorepo con `/api` (Spring Boot) y `/web` (Angular). Detalles en `Intrucciones_equipo.md` y `Entidades.md`.
 
 ## 1. Reglas del tablero
 
@@ -15,7 +15,7 @@
 
 - Una tarjeta = una issue de GitHub (título `[T-xx] ...`) = una rama `feature/T-xx-...` = una PR.
 - Si una columna está llena, no se empuja una tarjeta nueva: primero se desbloquea lo que hay (revisar antes que empezar).
-- Para saber cuándo se mueve cada tarjeta, ver `INSTRUCCIONES_EQUIPO.md`, sección 5.
+- Para saber cuándo se mueve cada tarjeta, ver `Intrucciones_equipo.md`, sección 5.
 - **Prioridad:** `Alta` (bloquea o es requisito mínimo del PDF), `Media`, `Baja` (extras opcionales).
 - **Etiquetas:** `api`, `web`, `db`, `devops`, `qa`, `docs`, `diseño`, `ia`.
 - Las estimaciones son en horas netas, orientativas.
@@ -32,7 +32,30 @@
 
 ## 3. Tablero
 
+Estado a 22-12-2026, según las issues y las PR fusionadas en `develop`. Las casillas de los criterios de cada tarjeta no se han revisado una a una.
+
 ### Por hacer
+
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-38 | Congelación, verificación final y tag `v1.0`                | Fran     | Alta      | `devops` `qa`       | 1,5 h | H4   |
+
+### En progreso
+
+Sus issues siguen abiertas.
+
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-34 | Exportar sesiones de IA a `/ia/juan/`                       | Juan     | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-35 | Exportar sesiones de IA a `/ia/fran/`                       | Fran     | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-36 | Exportar sesiones de IA a `/ia/chema/`                      | Chema    | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-37 | Exportar sesiones de IA a `/ia/marta/`                      | Marta    | Alta      | `ia` `docs`         | 0,5 h | H4   |
+
+### En revisión
+
+Sin tarjetas.
+
+### Terminado
 
 | ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
 | ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
@@ -60,49 +83,26 @@
 | T-22 | Web: gestión de preguntas                                   | Chema    | Alta      | `web`               | 6 h   | H2   |
 | T-23 | Entidades RealizacionTest y RespuestaRealizacion            | Marta    | Alta      | `api` `db`          | 3 h   | H1   |
 | T-24 | API: iniciar una realización                                | Marta    | Alta      | `api`               | 4 h   | H2   |
+| T-25 | API: enviar respuestas y calcular resultado                 | Fran     | Alta      | `api`               | 5 h   | H2   |
 | T-26 | Web: catálogo de tests y pantalla de realización            | Marta    | Alta      | `web`               | 6 h   | H2   |
+| T-27 | Resultado e historial de realizaciones (API + Web)          | Fran     | Alta      | `api` `web`         | 5 h   | H3   |
+| T-28 | API de estadísticas del usuario                             | Juan     | Alta      | `api`               | 3,5 h | H3   |
 | T-29 | Web: estadísticas con librería de gráficos                  | Marta    | Alta      | `web`               | 5 h   | H3   |
 | T-30 | Datos de prueba para el perfil dev                          | Juan     | Media     | `db` `api`          | 3 h   | H2   |
 | T-31 | Verificación del perfil prod con PostgreSQL y admin inicial | Fran     | Alta      | `devops` `db`       | 3 h   | H3   |
 | T-32 | Tests de integración API (auth, roles, cálculo)             | Juan     | Media     | `qa` `api`          | 4 h   | H3   |
 | T-33 | README de arranque y entornos                               | Chema    | Media     | `docs`              | 2,5 h | H3   |
-| T-34 | Exportar sesiones de IA a `/ia/juan/`                       | Juan     | Alta      | `ia` `docs`         | 0,5 h | H4   |
-| T-35 | Exportar sesiones de IA a `/ia/fran/`                       | Fran     | Alta      | `ia` `docs`         | 0,5 h | H4   |
-| T-36 | Exportar sesiones de IA a `/ia/chema/`                      | Chema    | Alta      | `ia` `docs`         | 0,5 h | H4   |
-| T-37 | Exportar sesiones de IA a `/ia/marta/`                      | Marta    | Alta      | `ia` `docs`         | 0,5 h | H4   |
-| T-38 | Congelación, verificación final y tag `v1.0`                | Fran     | Alta      | `devops` `qa`       | 1,5 h | H4   |
 | T-39 | Brainstorming de funcionalidades extra                      | Fran     | Baja      | `docs`              | 1 h   | H3   |
 | T-40 | Extra: barajar preguntas y respuestas al realizar           | Fran     | Baja      | `api` `web`         | 3 h   | H3   |
 | T-41 | Extra: repetir solo las preguntas falladas                  | Marta    | Baja      | `api` `web`         | 4 h   | H3   |
-| T-42 | ~~Extra: CI con GitHub Actions (build y tests)~~ **(descartada)** | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
 | T-43 | API: endpoint para iniciar una realización (pendiente de T-24) | Marta    | Alta      | `api`               | 4 h   | H3   |
+| T-43b | Web: página de inicio pública y flujo entre vistas          | Fran     | Media     | `web`               | 2 h   | H3   |
 | T-44 | Web: quitar el mock de inicio de realización                | Chema    | Alta      | `web`               | 1,5 h | H3   |
 | T-45 | API: permitir varias respuestas correctas en una pregunta   | Chema    | Alta      | `api`               | 1 h   | H3   |
 | T-46 | QA: arreglar tests de PreguntaIntegracionTest y cubrir RN-05 | Fran     | Alta      | `qa` `api`          | 1,5 h | H3   |
 | T-47 | Web: recarga de una realización en curso                    | Marta    | Media     | `web` `api`         | 2 h   | H3   |
 | T-48 | Web: revisar el menú (estadísticas, iconos y duplicados)    | Chema    | Baja      | `web` `diseño`      | 1,5 h | H3   |
 | T-49 | Limpieza de avisos de build y de la API                     | Fran     | Baja      | `api` `web`         | 1,5 h | H3   |
-
-### En progreso
-
-| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
-| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-63 | Extra: modo simulacro con cronómetro o modo práctica        | Chema    | Media     | `api` `web`         | 6 h   | H3   |
-| T-64 | Extra: test con todas mis preguntas falladas o en blanco    | Marta    | Media     | `api` `web`         | 5 h   | H3   |
-
-### En revisión
-
-| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
-| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-28 | API de estadísticas del usuario                             | Juan     | Alta      | `api`               | 3,5 h | H3   |
-
-### Terminado
-
-| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
-| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-25 | API: enviar respuestas y calcular resultado                 | Fran     | Alta      | `api`               | 5 h   | H2   |
-| T-27 | Resultado e historial de realizaciones (API + Web)          | Fran     | Alta      | `api` `web`         | 5 h   | H3   |
-| T-43b | Web: página de inicio pública y flujo entre vistas          | Fran     | Media     | `web`               | 2 h   | H3   |
 | T-50 | Web: mostrar aciertos y fallos al entregar un test          | Fran     | Alta      | `web`               | 2 h   | H3   |
 | T-51 | Web: el historial no se actualiza al finalizar un test      | Fran     | Alta      | `web`               | 1,5 h | H3   |
 | T-52 | Web: «Tests realizados» del inicio no se actualiza ni distingue finalizados | Fran     | Alta      | `web`               | 1,5 h | H3   |
@@ -116,9 +116,21 @@
 | T-60 | Web: que solo haga scroll el contenedor de contenido (aside y footer fijos) | Marta    | Media     | `web` `diseño`      | —     | H3   |
 | T-61 | Web: estadísticas del historial en cada test del catálogo   | Chema    | Media     | `api` `web`         | —     | H3   |
 | T-62 | Extra: desmarcar la respuesta seleccionada de una pregunta  | Fran     | Media     | `web`               | 2 h   | H3   |
+| T-63 | Extra: modo simulacro con cronómetro o modo práctica        | Chema    | Media     | `api` `web`         | 6 h   | H3   |
+| T-64 | Extra: test con todas mis preguntas falladas o en blanco    | Marta    | Media     | `api` `web`         | 5 h   | H3   |
+| T-65 | Web: filtrar preguntas del administrador por enunciado, fechas y tests asociados | Fran     | Media     | `api` `web`         | —     | H3   |
+| T-66 | Web: quitar la sección Historial del administrador | Fran     | Media     | `web`               | —     | H3   |
+| T-67 | API: una ordenación (sort) inválida devuelve 400 y no 500 | Fran     | Media     | `api`               | —     | H3   |
+| T-68 | Web: búsqueda dinámica | Marta    | Media     | `web`               | —     | H3   |
+
+### Descartada
+
+| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
+| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
+| T-42 | ~~Extra: CI con GitHub Actions (build y tests)~~ **(descartada)** | Fran     | Baja      | `devops` `qa`       | 2,5 h | H3   |
 
 
-### Carga por persona
+### Carga por persona (reparto planificado)
 
 | Miembro | Núcleo (T-01…T-38) | Extras Baja | Foco vertical                           |
 | ------- | ------------------ | ----------- | --------------------------------------- |
@@ -143,7 +155,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 - [ ] Los 4 miembros tienen acceso con permisos de escritura.
 - [ ] Existen `/api`, `/web` e `/ia/juan|fran|chema|marta` (con `.gitkeep`).
-- [ ] `KANBAN.md`, `ENTIDADES.md` e `INSTRUCCIONES_EQUIPO.md` están en la raíz.
+- [ ] `Kanban.md`, `Entidades.md` e `Intrucciones_equipo.md` están en la raíz.
 - [ ] `.gitignore` excluye `target/`, `node_modules/`, `.env` y ficheros de IDE.
 
 #### T-02 · Protección de ramas, plantillas y GitHub Project
@@ -154,7 +166,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 - [ ] Un push directo a `develop` o `main` es rechazado.
 - [ ] Una PR no se puede fusionar con menos de 2 aprobaciones.
-- [ ] Hay plantilla de PR (checklist de `INSTRUCCIONES_EQUIPO.md`) y de issue (descripción + criterios).
+- [ ] Hay plantilla de PR (checklist de `Intrucciones_equipo.md`) y de issue (descripción + criterios).
 - [ ] El Project tiene las columnas `Por hacer`, `En progreso`, `En revisión`, `Terminado` y los límites WIP anotados.
 - [ ] Las 42 tarjetas están creadas como issues y asignadas.
 
@@ -166,7 +178,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 - [ ] `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` arranca con H2 en memoria.
 - [ ] El perfil `prod` lee URL, usuario, contraseña y secreto JWT de variables de entorno (nada sensible en el repo).
-- [ ] Estructura de paquetes por funcionalidad acordada en `INSTRUCCIONES_EQUIPO.md`.
+- [ ] Estructura de paquetes por funcionalidad acordada en `Intrucciones_equipo.md`.
 - [ ] Un endpoint de salud responde 200 en ambos perfiles.
 
 #### T-04 · Esqueleto Angular con environments dev/prod
@@ -222,10 +234,10 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 #### T-09 · Entidad Usuario y enum Rol
 
 **Asignado:** Juan · **Prioridad:** Alta · **Etiquetas:** `api` `db` · **Est.:** 2,5 h · **Depende de:** T-03
-**Descripción:** Implementar `Usuario` y `Rol` (`USER`, `ADMIN`) según `ENTIDADES.md`, con su repositorio y restricciones de unicidad.
+**Descripción:** Implementar `Usuario` y `Rol` (`USER`, `ADMIN`) según `Entidades.md`, con su repositorio y restricciones de unicidad.
 **Criterios de aceptación:**
 
-- [ ] La tabla se genera con las restricciones de `ENTIDADES.md` (unicidad de `username` y `email`).
+- [ ] La tabla se genera con las restricciones de `Entidades.md` (unicidad de `username` y `email`).
 - [ ] La contraseña se guarda siempre como hash BCrypt.
 - [ ] Ninguna entidad `Usuario` sale por la API (solo DTO).
 
@@ -292,9 +304,9 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Descripción:** Implementar `Etiqueta`, `Test` y `TestPregunta` con la relación N:M `Test`–`Etiqueta`, siempre en modo `LAZY`.
 **Criterios de aceptación:**
 
-- [ ] Mapeo y restricciones iguales a `ENTIDADES.md`.
+- [ ] Mapeo y restricciones iguales a `Entidades.md`.
 - [ ] Todas las asociaciones en `LAZY`.
-- [ ] `ENTIDADES.md` actualizado en la misma PR si algo cambia.
+- [ ] `Entidades.md` actualizado en la misma PR si algo cambia.
 
 #### T-16 · CRUD de etiquetas (API + Web)
 
@@ -377,7 +389,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Descripción:** Implementar `RealizacionTest`, `RespuestaRealizacion` y la tabla de selección `respuesta_seleccionada`, con el enum `EstadoRealizacion`.
 **Criterios de aceptación:**
 
-- [ ] Mapeo y restricciones iguales a `ENTIDADES.md` (incluida la unicidad `realizacion`+`pregunta`).
+- [ ] Mapeo y restricciones iguales a `Entidades.md` (incluida la unicidad `realizacion`+`pregunta`).
 - [ ] Asociaciones en `LAZY`.
 
 #### T-24 · API: iniciar una realización
@@ -396,7 +408,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Descripción:** `PUT /api/realizaciones/{id}/finalizar` recibe las respuestas seleccionadas, calcula la puntuación por pregunta y total, fija `FINALIZADA` y devuelve el resultado.
 **Criterios de aceptación:**
 
-- [x] Regla de corrección de `ENTIDADES.md` (RN-09) implementada y probada con casos de respuesta única y múltiple.
+- [x] Regla de corrección de `Entidades.md` (RN-09) implementada y probada con casos de respuesta única y múltiple.
 - [x] Las preguntas sin responder puntúan 0 y se registran igualmente.
 - [x] Solo el dueño de la realización puede finalizarla; una `FINALIZADA` no se puede reenviar (409).
 - [x] Las puntuaciones obtenidas quedan guardadas.
@@ -501,7 +513,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Criterios de aceptación:**
 
 - [ ] `main` arranca limpio en `dev` y `prod`; el front compila en producción.
-- [ ] Checklist de la sección 7 de `INSTRUCCIONES_EQUIPO.md` completada.
+- [ ] Checklist de la sección 7 de `Intrucciones_equipo.md` completada.
 - [ ] Tag `v1.0` creado y subido al remoto **antes de las 11:00 del 23-12-2026**.
 
 ### EPIC 9 — Extras opcionales (solo si el núcleo va en plazo)
@@ -766,11 +778,35 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 
 ---
 
+### EPIC 11 — Mejoras finales (21-12-2026)
+
+#### T-65 · Web: filtrar preguntas del administrador
+
+**Asignado:** Fran · **Etiquetas:** `api` `web` · **Issue:** #151
+**Descripción:** Buscar preguntas por enunciado y fechas y ordenarlas por número de tests asociados.
+
+#### T-66 · Web: quitar la sección Historial del administrador
+
+**Asignado:** Fran · **Etiquetas:** `web` · **Issue:** #152
+**Descripción:** El administrador no realiza tests: se quita «Historial» de su menú y las rutas quedan para `USER`.
+
+#### T-67 · API: ordenación inválida
+
+**Asignado:** Fran · **Etiquetas:** `api` · **Issue:** #155
+**Descripción:** Un `sort` por una propiedad inexistente devuelve 400 con Problem Details en lugar de 500.
+
+#### T-68 · Web: búsqueda dinámica
+
+**Asignado:** Marta · **Etiquetas:** `web` · **Issue:** #125
+**Descripción:** Búsqueda que filtra mientras se escribe, sin necesidad de pulsar un botón.
+
+---
+
 ## 5. Cobertura de requisitos del PDF
 
 | Requisito del PDF                                             | Tarjetas                                             |
 | ------------------------------------------------------------- | ---------------------------------------------------- |
-| API REST con DTO (nunca entidades)                            | Todas las `api` (regla en `INSTRUCCIONES_EQUIPO.md`) |
+| API REST con DTO (nunca entidades)                            | Todas las `api` (regla en `Intrucciones_equipo.md`) |
 | Seguridad JWT, roles USER y ADMIN                             | T-09, T-11                                           |
 | Registro, login y cambio de contraseña                        | T-10, T-11, T-13                                     |
 | Bean Validation                                               | Todas las `api`                                      |
