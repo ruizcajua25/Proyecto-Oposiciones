@@ -1,0 +1,51 @@
+.inicio { display: flex; flex-direction: column; gap: 22px; padding: 32px 36px; color: var(--aula-marca); }
+.inicio h1, .inicio h2, .inicio h3, .inicio p { margin: 0; }
+
+.inicio-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; background: #521c0d; border-radius: 18px; padding: 34px 36px; }
+.inicio-intro { flex: 1 1 360px; display: flex; flex-direction: column; gap: 13px; }
+.inicio-sobretitulo { color: var(--aula-naranja); font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; text-transform: uppercase; }
+.inicio-lema { color: #fff; font-size: 53px; font-weight: 600; line-height: 59px; }
+.inicio-lema--admin { font-size: 42px; line-height: 48px; }
+.inicio-texto { color: #f4e7e1; font-size: 16px; line-height: 22px; }
+
+.inicio-ficha { flex: 0 0 258px; background: #6b2a17; border: 1px solid #d5451b; border-radius: 13px; padding: 17px 22px; color: #f4e7e1; }
+.inicio-ficha-titulo { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 1.25px; }
+.inicio-estrella { color: var(--aula-naranja); }
+.inicio-ficha-numero { color: var(--aula-naranja); font-size: 82px; line-height: 94px; }
+.inicio-ficha-nota { margin-top: 9px !important; padding-top: 9px; border-top: 1px solid #d5451b; font-size: 12px; line-height: 17px; }
+.inicio-ficha--admin { background: #662b18; border-color: #864a32; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+.inicio-indicadores { display: flex; gap: 14px; flex-wrap: wrap; }
+.inicio-indicador { flex: 1 1 180px; background: var(--aula-superficie); border: 1px solid #e4c9bb; border-radius: 12px; padding: 14px 17px; display: flex; flex-direction: column; gap: 4px; }
+.inicio-indicador p { color: #71483c; font-size: 12px; font-weight: 700; letter-spacing: 1.08px; }
+.inicio-indicador strong { font-size: 32px; font-weight: 600; line-height: 36px; }
+.inicio-indicador span { color: #71483c; font-size: 14px; }
+
+.inicio-encabezado { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.inicio-encabezado h2 { font-size: 32px; font-weight: 600; line-height: 37px; }
+.inicio-encabezado p { color: #71483c; font-size: 14px; line-height: 20px; }
+.inicio-contador { background: #fff; border-radius: 100px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+
+.inicio-catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.inicio-tarjeta { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 230px; background: #fff; border: 1px solid #dac1b5; border-radius: 14px; padding: 19px; }
+.inicio-tarjeta-clasificacion { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inicio-tarjeta-num { background: #fff0e3; border-radius: 8px; padding: 6px 9px; font-size: 16px; font-weight: 700; line-height: 22px; }
+.inicio-tarjeta-etiqueta { font-size: 11px; font-weight: 700; letter-spacing: 1.25px; text-transform: uppercase; }
+.inicio-tarjeta h3 { font-size: 20px; font-weight: 600; line-height: 28px; margin-bottom: 5px; }
+.inicio-tarjeta p { color: #71483c; font-size: 14px; line-height: 20px; }
+.inicio-tarjeta-acceso hr { margin: 0 0 11px; border: 0; border-top: 1px solid #dac1b5; opacity: 1; }
+.inicio-tarjeta-acceso > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inicio-tarjeta-acceso span { color: #71483c; font-size: 11px; font-weight: 600; }
+/* El botón nunca se parte en dos líneas y el texto del modo cede el espacio: así la caja no cambia al alternar Práctica / Simulacro. */
+.inicio-tarjeta-acceso .inicio-empezar { flex-shrink: 0; white-space: nowrap; }
+.inicio-tarjeta-acceso .inicio-modo-texto { min-width: 0; }
+
+.inicio-nota { margin-top: 18px !important; color: #71483c; font-size: 13px; font-weight: 600; }
+.inicio-nota span { font-size: 20px; margin-right: 8px; color: var(--aula-marca); }
+.inicio-vacio { color: #71483c; }
+
+@media (max-width: 767.98px) {
+  .inicio { padding: 20px 16px; }
+  .inicio-lema { font-size: 36px; line-height: 42px; }
+  .inicio-ficha { flex-basis: 100%; }
+}

@@ -1,0 +1,266 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">{{ esAdmin() ? 'Administración / Contenidos' : 'Mi espacio / Práctica' }}</p>
+        <h1>{{ esAdmin() ? 'Gestionar tests' : 'Tests' }}</h1>
+        @if (esAdmin()) {
+          <p>Crea, edita o elimina los tests de Aula Opositora.</p>
+        }
+      </div>
+      @if (esAdmin()) {
+        <div class="d-flex gap-2">
+          <a class="btn btn-aula-claro" routerLink="/etiquetas"><span class="icono icono-etiqueta" aria-hidden="true"></span>Etiquetas</a>
+          <a class="btn btn-aula" routerLink="/tests/nuevo">+ Crear test</a>
+        </div>
+      }
+    </header>
+
+    @if (exito(); as mensaje) {
+      <div class="alert alert-success" role="status">{{ mensaje }}</div>
+    }
+    @if (errorAccion(); as mensaje) {
+      <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+    }
+
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+      <div>
+        <h2 class="h4 mb-0">Todos los tests</h2>
+        @if (estado(); as e) {
+          <p class="mb-0 small">
+            {{ e.total }} tests · {{ e.publicados }} publicados · {{ e.borradores }} borradores
+          </p>
+        }
+      </div>
+
+      <form
+        [formGroup]="filtros"
+        (ngSubmit)="buscar()"
+        class="d-flex flex-wrap gap-2"
+        role="search"
+        aria-label="Filtrar tests"
+      >
+        <div>
+          <label for="filtro-nombre" class="visually-hidden">Buscar por título</label>
+          <input
+            id="filtro-nombre"
+            type="search"
+            class="form-control"
+            placeholder="Buscar por título"
+            formControlName="nombre"
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label for="filtro-etiqueta" class="visually-hidden">Etiqueta</label>
+          <select
+            id="filtro-etiqueta"
+            class="form-select"
+            formControlName="etiquetaId"
+            (change)="buscar()"
+          >
+            <option [ngValue]="null">Todas las etiquetas</option>
+            @for (etiqueta of etiquetas(); track etiqueta.id) {
+              <option [ngValue]="etiqueta.id">{{ etiqueta.nombre }}</option>
+            }
+          </select>
+        </div>
+        @if (esAdmin()) {
+          <div>
+            <label for="filtro-estado" class="visually-hidden">Estado</label>
+            <select
+              id="filtro-estado"
+              class="form-select"
+              formControlName="estado"
+              (change)="buscar()"
+            >
+              <option value="todos">Todos los estados</option>
+              <option value="activos">Publicados</option>
+              <option value="inactivos">Borradores</option>
+            </select>
+          </div>
+        }
+        <button type="submit" class="btn btn-aula"><span class="icono icono-buscar" aria-hidden="true"></span>Buscar</button>
+        <button type="button" class="btn btn-aula-claro" (click)="limpiarFiltros()"><span class="icono icono-cerrar" aria-hidden="true"></span>Limpiar</button>
+      </form>
+    </div>
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando tests…
+      </div>
+    } @else if (errorCarga(); as mensaje) {
+      <div
+        class="alert alert-danger d-flex justify-content-between align-items-center"
+        role="alert"
+      >
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
+        </button>
+      </div>
+    } @else if (vacio()) {
+      <p>No hay tests que coincidan con los filtros.</p>
+    } @else {
+      <div class="aula-superficie overflow-hidden">
+        <div class="table-responsive">
+          <table class="aula-tabla">
+            <caption class="visually-hidden">
+              Listado de tests
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Test</th>
+                <th scope="col">Etiquetas</th>
+                @if (esAdmin()) {
+                  <th scope="col">Estado</th>
+                }
+                <th scope="col">Editado</th>
+                @if (esAdmin()) {
+                  <th scope="col">Acciones</th>
+                } @else {
+                  <th scope="col">Acción</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (test of tests(); track test.id; let i = $index) {
+                <tr>
+                  <td>
+                    <span class="aula-num" aria-hidden="true">{{ numero(i) }}</span>
+                    <span class="fw-semibold">{{ test.nombre }}</span>
+                    @if (test.descripcion) {
+                      <div class="aula-descripcion small">{{ test.descripcion }}</div>
+                    }
+                  </td>
+                  <td>
+                    @if (test.etiquetas.length > 0) {
+                      <ul class="list-inline mb-0" aria-label="Etiquetas">
+                        @for (etiqueta of test.etiquetas; track etiqueta.id) {
+                          <li class="list-inline-item">{{ etiqueta.nombre }}</li>
+                        }
+                      </ul>
+                    } @else {
+                      <span class="visually-hidden">Sin etiquetas</span>
+                      <span aria-hidden="true">—</span>
+                    }
+                  </td>
+                  @if (esAdmin()) {
+                    <td>
+                      <span
+                        class="aula-estado"
+                        [class.aula-estado-publicado]="test.activo"
+                        [class.aula-estado-borrador]="!test.activo"
+                      >
+                        {{ test.activo ? 'Publicado' : 'Borrador' }}
+                      </span>
+                    </td>
+                  }
+                  <td>{{ test.fechaEdicion | date: 'd MMM' }}</td>
+                  @if (!esAdmin()) {
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-aula"
+                        [disabled]="iniciandoId() !== null"
+                        [attr.aria-label]="'Empezar ' + test.nombre"
+                        (click)="iniciar(test)"
+                      >
+                        @if (iniciandoId() === test.id) {
+                          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                        }
+                        Empezar →
+                      </button>
+                    </td>
+                  }
+                  @if (esAdmin()) {
+                    <td>
+                      <span class="d-flex gap-2">
+                        <a
+                          class="btn btn-sm btn-aula-claro"
+                          [routerLink]="['/tests', test.id, 'editar']"
+                          [attr.aria-label]="'Editar ' + test.nombre"
+                        >
+                          <span class="icono icono-lapiz" aria-hidden="true"></span>Editar
+                        </a>
+                        <a
+                          class="btn btn-sm btn-aula-claro"
+                          [routerLink]="['/admin/tests', test.id, 'preguntas']"
+                          [attr.aria-label]="'Preguntas de ' + test.nombre"
+                        >
+                          <span class="icono icono-lista" aria-hidden="true"></span>Preguntas
+                        </a>
+                        @if (test.activo) {
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-aula-eliminar"
+                            [attr.aria-label]="'Eliminar ' + test.nombre"
+                            [disabled]="borrandoId() === test.id"
+                            (click)="pedirConfirmacion(test)"
+                          >
+                            <span class="icono icono-papelera" aria-hidden="true"></span>Eliminar
+                          </button>
+                        }
+                      </span>
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <nav
+          aria-label="Paginación de tests"
+          class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 border-top"
+        >
+          <span class="small" aria-live="polite">
+            Mostrando {{ desde() }}–{{ hasta() }} de {{ totalElementos() }} tests
+          </span>
+          <span class="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="!hayAnterior()"
+              (click)="irA(pagina() - 1)"
+            >
+              ← Anterior
+            </button>
+            <span class="px-2 fw-semibold">{{ pagina() + 1 }} / {{ totalPaginas() }}</span>
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="!haySiguiente()"
+              (click)="irA(pagina() + 1)"
+            >
+              Siguiente →
+            </button>
+          </span>
+        </nav>
+      </div>
+    }
+  </div>
+</main>
+
+<ng-template #eliminar let-modal>
+  <div class="modal-body p-4">
+    <p class="aula-eyebrow-peligro">Eliminación de test</p>
+    <h2 id="eliminar-titulo" class="h4">¿Eliminar este test?</h2>
+    <p>
+      El test dejará de estar disponible para los usuarios y pasará a borrador. Podrás volver a
+      publicarlo editándolo.
+    </p>
+    @if (testAEliminar(); as test) {
+      <div class="aula-aviso-peligro mb-3">
+        <div class="fw-semibold">{{ test.nombre }}</div>
+      </div>
+    }
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()"><span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar</button>
+      <button type="button" class="btn btn-aula-peligro" (click)="modal.close()">
+        <span class="icono icono-papelera" aria-hidden="true"></span>Eliminar test
+      </button>
+    </div>
+  </div>
+</ng-template>

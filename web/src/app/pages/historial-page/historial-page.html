@@ -1,0 +1,115 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">Mi actividad</p>
+        <h1>Historial de realizaciones</h1>
+        <p>Consulta tus intentos anteriores y revisa tus aciertos.</p>
+      </div>
+      <a class="btn btn-aula" routerLink="/repaso"><span class="icono icono-repetir" aria-hidden="true"></span>Repasar falladas y en blanco</a>
+    </header>
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando historial…
+      </div>
+    } @else if (error(); as mensaje) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
+        </button>
+      </div>
+    } @else if (vacio()) {
+      <p>Todavía no has realizado ningún test.</p>
+      <a class="btn btn-aula" routerLink="/tests"><span class="icono icono-libro" aria-hidden="true"></span>Ver tests</a>
+    } @else {
+      <div class="aula-superficie overflow-hidden">
+        <div class="table-responsive">
+          <table class="aula-tabla">
+            <caption class="visually-hidden">
+              Historial de realizaciones
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Test</th>
+                <th scope="col">Modo</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Tiempo</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Puntuación</th>
+                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of realizaciones(); track r.id) {
+                <tr>
+                  <td class="fw-semibold">{{ r.testNombre }}</td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.text-bg-warning]="r.modo === 'SIMULACRO'"
+                      [class.text-bg-secondary]="r.modo !== 'SIMULACRO'"
+                    >
+                      <span class="icono" [class.icono-reloj]="r.modo === 'SIMULACRO'" [class.icono-libro]="!(r.modo === 'SIMULACRO')" aria-hidden="true"></span>{{ r.modo === 'SIMULACRO' ? 'Simulacro' : 'Práctica' }}
+                    </span>
+                  </td>
+                  <td>{{ r.fechaInicio | date: 'd MMM y, HH:mm' }}</td>
+                  <td>{{ formatearTiempo(r.tiempoUtilizadoSegundos) }}</td>
+                  <td>{{ r.estado === 'FINALIZADA' ? 'Finalizada' : 'En curso' }}</td>
+                  <td>
+                    @if (r.puntuacionObtenida !== null && r.puntuacionMaxima !== null) {
+                      {{ r.puntuacionObtenida | number: '1.0-2' }} /
+                      {{ r.puntuacionMaxima | number: '1.0-2' }}
+                    } @else {
+                      <span class="visually-hidden">Sin puntuación</span>
+                      <span aria-hidden="true">—</span>
+                    }
+                  </td>
+                  <td>
+                    @if (r.estado === 'FINALIZADA') {
+                      <a
+                        class="btn btn-sm btn-aula-claro"
+                        [routerLink]="['/historial', r.id]"
+                        [attr.aria-label]="'Ver resultado de ' + r.testNombre"
+                      >
+                        <span class="icono icono-ojo" aria-hidden="true"></span>Ver resultado
+                      </a>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <nav
+          aria-label="Paginación del historial"
+          class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 border-top"
+        >
+          <span class="small" aria-live="polite">{{ totalElementos() }} realizaciones</span>
+          <span class="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="!hayAnterior()"
+              (click)="cargar(pagina() - 1)"
+            >
+              ← Anterior
+            </button>
+            <span class="px-2 fw-semibold">{{ pagina() + 1 }} / {{ totalPaginas() }}</span>
+            <button
+              type="button"
+              class="btn btn-sm btn-aula-claro"
+              [disabled]="!haySiguiente()"
+              (click)="cargar(pagina() + 1)"
+            >
+              Siguiente →
+            </button>
+          </span>
+        </nav>
+      </div>
+    }
+  </div>
+</main>

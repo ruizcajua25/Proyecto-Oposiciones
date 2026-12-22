@@ -1,0 +1,170 @@
+<main class="inicio">
+  @if (esAdmin()) {
+    <section class="inicio-hero" aria-labelledby="titulo-inicio">
+      <div class="inicio-intro">
+        <p class="inicio-sobretitulo">ADMINISTRACIÓN &nbsp;/&nbsp; VISTA GENERAL</p>
+        <h1 id="titulo-inicio" class="inicio-lema inicio-lema--admin">Panel de administración</h1>
+        <p class="inicio-texto">Gestiona los tests y las etiquetas desde un solo lugar.</p>
+      </div>
+      <div class="inicio-ficha inicio-ficha--admin">
+        <p class="inicio-ficha-titulo">ACCESO RÁPIDO</p>
+        <a class="btn btn-aula" routerLink="/tests/nuevo">Crear test +</a>
+      </div>
+    </section>
+
+    <section class="inicio-indicadores" aria-label="Indicadores de gestión">
+      <div class="inicio-indicador">
+        <p><span class="icono icono-correcto" aria-hidden="true"></span>TESTS PUBLICADOS</p>
+        <strong>{{ estado() ? pad(estado()!.publicados) : '–' }}</strong>
+        <span>Disponibles para practicar</span>
+      </div>
+      <div class="inicio-indicador">
+        <p><span class="icono icono-lapiz" aria-hidden="true"></span>BORRADORES</p>
+        <strong>{{ estado() ? pad(estado()!.borradores) : '–' }}</strong>
+        <span>Pendientes de publicar</span>
+      </div>
+      <div class="inicio-indicador">
+        <p><span class="icono icono-lista" aria-hidden="true"></span>TESTS EN TOTAL</p>
+        <strong>{{ estado() ? pad(estado()!.total) : '–' }}</strong>
+        <span>Publicados y borradores</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-recientes">
+      <div class="inicio-encabezado">
+        <div>
+          <h2 id="titulo-recientes">Tests recientes</h2>
+          <p>Consulta el estado de los tests o abre el listado para gestionarlos.</p>
+        </div>
+        <a class="btn btn-aula-claro" routerLink="/tests">Gestionar tests →</a>
+      </div>
+
+      @if (error()) {
+        <div class="alert alert-danger" role="alert">No se han podido cargar los tests.</div>
+      } @else {
+        <div class="aula-superficie overflow-hidden">
+          <table class="aula-tabla">
+            <thead>
+              <tr>
+                <th scope="col">Test</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Editado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (test of catalogo(); track test.id; let i = $index) {
+                <tr>
+                  <td>
+                    <span class="aula-num">{{ pad(i + 1) }}</span><strong>{{ test.nombre }}</strong>
+                  </td>
+                  <td>{{ test.etiquetas[0]?.nombre ?? '—' }}</td>
+                  <td>
+                    <span
+                      class="aula-estado"
+                      [class.aula-estado-publicado]="test.activo"
+                      [class.aula-estado-borrador]="!test.activo"
+                    >
+                      {{ test.activo ? 'Publicado' : 'Borrador' }}
+                    </span>
+                  </td>
+                  <td>{{ test.fechaEdicion | date: 'd MMM' }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4">{{ cargando() ? 'Cargando…' : 'Todavía no hay tests.' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  } @else {
+    <section class="inicio-hero" aria-labelledby="titulo-inicio">
+      <div class="inicio-intro">
+        <p class="inicio-sobretitulo">CUADERNO DE PRÁCTICA &nbsp;/&nbsp; JUNTA DE ANDALUCÍA</p>
+        <h1 id="titulo-inicio" class="inicio-lema">Practica hoy.<br />Progresa a tu ritmo.</h1>
+        <p class="inicio-texto">
+          Responde preguntas tipo test, revisa tus errores y vuelve a intentarlo tantas veces como
+          quieras.
+        </p>
+      </div>
+      <div class="inicio-ficha">
+        <p class="inicio-ficha-titulo">
+          <span>Tests realizados</span><span class="inicio-estrella" aria-hidden="true">✦</span>
+        </p>
+        <p class="inicio-ficha-numero">{{ realizadosTexto() }}</p>
+        <p class="inicio-ficha-nota">El primer intento es solo el comienzo.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-catalogo">
+      <div class="inicio-encabezado">
+        <div>
+          <h2 id="titulo-catalogo">Elige un test</h2>
+          <p>Empieza por el tema que quieras repasar.</p>
+        </div>
+        <span class="inicio-contador">{{ totalTests() }} tests disponibles</span>
+      </div>
+      @if (errorIniciar()) {
+        <div class="alert alert-danger" role="alert">{{ errorIniciar() }}</div>
+      }
+      @if (error()) {
+        <div class="alert alert-danger" role="alert">No se han podido cargar los tests.</div>
+      } @else if (!cargando() && catalogo().length === 0) {
+        <p class="inicio-vacio">Todavía no hay tests publicados.</p>
+      } @else {
+        <div class="inicio-catalogo">
+          @for (test of catalogo(); track test.id; let i = $index) {
+            <article class="inicio-tarjeta">
+              <div class="inicio-tarjeta-clasificacion">
+                <span class="inicio-tarjeta-num">{{ pad(i + 1) }}</span>
+                <span class="inicio-tarjeta-etiqueta">{{ test.etiquetas[0]?.nombre ?? '' }}</span>
+              </div>
+              <div>
+                <h3>{{ test.nombre }}</h3>
+                <p>{{ test.descripcion }}</p>
+              </div>
+              <div class="inicio-tarjeta-acceso">
+                <hr />
+                <div class="btn-group btn-group-sm w-100 mb-2" role="group" [attr.aria-label]="'Modo para ' + test.nombre">
+                  <button
+                    type="button"
+                    class="btn"
+                    [class.btn-aula]="modoDe(test.id) === 'PRACTICA'"
+                    [class.btn-aula-claro]="modoDe(test.id) !== 'PRACTICA'"
+                    (click)="cambiarModo(test.id, 'PRACTICA')"
+                  >
+                    <span class="icono icono-libro" aria-hidden="true"></span>Práctica
+                  </button>
+                  <button
+                    type="button"
+                    class="btn"
+                    [class.btn-aula]="modoDe(test.id) === 'SIMULACRO'"
+                    [class.btn-aula-claro]="modoDe(test.id) !== 'SIMULACRO'"
+                    (click)="cambiarModo(test.id, 'SIMULACRO')"
+                  >
+                    <span class="icono icono-reloj" aria-hidden="true"></span>Simulacro
+                  </button>
+                </div>
+                <div>
+                  <span class="inicio-modo-texto">{{ modoDe(test.id) === 'SIMULACRO' ? 'Simulacro con tiempo' : 'Test de práctica' }}</span>
+                  <button
+                    type="button"
+                    class="btn btn-aula inicio-empezar"
+                    [disabled]="iniciando() !== null"
+                    (click)="empezar(test)"
+                  >
+                    {{ iniciando() === test.id ? 'Iniciando…' : 'Empezar →' }}
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+      <p class="inicio-nota"><span aria-hidden="true">↻</span> Puedes volver a hacer cualquier test cuando quieras.</p>
+    </section>
+  }
+</main>

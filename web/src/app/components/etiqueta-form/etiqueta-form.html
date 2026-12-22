@@ -1,0 +1,50 @@
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate class="card card-body mb-4">
+  <h2 class="h5 mb-3">{{ etiqueta() ? 'Editar etiqueta' : 'Nueva etiqueta' }}</h2>
+
+  <div class="mb-3">
+    <label for="nombre-etiqueta" class="form-label">Nombre</label>
+    <input
+      id="nombre-etiqueta"
+      type="text"
+      class="form-control"
+      formControlName="nombre"
+      autocomplete="off"
+      [class.is-invalid]="nombre.invalid && nombre.touched"
+      [attr.aria-invalid]="nombre.invalid && nombre.touched"
+      aria-describedby="nombre-etiqueta-error"
+    />
+    <div id="nombre-etiqueta-error" class="invalid-feedback" role="alert">
+      @if (nombre.touched && nombre.errors; as errores) {
+        @if (errores['duplicado']) {
+          {{ errores['duplicado'] }}
+        } @else if (errores['servidor']) {
+          {{ errores['servidor'] }}
+        } @else if (errores['required']) {
+          El nombre es obligatorio.
+        } @else if (errores['minlength']) {
+          El nombre debe tener al menos 2 caracteres.
+        } @else if (errores['maxlength']) {
+          El nombre no puede superar los {{ nombreMax }} caracteres.
+        }
+      }
+    </div>
+  </div>
+
+  @if (errorGeneral(); as mensaje) {
+    <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+  }
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+      @if (guardando()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        Guardando…
+      } @else {
+        <span class="icono icono-guardar" aria-hidden="true"></span>Guardar
+      }
+    </button>
+    <button type="button" class="btn btn-outline-secondary" (click)="cancelada.emit()">
+      <span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar
+    </button>
+  </div>
+</form>

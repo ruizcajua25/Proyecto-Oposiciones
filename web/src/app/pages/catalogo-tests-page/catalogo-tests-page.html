@@ -1,0 +1,184 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    @if (avisoNavegacion(); as aviso) {
+      <div class="alert alert-info" role="status">{{ aviso }}</div>
+    }
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+      <div>
+        <h1 class="h2 mb-0">Elige un test</h1>
+        <p class="mb-0">Empieza por el tema que quieras repasar.</p>
+      </div>
+      <form
+        [formGroup]="filtros"
+        (ngSubmit)="buscar()"
+        class="d-flex gap-2"
+        role="search"
+        aria-label="Buscar tests"
+      >
+        <label for="filtro-nombre" class="visually-hidden">Buscar por título</label>
+        <input
+          id="filtro-nombre"
+          type="search"
+          class="form-control"
+          placeholder="Buscar por título"
+          formControlName="nombre"
+          autocomplete="off"
+        />
+        @if (textoBusqueda()) {
+          <button type="button" class="btn btn-aula-claro" (click)="limpiarBusqueda()">
+            <span class="icono icono-cerrar" aria-hidden="true"></span>Limpiar
+          </button>
+        }
+        <button type="submit" class="btn btn-aula"><span class="icono icono-buscar" aria-hidden="true"></span>Buscar</button>
+      </form>
+    </div>
+
+    @if (etiquetas().length > 0) {
+      <form [formGroup]="filtros" role="group" aria-label="Filtrar por etiqueta" class="d-flex flex-wrap gap-2 mb-4">
+        <input
+          id="etiqueta-todas"
+          type="radio"
+          class="btn-check"
+          formControlName="etiquetaId"
+          [value]="null"
+          (change)="buscar()"
+        />
+        <label class="btn btn-sm btn-aula-claro" for="etiqueta-todas">Todas</label>
+        @for (etiqueta of etiquetas(); track etiqueta.id) {
+          <input
+            [id]="'etiqueta-' + etiqueta.id"
+            type="radio"
+            class="btn-check"
+            formControlName="etiquetaId"
+            [value]="etiqueta.id"
+            (change)="buscar()"
+          />
+          <label class="btn btn-sm btn-aula-claro" [for]="'etiqueta-' + etiqueta.id">
+            {{ etiqueta.nombre }}
+          </label>
+        }
+      </form>
+    }
+
+    @if (errorAccion(); as mensaje) {
+      <div class="alert alert-danger" role="alert">{{ mensaje }}</div>
+    }
+
+    @if (cargando()) {
+      <div class="d-flex align-items-center gap-2" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Cargando tests…
+      </div>
+    } @else if (errorCarga(); as mensaje) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>{{ mensaje }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()"><span class="icono icono-repetir" aria-hidden="true"></span>Reintentar</button>
+      </div>
+    } @else if (vacio()) {
+      <p>No hay tests que coincidan con la búsqueda.</p>
+    } @else {
+      <ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 list-unstyled mb-4">
+        @for (test of tests(); track test.id; let i = $index) {
+          <li class="col">
+            <article class="aula-superficie rounded-4 p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <span class="numero" aria-hidden="true">{{ numero(i) }}</span>
+                @if (test.etiquetas.length > 0) {
+                  <ul class="list-inline mb-0 text-end eyebrow" aria-label="Etiquetas">
+                    @for (etiqueta of test.etiquetas; track etiqueta.id) {
+                      <li class="list-inline-item me-0 ms-2">{{ etiqueta.nombre }}</li>
+                    }
+                  </ul>
+                }
+              </div>
+              <h3 class="h4">{{ test.nombre }}</h3>
+              <p class="flex-grow-1">{{ test.descripcion }}</p>
+              @if (estadisticas()[test.id]; as est) {
+                <div class="rounded-3 p-2 mb-3 small" style="background: var(--aula-crema);">
+                  <div class="d-flex justify-content-between mb-1">
+                    <span><strong>{{ est.intentos }}</strong> {{ est.intentos === 1 ? 'intento' : 'intentos' }}</span>
+                    <span>Media: <strong>{{ est.notaMedia ?? '—' }}</strong></span>
+                    @if (est.porcentajeAciertos !== null) {
+                      <span>Aciertos: <strong>{{ est.porcentajeAciertos }}%</strong></span>
+                    }
+                  </div>
+                  <div class="d-flex justify-content-between flex-wrap gap-1 text-muted">
+                    <span>Mejor: <strong>{{ est.mejorNota ?? '—' }}</strong></span>
+                    <span>
+                      Última: <strong>{{ est.ultimaNota ?? '—' }}</strong>
+                      @if (est.ultimaFecha) {
+                        ({{ est.ultimaFecha | date: 'd MMM' }})
+                      }
+                    </span>
+                    <span>Tiempo medio: <strong>{{ formatearTiempo(est.tiempoMedioSegundos) }}</strong></span>
+                    @if (est.tendencia !== null) {
+                      <span [class.text-success]="est.tendencia > 0" [class.text-danger]="est.tendencia < 0">
+                        {{ est.tendencia > 0 ? '▲ +' + est.tendencia : est.tendencia < 0 ? '▼ ' + est.tendencia : '= 0' }}
+                      </span>
+                    }
+                  </div>
+                </div>
+              } @else {
+                <p class="small text-muted fst-italic mb-3">Aún no lo has realizado</p>
+              }
+              <div class="border-top pt-3">
+                @if (!test.realizacionEnCursoId) {
+                  <div class="btn-group btn-group-sm w-100 mb-2" role="group" [attr.aria-label]="'Modo para ' + test.nombre">
+                    <button
+                      type="button"
+                      class="btn"
+                      [class.btn-aula]="modoDe(test.id) === 'PRACTICA'"
+                      [class.btn-aula-claro]="modoDe(test.id) !== 'PRACTICA'"
+                      (click)="cambiarModo(test.id, 'PRACTICA')"
+                    >
+                      <span class="icono icono-libro" aria-hidden="true"></span>Práctica
+                    </button>
+                    <button
+                      type="button"
+                      class="btn"
+                      [class.btn-aula]="modoDe(test.id) === 'SIMULACRO'"
+                      [class.btn-aula-claro]="modoDe(test.id) !== 'SIMULACRO'"
+                      (click)="cambiarModo(test.id, 'SIMULACRO')"
+                    >
+                      <span class="icono icono-reloj" aria-hidden="true"></span>Simulacro
+                    </button>
+                  </div>
+                }
+                <div class="d-flex justify-content-between align-items-center">
+                  <small>Actualizado {{ test.fechaEdicion | date: 'd MMM' }}</small>
+                  <button
+                    type="button"
+                    class="btn btn-aula"
+                    [disabled]="iniciandoId() !== null"
+                    [attr.aria-label]="(test.realizacionEnCursoId ? 'Continuar ' : 'Empezar ') + test.nombre"
+                    (click)="iniciar(test)"
+                  >
+                    @if (iniciandoId() === test.id) {
+                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    }
+                    {{ test.realizacionEnCursoId ? 'Continuar' : 'Empezar' }} →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+
+      <nav aria-label="Paginación del catálogo" class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="small" aria-live="polite">{{ totalElementos() }} tests</span>
+        <span class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-aula-claro" [disabled]="!hayAnterior()" (click)="cargar(pagina() - 1)">
+            ← Anterior
+          </button>
+          <span class="px-2 fw-semibold">{{ pagina() + 1 }} / {{ totalPaginas() }}</span>
+          <button type="button" class="btn btn-sm btn-aula-claro" [disabled]="!haySiguiente()" (click)="cargar(pagina() + 1)">
+            Siguiente →
+          </button>
+        </span>
+      </nav>
+    }
+
+    <p class="mt-4 mb-0">↻ Puedes volver a hacer cualquier test cuando quieras.</p>
+  </div>
+</main>

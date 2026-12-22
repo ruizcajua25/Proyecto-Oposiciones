@@ -1,0 +1,113 @@
+/* Figma «00a · Inicio pública». */
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--aula-superficie);
+  color: var(--aula-marca);
+}
+:where(.landing) :is(h1, h2, h3, p, blockquote) { margin: 0; }
+:where(.landing) :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+
+/* Ancho de 1120 px centrado: deja 100 px a cada lado en 1320 px. */
+.landing-contenedor { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
+
+/* Cabecera y pie: solo cambian dentro de la landing. */
+.landing .sitio-barra { min-height: 75px; padding-block: 0; }
+.landing .sitio-monograma { width: 38px; height: 38px; }
+.landing .sitio-identidad { gap: 12px; }
+.landing .sitio-nombre { font-size: 21px; line-height: 26px; color: var(--aula-marca); }
+.landing .sitio-contexto { gap: 26px; }
+.landing-enlaces { display: flex; gap: 22px; flex-wrap: wrap; }
+.landing-enlaces a { color: var(--aula-marca); font-size: 15px; font-weight: 600; line-height: 22px; text-decoration: none; }
+.landing-enlaces a:hover { text-decoration: underline; }
+.landing .sitio-pie > div { min-height: 63px; padding-block: 0; font-size: 14px; line-height: 22px; }
+
+/* Botones en píldora. */
+.landing-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.landing-boton { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 0 22px; border: 1px solid transparent; border-radius: 25px; color: var(--aula-marca); font-size: 16px; font-weight: 600; line-height: 22px; text-decoration: none; }
+.landing-boton .icono { margin-right: -4px; }
+.landing-boton--principal { background: var(--aula-naranja); }
+.landing-boton--principal:hover { background: #f08a30; color: var(--aula-marca); }
+.landing-boton--borde { background: var(--aula-superficie); border-color: #dac1b5; }
+.landing-boton--borde:hover { background: var(--aula-crema); color: var(--aula-marca); }
+.landing-acceso { min-height: 42px; padding: 0 22px; font-weight: 700; }
+.landing a:focus-visible { outline: 2px solid var(--aula-marca); outline-offset: 2px; }
+
+.landing-etiqueta { color: #6b2a17; font-size: 13px; font-weight: 700; line-height: 18px; letter-spacing: 1px; }
+
+/* Presentación + «Cómo lo hacemos». */
+.landing-hero { background: var(--aula-fondo); padding-block: 48px 52px; }
+.landing-hero-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 509px); gap: 40px; align-items: center; }
+.landing-intro { display: flex; flex-direction: column; }
+.landing-lema { margin-top: 22px; font-size: 61px; font-weight: 600; line-height: 64px; letter-spacing: -1.3px; }
+.landing-texto { margin-top: 25px; max-width: 480px; color: #71483c; font-size: 21px; line-height: 29px; }
+.landing-intro .landing-acciones { margin-top: 30px; }
+.landing-preparacion { display: flex; align-items: center; gap: 14px; max-width: 478px; margin-top: 57px; padding-top: 18px; border-top: 1px solid #dac1b5; }
+.landing-infinito { position: relative; width: 56px; color: #6b2a17; font-size: 39px; line-height: 42px; text-align: center; }
+.landing-infinito span { position: absolute; top: -6px; right: 2px; font-size: 12px; font-weight: 700; line-height: 16px; }
+.landing-preparacion p { color: #71483c; font-size: 16px; line-height: 22px; }
+.landing-preparacion strong { display: block; margin-bottom: 5px; color: #521c0d; }
+
+.landing-metodo { background: var(--aula-superficie); border: 1px solid #dac1b5; border-radius: 20px; padding: 24px 29px 30px; }
+.landing-metodo h2 { max-width: 420px; margin-top: 8px; padding-bottom: 18px; font-size: 30px; font-weight: 600; line-height: 34px; letter-spacing: -0.45px; }
+.landing-paso { display: grid; grid-template-columns: 37px 1fr; gap: 15px; padding: 12px 0 14px; border-top: 1px solid #dac1b5; }
+.landing-paso-num { display: flex; align-items: center; justify-content: center; width: 37px; height: 37px; margin-top: 3px; border-radius: 50%; background: #fff0e3; color: #6b2a17; font-size: 15px; font-weight: 700; }
+.landing-paso h3 { font-size: 21px; font-weight: 600; line-height: 27px; }
+.landing-paso p { max-width: 370px; margin-top: 3px; color: #71483c; font-size: 16px; line-height: 21px; }
+
+/* Qué solucionamos. */
+.landing-problemas { padding-block: 58px 35px; }
+.landing-problemas-rejilla { display: grid; grid-template-columns: minmax(0, 375px) minmax(0, 678px); justify-content: space-between; gap: 40px; }
+.landing-titulo-grande { margin-top: 12px; font-size: 41px; font-weight: 600; line-height: 43px; letter-spacing: -0.6px; }
+.landing-intro-seccion { max-width: 349px; margin-top: 21px; color: #71483c; font-size: 18px; line-height: 26px; }
+.landing-lista-problemas li { display: grid; grid-template-columns: 40px 1fr; gap: 15px; padding: 16px 0 6px 4px; border-top: 1px solid #dac1b5; min-height: 106px; }
+.landing-problema-num { padding-top: 4px; color: #6b2a17; font-size: 16px; font-weight: 700; line-height: 22px; }
+.landing-lista-problemas h3 { font-size: 23px; font-weight: 600; line-height: 29px; }
+.landing-lista-problemas p { margin-top: 7px; color: #71483c; font-size: 17px; line-height: 24px; }
+
+/* Factor humano. */
+.landing-humano { background: var(--aula-crema); padding-block: 30px 28px; }
+.landing-titulo-medio { margin-top: 7px; font-size: 36px; font-weight: 600; line-height: 44px; letter-spacing: -0.5px; }
+.landing-humano-intro { margin-top: 8px; max-width: 848px; color: #71483c; font-size: 17px; line-height: 24px; }
+.landing-equipo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; padding-bottom: 22px; border-bottom: 1px solid #dac1b5; }
+.landing-persona { display: grid; grid-template-columns: 42px minmax(0, 300px); gap: 14px; }
+.landing-avatar { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-top: 5px; border-radius: 50%; background: var(--aula-fondo); color: #521c0d; font-size: 17px; font-weight: 700; }
+.landing-persona h3 { font-size: 22px; font-weight: 600; line-height: 27px; }
+.landing-rol { margin-top: 4px; color: #6b2a17; font-size: 14px; font-weight: 700; line-height: 20px; }
+.landing-rol + p { margin-top: 7px; color: #71483c; font-size: 16px; line-height: 22px; }
+.landing-cita { padding-top: 20px; }
+.landing-cita p { font-size: 19px; font-weight: 600; line-height: 26px; }
+.landing-cita cite { display: block; margin-top: 8px; color: #71483c; font-size: 15px; font-style: normal; font-weight: 600; line-height: 21px; }
+
+/* Cifras. */
+.landing-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; }
+.landing-cifra { display: flex; flex-direction: column; gap: 4px; padding: 0 24px 15px 26px; border-left: 1px solid #dac1b5; }
+.landing-cifra:first-child { padding-left: 0; border-left: 0; }
+.landing-cifra strong { font-size: 25px; font-weight: 600; line-height: 31px; }
+.landing-cifra span { color: #71483c; font-size: 15px; line-height: 21px; }
+
+/* Llamada final. */
+.landing-final { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-block: 37px 33px; padding: 39px 49px 39px 34px; border-radius: 18px; background: var(--aula-fondo); }
+.landing-final h2 { font-size: 33px; font-weight: 600; line-height: 41px; }
+.landing-final p { margin-top: 12px; padding-left: 2px; color: #71483c; font-size: 18px; line-height: 24px; }
+.landing-final .landing-boton--borde { min-width: 185px; }
+
+
+@media (max-width: 991.98px) {
+  .landing-hero-rejilla,
+  .landing-problemas-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .landing-equipo { grid-template-columns: minmax(0, 1fr); }
+  .landing-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+  .landing-cifra:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+
+@media (max-width: 767.98px) {
+  .landing-enlaces { display: none; }
+  .landing-lema { font-size: 42px; line-height: 46px; letter-spacing: -0.8px; }
+  .landing-texto { font-size: 18px; line-height: 26px; }
+  .landing-titulo-grande { font-size: 32px; line-height: 36px; }
+  .landing-titulo-medio { font-size: 30px; line-height: 36px; }
+  .landing-metodo { padding: 22px 20px 24px; }
+  .landing-final { padding: 28px 22px; }
+}

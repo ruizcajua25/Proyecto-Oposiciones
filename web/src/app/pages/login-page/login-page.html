@@ -1,0 +1,113 @@
+<div class="acceso">
+  <header class="sitio-cabecera">
+    <div class="sitio-barra">
+      <a class="sitio-identidad" routerLink="/">
+        <span class="sitio-monograma" aria-hidden="true"></span>
+        <span class="sitio-nombre">Aula Opositora</span>
+      </a>
+      <div class="sitio-contexto">
+        <span>Preparación para la Junta de Andalucía</span>
+        <span class="sitio-pildora">PRÁCTICA</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="acceso-area">
+    <section class="acceso-presentacion" aria-labelledby="bienvenida">
+      <div>
+        <p class="acceso-sobretitulo acceso-sobretitulo--naranja">
+          CUADERNO DE PRÁCTICA &nbsp;/&nbsp; JUNTA DE ANDALUCÍA
+        </p>
+        <h2 id="bienvenida" class="acceso-lema">Vuelve a practicar<br />a tu ritmo.</h2>
+        <p class="acceso-texto">
+          Haz un test, revisa tus respuestas y vuelve a intentarlo tantas veces como quieras.
+        </p>
+      </div>
+      <div class="acceso-pasos">
+        <ol>
+          <li><span>01</span>Elige un test</li>
+          <li><span>02</span>Responde</li>
+          <li><span>03</span>Revisa</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="acceso-formulario" aria-labelledby="titulo-login">
+      <div>
+        <p class="acceso-sobretitulo">ACCESO A TU CUENTA</p>
+        <h1 id="titulo-login" class="acceso-titulo">Iniciar sesión</h1>
+        <p class="acceso-subtitulo">Entra para continuar con tu preparación.</p>
+      </div>
+
+      @if (registrado) {
+        <div class="alert alert-success mb-0" role="status">
+          Cuenta creada correctamente. Ya puedes iniciar sesión.
+        </div>
+      }
+      @if (errorServidor(); as mensaje) {
+        <div class="alert alert-danger mb-0" role="alert">{{ mensaje }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <div class="acceso-campo">
+          <label for="username"><span class="icono icono-correo" aria-hidden="true"></span>Correo electrónico</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            placeholder="nombre@ejemplo.com"
+            [class.is-invalid]="invalido('username')"
+            [attr.aria-invalid]="invalido('username')"
+            aria-describedby="username-error"
+          />
+          @if (invalido('username')) {
+            <p id="username-error" class="acceso-error">Introduce tu correo electrónico.</p>
+          }
+        </div>
+
+        <div class="acceso-campo">
+          <label for="password"><span class="icono icono-candado" aria-hidden="true"></span>Contraseña</label>
+          <div class="acceso-password" [class.is-invalid]="invalido('password')">
+            <input
+              id="password"
+              [type]="verPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="Introduce tu contraseña"
+              [attr.aria-invalid]="invalido('password')"
+              aria-describedby="password-error"
+            />
+            <button
+              type="button"
+              (click)="verPassword.set(!verPassword())"
+              [attr.aria-pressed]="verPassword()"
+            >
+              <span class="icono" [class.icono-ojo]="!verPassword()" [class.icono-ojo-cerrado]="verPassword()" aria-hidden="true"></span>{{ verPassword() ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+          @if (invalido('password')) {
+            <p id="password-error" class="acceso-error">Introduce tu contraseña.</p>
+          }
+        </div>
+
+        <button type="submit" class="acceso-enviar" [disabled]="enviando()">
+          {{ enviando() ? 'Entrando…' : 'Iniciar sesión' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="acceso-registro">
+        <hr />
+        <p>¿Aún no tienes cuenta? <a routerLink="/registro">Crear una cuenta</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie">
+    <div>
+      <span class="sitio-pie-marca">Aula Opositora &nbsp;/&nbsp; Preparación de oposiciones</span>
+      <span>Recurso de práctica no oficial</span>
+    </div>
+  </footer>
+</div>

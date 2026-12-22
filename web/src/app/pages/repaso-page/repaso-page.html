@@ -1,0 +1,101 @@
+<main class="aula-pagina">
+  <div class="container py-4">
+    <header class="aula-cabecera mb-4">
+      <div>
+        <p class="aula-migas">Mi actividad / Repaso</p>
+        <h1>{{ id() === undefined ? 'Repasar falladas y en blanco' : 'Repasar preguntas falladas' }}</h1>
+        @if (repaso(); as r) { <p class="mb-0">{{ r.testNombre ?? 'Todos tus tests publicados' }}</p> }
+      </div>
+      <span class="badge text-bg-info"><span class="icono icono-repetir" aria-hidden="true"></span>Modo repaso</span>
+    </header>
+
+    <div class="alert alert-info" role="status">
+      Este intento es únicamente de práctica y <strong>no afecta a tus estadísticas ni al historial</strong>.
+    </div>
+
+    @if (cargando()) {
+      <p role="status">Cargando preguntas falladas…</p>
+    } @else if (error(); as mensaje) {
+      <div class="alert alert-danger" role="alert">
+        {{ mensaje }}
+        <div class="d-flex gap-2 mt-2">
+          @if (id() !== undefined) {
+            <a class="btn btn-sm btn-aula-claro" [routerLink]="['/historial', id()]"><span class="icono icono-volver" aria-hidden="true"></span>Volver al resultado original</a>
+          } @else {
+            <a class="btn btn-sm btn-aula-claro" routerLink="/historial"><span class="icono icono-volver" aria-hidden="true"></span>Volver al historial</a>
+          }
+          <a class="btn btn-sm btn-aula-claro" routerLink="/catalogo"><span class="icono icono-volver" aria-hidden="true"></span>Volver al catálogo</a>
+        </div>
+      </div>
+    }
+
+    @if (repaso(); as r) {
+      @if (resultado(); as resultado) {
+        <section class="aula-superficie rounded-4 p-4 mb-3" aria-live="polite">
+          <h2 class="h3">Resultado del repaso</h2>
+          <p class="h4">{{ resultado.aciertos }} aciertos · {{ resultado.fallos }} fallos</p>
+          @for (p of resultado.preguntas; track p.preguntaId; let i = $index) {
+            <article class="border-top py-3">
+              <h3 class="h5">{{ i + 1 }}. {{ p.enunciado }}</h3>
+              <p [class.text-success]="p.correcta" [class.text-danger]="!p.correcta" class="fw-semibold">
+                <span class="icono" [class.icono-correcto]="p.correcta" [class.icono-fallo]="!p.correcta" aria-hidden="true"></span>{{ p.correcta ? 'Acierto' : 'Fallo' }}
+              </p>
+              <ul class="list-unstyled mb-0">
+                @for (o of p.opciones; track o.id) {
+                  <li [class.text-success]="o.correcta" [class.text-danger]="o.seleccionada && !o.correcta">
+                    {{ o.seleccionada ? '☑' : '☐' }} {{ o.texto }}
+                    @if (o.correcta) { — correcta }
+                    @if (o.seleccionada) { <span class="small">(tu respuesta)</span> }
+                  </li>
+                }
+              </ul>
+            </article>
+          }
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            @if (id() !== undefined) {
+              <a class="btn btn-aula" [routerLink]="['/historial', id()]"><span class="icono icono-volver" aria-hidden="true"></span>Volver al resultado original</a>
+            } @else {
+              <a class="btn btn-aula" routerLink="/historial"><span class="icono icono-volver" aria-hidden="true"></span>Volver al historial</a>
+            }
+            <a class="btn btn-aula-claro" routerLink="/catalogo"><span class="icono icono-volver" aria-hidden="true"></span>Volver al catálogo</a>
+          </div>
+        </section>
+      } @else if (r.preguntas.length) {
+        <p class="small text-body-secondary">{{ r.preguntas.length }} preguntas para repasar.</p>
+        <div class="d-grid gap-3">
+          @for (p of r.preguntas; track p.id; let i = $index) {
+            <section class="aula-superficie rounded-4 p-4">
+              <h2 class="h5">{{ i + 1 }}. {{ p.enunciado }}</h2>
+              <p class="small text-body-secondary">
+                {{ p.multiple ? 'Selecciona todas las respuestas correctas.' : 'Selecciona una respuesta.' }}
+              </p>
+              <div class="d-grid gap-2">
+                @for (o of p.respuestas; track o.id) {
+                  <label class="opcion">
+                    <input
+                      [type]="p.multiple ? 'checkbox' : 'radio'"
+                      [name]="'pregunta-' + p.id"
+                      [checked]="seleccionada(p.id, o.id)"
+                      (change)="alternar(p, o.id)"
+                    />
+                    <span>{{ o.texto }}</span>
+                  </label>
+                }
+              </div>
+            </section>
+          }
+        </div>
+        @if (error(); as mensaje) { <div class="alert alert-danger mt-3">{{ mensaje }}</div> }
+        <button class="btn btn-aula mt-3" type="button" [disabled]="enviando()" (click)="corregir()">
+          <span class="icono icono-check" aria-hidden="true"></span>{{ enviando() ? 'Corrigiendo…' : 'Finalizar repaso' }}
+        </button>
+      } @else if (id() === undefined) {
+        <section class="aula-superficie rounded-4 p-4 text-center">
+          <h2 class="h4">No tienes preguntas pendientes de repaso</h2>
+          <p>No hay preguntas falladas ni en blanco en tus tests publicados.</p>
+          <a class="btn btn-aula" routerLink="/catalogo"><span class="icono icono-libro" aria-hidden="true"></span>Ir al catálogo</a>
+        </section>
+      }
+    }
+  </div>
+</main>

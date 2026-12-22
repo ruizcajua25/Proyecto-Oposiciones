@@ -1,0 +1,53 @@
+@if (auth.autenticado()) {
+  <nav class="menu" aria-label="Navegación principal">
+    <div class="menu-principal">
+      <button
+        type="button"
+        class="menu-contraer"
+        [attr.aria-expanded]="!contraido()"
+        [attr.aria-label]="contraido() ? 'Expandir menú' : 'Contraer menú'"
+        (click)="contraido.set(!contraido())"
+      >
+        <img [ngSrc]="'icons/' + carpetaIconos() + '/contraer.svg'" width="20" height="20" alt="" />
+        <span class="menu-texto">Contraer menú</span>
+      </button>
+
+      @for (seccion of secciones(); track seccion.titulo) {
+        <div class="menu-seccion">
+          <p class="menu-titulo menu-texto">{{ seccion.titulo }}</p>
+          @for (opcion of seccion.opciones; track opcion.ruta) {
+            <a
+              class="menu-enlace"
+              [routerLink]="opcion.ruta"
+              routerLinkActive="activo"
+              [routerLinkActiveOptions]="{ exact: !!opcion.exacta }"
+              [attr.aria-label]="contraido() ? opcion.texto : null"
+              [attr.title]="contraido() ? opcion.texto : null"
+            >
+              <img
+                [ngSrc]="'icons/' + carpetaIconos() + '/' + opcion.icono + '.svg'"
+                width="19"
+                height="19"
+                alt=""
+              />
+              <span class="menu-texto">{{ opcion.texto }}</span>
+            </a>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="menu-sesion">
+      <hr />
+      <button
+        type="button"
+        class="menu-enlace"
+        [attr.aria-label]="contraido() ? 'Cerrar sesión' : null"
+        (click)="cerrarSesion()"
+      >
+        <img [ngSrc]="'icons/' + carpetaIconos() + '/out.svg'" width="19" height="19" alt="" />
+        <span class="menu-texto">Cerrar sesión</span>
+      </button>
+    </div>
+  </nav>
+}

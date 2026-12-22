@@ -1,0 +1,17 @@
+# PostgreSQL local para probar el perfil prod. Uso: docker compose up -d
+# Lee DB_USERNAME y DB_PASSWORD de api/.env (copia de .env.example, no se sube a Git).
+services:
+  postgres:
+    image: postgres:17
+    container_name: oposiciones-postgres
+    environment:
+      POSTGRES_DB: oposiciones
+      POSTGRES_USER: ${DB_USERNAME:?define DB_USERNAME en api/.env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?define DB_PASSWORD en api/.env}
+    ports:
+      - "5433:5432"   # 5433 en el host para no chocar con un PostgreSQL local en 5432
+    volumes:
+      - oposiciones-datos:/var/lib/postgresql/data
+
+volumes:
+  oposiciones-datos:

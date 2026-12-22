@@ -1,0 +1,148 @@
+<div class="landing">
+  <header class="sitio-cabecera">
+    <div class="sitio-barra landing-contenedor">
+      <a class="sitio-identidad" routerLink="/">
+        <span class="sitio-monograma" aria-hidden="true"></span>
+        <span class="sitio-nombre">Aula Opositora</span>
+      </a>
+      <div class="sitio-contexto">
+        <nav class="landing-enlaces" aria-label="Secciones">
+          <a href="#como-lo-hacemos">Cómo lo hacemos</a>
+          <a href="#que-solucionamos">Qué solucionamos</a>
+          <a href="#factor-humano">Factor humano</a>
+        </nav>
+        <a class="landing-boton landing-boton--borde landing-acceso" routerLink="/login">
+          <span class="icono icono-entrar" aria-hidden="true"></span>Iniciar sesión
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing-area">
+    <section class="landing-hero" aria-labelledby="titulo-landing">
+      <div class="landing-contenedor landing-hero-rejilla">
+        <div class="landing-intro">
+          <p class="landing-etiqueta">CUADERNO DE PRÁCTICA &nbsp;/&nbsp; JUNTA DE ANDALUCÍA</p>
+          <h1 id="titulo-landing" class="landing-lema">Practica hoy.<br />Progresa a tu ritmo.</h1>
+          <p class="landing-texto">
+            Responde preguntas tipo test, revisa tus errores y vuelve a intentarlo tantas veces como
+            quieras.
+          </p>
+          <div class="landing-acciones">
+            <a class="landing-boton landing-boton--principal" routerLink="/registro">
+              <span class="icono icono-usuario" aria-hidden="true"></span>Crear una cuenta
+            </a>
+            <a class="landing-boton landing-boton--borde" routerLink="/login">
+              Iniciar sesión <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="landing-preparacion">
+            <span class="landing-infinito" aria-hidden="true">∞<span>✦</span></span>
+            <p>
+              <strong>Tu preparación</strong>
+              El primer intento es solo el comienzo.
+            </p>
+          </div>
+        </div>
+
+        <section id="como-lo-hacemos" class="landing-metodo" aria-labelledby="titulo-como">
+          <p class="landing-etiqueta">01 &nbsp;/&nbsp; CÓMO LO HACEMOS</p>
+          <h2 id="titulo-como">Un método sencillo, repetido cada día</h2>
+          <ol class="landing-pasos">
+            @for (paso of pasos; track paso.num) {
+              <li class="landing-paso">
+                <span class="landing-paso-num" aria-hidden="true">{{ paso.num }}</span>
+                <div>
+                  <h3>{{ paso.titulo }}</h3>
+                  <p>{{ paso.texto }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <section id="que-solucionamos" class="landing-problemas" aria-labelledby="titulo-solucionamos">
+      <div class="landing-contenedor landing-problemas-rejilla">
+        <div>
+          <p class="landing-etiqueta">02 &nbsp;/&nbsp; QUÉ SOLUCIONAMOS</p>
+          <h2 id="titulo-solucionamos" class="landing-titulo-grande">Estudiar sin perder el rumbo</h2>
+          <p class="landing-intro-seccion">
+            Preparar una oposición es una carrera de fondo. Quitamos los obstáculos que más tiempo te
+            hacen perder.
+          </p>
+        </div>
+        <ul class="landing-lista-problemas">
+          @for (p of problemas; track p.num) {
+            <li>
+              <span class="landing-problema-num" aria-hidden="true">{{ p.num }}</span>
+              <div>
+                <h3>{{ p.titulo }}</h3>
+                <p>{{ p.texto }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="factor-humano" class="landing-humano" aria-labelledby="titulo-humano">
+      <div class="landing-contenedor">
+        <p class="landing-etiqueta">03 &nbsp;/&nbsp; FACTOR HUMANO</p>
+        <h2 id="titulo-humano" class="landing-titulo-medio">Detrás de cada test hay personas</h2>
+        <p class="landing-humano-intro">
+          La tecnología ayuda, pero lo que marca la diferencia es contar con gente que ha pasado por
+          lo mismo que tú.
+        </p>
+        <ul class="landing-equipo">
+          @for (m of equipo; track m.nombre) {
+            <li class="landing-persona">
+              <span class="landing-avatar" aria-hidden="true">{{ m.inicial }}</span>
+              <div>
+                <h3>{{ m.nombre }}</h3>
+                <p class="landing-rol">{{ m.rol }}</p>
+                <p>{{ m.texto }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+        <blockquote class="landing-cita">
+          <p>«Aprobé a la segunda porque dejé de estudiar a ciegas: cada fallo me decía qué repasar.»</p>
+          <cite>— Antonio, opositor de Administrativo</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="landing-contenedor landing-cifras" aria-label="Aula Opositora en cifras">
+      @for (c of cifras; track c.texto) {
+        <div class="landing-cifra">
+          <strong>{{ c.valor }}</strong>
+          <span>{{ c.texto }}</span>
+        </div>
+      }
+    </section>
+
+    <div class="landing-contenedor">
+      <section class="landing-final" aria-labelledby="titulo-final">
+        <div>
+          <h2 id="titulo-final">Empieza hoy tu primer test</h2>
+          <p>Crea tu cuenta en un minuto y practica a tu ritmo.</p>
+        </div>
+        <div class="landing-acciones">
+          <a class="landing-boton landing-boton--principal" routerLink="/registro">
+            Crear una cuenta <span aria-hidden="true">→</span>
+          </a>
+          <a class="landing-boton landing-boton--borde" routerLink="/login"><span class="icono icono-entrar" aria-hidden="true"></span>Ya tengo cuenta</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sitio-pie">
+    <div class="landing-contenedor">
+      <span class="sitio-pie-marca">Aula Opositora &nbsp;/&nbsp; Preparación de oposiciones</span>
+      <span>Recurso de práctica no oficial</span>
+    </div>
+  </footer>
+</div>

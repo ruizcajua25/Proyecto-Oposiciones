@@ -1,0 +1,5 @@
+.respuesta-fila {
+  min-width: 0;
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.4rem;
+}

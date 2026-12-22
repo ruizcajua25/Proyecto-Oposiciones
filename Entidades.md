@@ -1,4 +1,4 @@
-# ENTIDADES.md — Modelo de datos v1.0
+# Entidades.md — Modelo de datos v1.0
 
 Fuente de verdad del modelo. **Cualquier cambio en una entidad se hace en la misma PR que modifica el código y actualiza este fichero.**
 
@@ -17,6 +17,7 @@ Fuente de verdad del modelo. **Cualquier cambio en una entidad se hace en la mis
 | ------------------- | ------------------------ |
 | `Rol`               | `USER`, `ADMIN`          |
 | `EstadoRealizacion` | `EN_CURSO`, `FINALIZADA` |
+| `ModoRealizacion`   | `PRACTICA`, `SIMULACRO`  |
 
 ## 3. Entidades
 
@@ -27,7 +28,7 @@ Fuente de verdad del modelo. **Cualquier cambio en una entidad se hace en la mis
 | `id`             | BIGINT       | No      | PK                                                                                                                  |
 | `username`       | VARCHAR(50)  | No      | Único; 3–50 caracteres; solo letras, números, `.`, `_`, `-`                                                         |
 | `email`          | VARCHAR(120) | No      | Único; formato email (`@Email`)                                                                                     |
-| `password`       | VARCHAR(255) | No      | Hash BCrypt; la contraseña en claro exige mínimo 8 caracteres con letra y número; nunca aparece en un DTO de salida |
+| `password`       | VARCHAR(255) | No      | Hash BCrypt; la contraseña en claro exige entre 8 y 72 caracteres con letra y número; nunca aparece en un DTO de salida |
 | `rol`            | ENUM `Rol`   | No      | `USER` o `ADMIN`                                                                                                    |
 | `activo`         | BOOLEAN      | No      | Por defecto `true`                                                                                                  |
 | `fecha_creacion` | TIMESTAMP    | No      | Se rellena al crear                                                                                                 |
@@ -95,6 +96,9 @@ _Derivados (no se almacenan):_ puntuación máxima del test = suma de `TestPregu
 | `fecha_fin`           | TIMESTAMP                | Sí      | Nulo mientras está `EN_CURSO`                       |
 | `puntuacion_obtenida` | DECIMAL(7,2)             | Sí      | Solo al finalizar; ≥ 0                              |
 | `puntuacion_maxima`   | DECIMAL(7,2)             | Sí      | Copia de la puntuación máxima del test al finalizar |
+| `modo`                | ENUM `ModoRealizacion`   | No      | Por defecto `PRACTICA`; se fija al iniciar          |
+| `tiempo_limite_segundos`   | INT                 | Sí      | Solo en `SIMULACRO`: 90 s por pregunta del test     |
+| `tiempo_utilizado_segundos` | INT                | Sí      | Se calcula al finalizar                             |
 
 _Derivado:_ porcentaje = `puntuacion_obtenida / puntuacion_maxima × 100`.
 
@@ -197,6 +201,9 @@ erDiagram
         timestamp fecha_fin
         decimal puntuacion_obtenida
         decimal puntuacion_maxima
+        enum modo
+        int tiempo_limite_segundos
+        int tiempo_utilizado_segundos
     }
     RESPUESTA_REALIZACION {
         bigint id PK
@@ -209,6 +216,16 @@ erDiagram
 
 Tablas intermedias (no son entidades JPA propias): `test_etiqueta` y `respuesta_seleccionada`.
 
+### Notas de mapeo (T-15: `Etiqueta`, `Test`, `TestPregunta`)
+
+- **N:M `Test`–`Etiqueta`:** la entidad dueña es `Test` (`@JoinTable` `test_etiqueta`, columnas `test_id` y `etiqueta_id`; la PK compuesta resulta de usar `Set`). `Etiqueta.tests` es el lado inverso (`mappedBy`, `LAZY`). Las colecciones se exponen en solo lectura y se modifican con `Test.agregarEtiqueta/quitarEtiqueta`, que sincronizan ambos lados.
+- **Borrar una etiqueta:** al ser `Test` el lado dueño, hay que llamar antes a `EtiquetaRepository.desvincularDeTests(id)`, que borra solo las filas de `test_etiqueta`.
+- **`etiquetas.nombre`:** la restricción `UNIQUE` de la BD distingue mayúsculas; la unicidad sin distinguirlas la comprueba el servicio (`existsByNombreIgnoreCase`, y `...AndIdNot` al editar).
+- **Fechas:** `Instant` mapeado explícitamente a `TIMESTAMP` (sin zona). `fecha_creacion` se rellena en `@PrePersist` y `fecha_modificacion` en `@PreUpdate`; si solo cambian las colecciones, el servicio llama a `Test.marcarComoModificado()`.
+- **`tests.creado_por` / `test_preguntas.test_id` / `test_preguntas.pregunta_id`:** no actualizables tras la creación. Que el creador sea `ADMIN` (y RN-07, RN-08) lo valida el servicio, no el mapeo.
+- **`TestPregunta`:** solo se crea desde `Test.agregarPregunta(...)`; `Test.preguntas` lleva `cascade=ALL` + `orphanRemoval` y `@OrderBy("orden")`.
+
+
 ## 6. Reglas de negocio
 
 **Usuarios y roles**
@@ -220,21 +237,27 @@ Tablas intermedias (no son entidades JPA propias): `test_etiqueta` y `respuesta_
 
 **Preguntas, tests y etiquetas**
 
-- **RN-05.** Una pregunta tiene al menos 2 respuestas y al menos 1 correcta; puede tener varias correctas.
+- **RN-05.** Una pregunta tiene entre 2 y 6 respuestas y al menos 1 correcta; puede tener varias correctas.
 - **RN-06.** Si una pregunta ya tiene respuestas registradas en alguna realización, sus respuestas pueden editarse (texto, `correcta`) pero no eliminarse. No se puede borrar una pregunta asociada a un test.
 - **RN-07.** Una pregunta puede estar en varios tests con puntuación distinta en cada uno, y no se repite dentro de un mismo test.
-- **RN-08.** Un test tiene `puntuacion` total > 0 para poder realizarse (al menos una pregunta). Un test con realizaciones solo permite editar nombre, descripción y etiquetas: su composición queda bloqueada. El borrado de un test es lógico (`activo=false`) y desaparece del catálogo de los `USER`.
+- **RN-08.** Un test tiene `puntuacion` total > 0 para poder realizarse (al menos una pregunta). Un test con realizaciones solo permite editar nombre, descripción y etiquetas: su composición queda bloqueada. También puede publicarse o pasarse a borrador. El borrado de un test es lógico (`activo=false`) y desaparece del catálogo de los `USER`.
 
 **Realización y puntuación**
 
 - **RN-09.** Una pregunta puntúa su `TestPregunta.puntuacion` solo si el conjunto de respuestas marcadas coincide **exactamente** con el conjunto de respuestas correctas (todo o nada); en otro caso puntúa 0. No hay penalización por fallo ni por dejar en blanco.
-- **RN-10.** Estados: `EN_CURSO` → `FINALIZADA`. Un usuario no puede tener más de una realización `EN_CURSO` del mismo test: al iniciar de nuevo se reutiliza la existente.
-- **RN-11.** Al iniciar una realización, la API nunca devuelve qué respuestas son correctas. Se conocen solo tras finalizar.
+- **RN-10.** Estados: `EN_CURSO` → `FINALIZADA`. Un usuario no puede tener más de una realización `EN_CURSO` del mismo test: al iniciar de nuevo se reutiliza la existente, con su modo original.
+- **RN-11.** Al iniciar una realización, la API nunca devuelve qué respuestas son correctas. Se conocen tras finalizar o, en modo `PRACTICA`, al comprobar una pregunta concreta (RN-16).
 - **RN-12.** Al finalizar se crean todas las `RespuestaRealizacion` (una por pregunta del test, incluidas las sin responder), se guardan las puntuaciones y `puntuacion_maxima`. Una realización `FINALIZADA` es inmutable.
 - **RN-13.** Las puntuaciones guardadas no se recalculan si después se edita una pregunta.
 - **RN-14.** Un usuario solo puede ver y finalizar sus propias realizaciones.
 - **RN-15.** Las estadísticas solo cuentan realizaciones `FINALIZADA`.
+- **RN-16.** La comprobación al momento solo está disponible en modo `PRACTICA` y con la realización `EN_CURSO`.
+- **RN-17.** En `SIMULACRO` el tiempo límite es de 90 segundos por pregunta y la web entrega la realización al agotarse. La API guarda el límite, pero no lo hace cumplir al finalizar.
+
+**Repaso**
+
+- **RN-18.** Se pueden repasar las preguntas no acertadas (falladas o en blanco) de una realización finalizada, o las de todas las realizaciones finalizadas sobre tests publicados. El repaso se corrige sin guardarse: no crea entidades ni altera historial o estadísticas.
 
 ## 7. Datos de prueba (solo `dev`)
 
-Un `admin` y un `user` de prueba, varias etiquetas, preguntas de respuesta única y múltiple, al menos 3 tests y realizaciones finalizadas suficientes para alimentar los gráficos. Credenciales documentadas en el README (tarjeta T-30).
+Usuarios `admin`, `user` y `maria`, 10 etiquetas, unas 50 preguntas de respuesta única y múltiple, 31 tests (25 publicados y 6 borradores) y realizaciones de ejemplo. Credenciales en el [README](README.md).

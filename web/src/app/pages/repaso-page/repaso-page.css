@@ -1,0 +1,20 @@
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--aula-borde);
+  border-radius: 0.75rem;
+  background: var(--aula-superficie);
+  cursor: pointer;
+}
+.opcion:hover { background: var(--aula-crema); }
+.opcion:has(input:checked) {
+  background: #ffe5cd;
+  border-color: #d4401a;
+  font-weight: 600;
+}
+.opcion:has(input:focus-visible) {
+  outline: 2px solid var(--aula-marca);
+  outline-offset: 2px;
+}

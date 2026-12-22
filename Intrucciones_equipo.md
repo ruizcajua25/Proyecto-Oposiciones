@@ -1,4 +1,4 @@
-# INSTRUCCIONES_EQUIPO.md — Guía de trabajo y convenciones
+# Intrucciones_equipo.md — Guía de trabajo y convenciones
 
 Equipo: **Juan** (Team Leader), **Fran**, **Chema** y **Marta**.
 Entrega `v1.0`: tag en `main` **antes de las 11:00 del 23-12-2026** (objetivo interno: 10:00).
@@ -15,12 +15,14 @@ Entrega `v1.0`: tag en `main` **antes de las 11:00 del 23-12-2026** (objetivo in
 
 ```
 /
-├── api/            # Spring Boot (Java)
-├── web/            # Angular
-├── ia/             # exportaciones de IA: ia/juan, ia/fran, ia/chema, ia/marta
-├── KANBAN.md
-├── ENTIDADES.md
-├── INSTRUCCIONES_EQUIPO.md
+├── api/            # Spring Boot (Java 25)
+├── web/            # Angular 22
+├── ia/             # exportaciones de IA: ia_juan, ia_fran_borrero, ia_chema, ia_MartaMelguizo
+├── .claude/        # skill /run para levantar el proyecto
+├── AGENTS.md       # contexto para los asistentes de IA (CLAUDE.md lo importa)
+├── Kanban.md
+├── Entidades.md
+├── Intrucciones_equipo.md
 └── README.md
 ```
 
@@ -30,19 +32,21 @@ El código vive solo en `/api` y `/web`.
 
 | Rama                             | Uso                                              | Reglas                                                                          |
 | -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `main`                           | Entrega. Solo recibe el merge final de `develop` | Protegida; PR con 2 aprobaciones; aquí se crea el tag `v1.0`                    |
+| `main`                           | Entrega. Solo recibe el merge final de `develop` | PR con 2 aprobaciones por norma del equipo (GitHub no la protege); aquí se crea el tag `v1.0` |
 | `develop`                        | Integración diaria                               | Protegida; PR con **2 aprobaciones mínimas**; el autor no cuenta como aprobador |
 | `feature/<id-tarea>-descripcion` | Trabajo nuevo                                    | Parte de `develop`; se integra siempre con PR contra `develop`                  |
 | `fix/<id-tarea>-descripcion`     | Corrección de errores                            | Igual que `feature`                                                             |
 
-Ejemplos: `feature/T-10-registro-usuarios`, `fix/T-17-paginacion-tests`.
+Ejemplos: `feature/T-13-cambio-contrasena`, `fix/T-46-tests-pregunta-multiples-correctas`.
+
+En la práctica también se usaron ramas creadas desde la issue de GitHub (`151-filtros-preguntas-admin`, `t-24-iniciar-una-realización`) y prefijos `docs/` y `chore/`.
 
 **Frecuencia de sincronización**
 
-- Al empezar la jornada y antes de abrir una PR: `git fetch` y actualizar tu rama con `develop` (`git rebase origin/develop`, o merge si hay dudas).
-- Ramas de vida corta: **una tarjeta no debería durar más de 1 día de trabajo**. Si crece, se divide la tarjeta.
+- Al empezar la jornada y antes de abrir una PR: `git fetch` y actualizar tu rama con `develop`.
+- Ramas de vida corta: **una tarjeta no debería durar más de 1 día de trabajo**.
 - Push de tu rama al menos al terminar cada sesión de trabajo.
-- **Merge a `develop`:** squash merge (un commit por tarjeta). **`develop` → `main`:** merge commit, solo en los checkpoints (fin de H2, 19-12 y el cierre del 22-12).
+- **Merge a `develop`:** por PR, con merge commit (GitHub también admite squash y rebase). **`develop` → `main`:** merge commit en la entrega.
 
 ## 4. Convención de commits (Conventional Commits)
 
@@ -68,10 +72,12 @@ feat(api): añadir endpoint de registro de usuarios (T-10)
 feat(web): crear formulario reactivo de login (T-11)
 fix(api): corregir N+1 en el listado de tests (T-17)
 docs(ia): subir sesión de IA de Chema (T-36)
+fix: devolver 400 ante una ordenación inválida (#155)
 ```
 
+- No se añaden líneas de atribución a asistentes de IA en commits ni en PR.
 - Un commit = un cambio lógico. Nada de «cambios varios» ni «wip» en lo que llega a la PR.
-- Siempre se cita el ID de la tarjeta. Si el cambio toca `api` y `web` a la vez, se prefiere un commit por capa.
+- Se cita el ID de la tarjeta o el número de la issue. Si el cambio toca `api` y `web` a la vez, se prefiere un commit por capa.
 
 ## 5. Uso del Kanban
 
@@ -102,7 +108,7 @@ docs(ia): subir sesión de IA de Chema (T-36)
 **Checklist del autor antes de pedir revisión**
 
 - [ ] Rama actualizada con `develop` y sin conflictos.
-- [ ] Compila: `./mvnw verify` (`api`) y/o `ng build` (`web`) en verde.
+- [ ] Compila y pasan las pruebas: `./mvnw test` (`api`) y/o `ng build` y `ng test` (`web`).
 - [ ] Cumple todos los criterios de aceptación de la tarjeta.
 - [ ] La API devuelve DTOs (nunca entidades) y valida entradas con Bean Validation.
 - [ ] Errores gestionados con Problem Details; sin `catch` que oculte excepciones.
@@ -110,7 +116,7 @@ docs(ia): subir sesión de IA de Chema (T-36)
 - [ ] Los formularios Angular usan Reactive Forms.
 - [ ] Rutas y endpoints protegidos por rol cuando corresponde.
 - [ ] Sin secretos, credenciales, `console.log`/`System.out` ni código comentado.
-- [ ] `ENTIDADES.md` y README actualizados si procede.
+- [ ] `Entidades.md` y README actualizados si procede.
 - [ ] La PR es pequeña y se limita a una tarjeta.
 
 **Reglas de revisión**
@@ -119,16 +125,16 @@ docs(ia): subir sesión de IA de Chema (T-36)
 - Objetivo: responder a una PR en **4 horas laborables**.
 - El revisor comprueba criterios de aceptación, el checklist, legibilidad y nombres, y **prueba el cambio** en local si toca lógica o pantalla.
 - Comentarios concretos y respetuosos. Distinguid «bloqueante» de «sugerencia».
-- El autor resuelve los comentarios, no el revisor. Quien aprueba no vuelve a fusionar sin que estén resueltos todos los bloqueantes.
-- Fusiona el autor, con squash, cuando haya 2 aprobaciones y la rama esté al día.
+- El autor resuelve los comentarios, no el revisor. No se fusiona sin resolver todos los bloqueantes. Un push nuevo anula las aprobaciones anteriores y el último push lo debe aprobar otra persona.
+- Fusiona el autor cuando haya 2 aprobaciones y la rama esté al día.
 - **Definición de «terminado»:** fusionada en `develop`, criterios cumplidos y tarjeta movida a `Terminado`.
 
 ## 7. Normas de código
 
 **Backend (`/api`)**
 
-- Paquetes por funcionalidad: `auth`, `usuario`, `etiqueta`, `test`, `pregunta`, `realizacion`, `estadistica`, `common` (errores, seguridad, utilidades). Dentro: `controller`, `service`, `repository`, `domain`, `dto`.
-- Nombres de dominio en español (igual que `ENTIDADES.md`) y sufijos técnicos en inglés (`TestController`, `PreguntaService`).
+- Paquetes por funcionalidad: `usuario`, `etiqueta`, `test`, `pregunta`, `realizacion`, `estadistica`, `health`, más `common` (errores), `security` y `config`. Dentro de cada funcionalidad: `controller`, `service`, `repository`, `domain`, `dto`.
+- Nombres de dominio en español (igual que `Entidades.md`) y sufijos técnicos en inglés (`TestController`, `PreguntaService`).
 - Controladores finos, lógica en servicios, DTO en la frontera.
 - Entradas validadas con anotaciones Bean Validation; errores siempre como `ProblemDetail` mediante el manejador común.
 - Listados con `Pageable`; consultas con `@EntityGraph` o consultas propias; comprobar el log SQL para evitar N+1.
@@ -136,7 +142,7 @@ docs(ia): subir sesión de IA de Chema (T-36)
 
 **Frontend (`/web`)**
 
-- Estructura: `core/` (interceptores, guards, servicios globales), `shared/`, `pages/<funcionalidad>`, `components/`, `services/`.
+- Estructura: `core/` (interceptores, guards, autenticación), `shared/` (modelos y utilidades), `pages/<vista>`, `components/`, `services/`.
 - Ficheros y carpetas en `kebab-case`; clases en `PascalCase`.
 - Formularios con Reactive Forms; llamadas HTTP solo desde servicios; URL de la API solo desde `environment`.
 - Rutas privadas protegidas con `AuthGuard` por rol; el token lo añade el interceptor.
@@ -151,15 +157,15 @@ docs(ia): subir sesión de IA de Chema (T-36)
 
 ## 8. Documentación
 
-- `README.md`: cómo arrancar `api` y `web` en `dev` y `prod`, variables de entorno, usuarios de prueba, enlace a Figma y librería de gráficos (tarjeta T-33).
-- `ENTIDADES.md`: se actualiza en la misma PR que cambia el modelo.
-- Comentarios solo donde el _porqué_ no sea evidente; no se documenta lo que ya dice el código.
+- `README.md`: funcionalidades, arranque en `dev` y `prod`, variables de entorno, usuarios de prueba, API, Figma y librería de gráficos.
+- `Entidades.md`: se actualiza en la misma PR que cambia el modelo.
+- Comentarios solo donde el _porqué_ no sea evidente.
 - Decisiones de equipo (librerías, convenciones nuevas) se anotan en el README o en esta guía mediante una PR.
 
 ## 9. Uso de IA generativa
 
 - Está permitido y recomendado en todas las fases (análisis, diseño, implementación).
-- Cada miembro sube a `ia/<su-nombre>/` la exportación de su **última conversación completa** con el asistente, en `.md` o `.pdf`, con el nombre `<tarea>_<fecha>` (por ejemplo `T-12_2026-12-17.md`). Conviene subirlas a medida que avanzáis (tarjetas T-34 a T-37).
+- Cada miembro sube sus conversaciones con el asistente a su carpeta (`ia/ia_juan/`, `ia/ia_fran_borrero/`, `ia/ia_chema/`, `ia/ia_MartaMelguizo/`), en `.md` o `.pdf`, con la fecha y el tema o la tarea en el nombre (tarjetas T-34 a T-37).
 - No se pega en la IA ni se exporta información sensible (contraseñas, secretos, datos personales).
 - El código generado se lee, se prueba y se entiende antes de subirlo.
 
@@ -169,13 +175,23 @@ docs(ia): subir sesión de IA de Chema (T-36)
 | --------------------------- | ----------------------------------------------------------------- |
 | lun 14 – mar 15 dic         | H0 Fundación                                                      |
 | 15 – 17 dic                 | H1 Núcleo API                                                     |
-| 17 – 19 dic                 | H2 Flujo completo; PR `develop` → `main` de checkpoint el 19      |
+| 17 – 19 dic                 | H2 Flujo completo                                                 |
 | 19 – 21 dic                 | H3 Cierre funcional (el fin de semana es colchón, sin obligación) |
 | **mar 22 dic, 18:00**       | _Feature freeze_: solo correcciones                               |
 | **mié 23 dic, hasta 10:00** | Verificación final y tag `v1.0`                                   |
 | **mié 23 dic, 11:00**       | Límite de entrega                                                 |
 
 **Checklist de entrega (T-38)**
+
+A 22-12-2026 `main` solo tiene la documentación inicial: la PR `develop` → `main` y el tag `v1.0` están pendientes.
+
+Verificación previa del 22-12-2026 sobre `develop` (`fdb47a6`), desde un clon limpio. Hay que repetirla en `main` antes de crear el tag:
+
+- `npm ci` y la compilación de producción de la web terminan sin errores.
+- `dev` arranca con los datos de prueba, y `prod` con una base PostgreSQL vacía y su administrador inicial. Al reiniciar `prod` se conservan los datos.
+- El flujo completo de la API funciona en los dos perfiles.
+- Pendiente: `./mvnw test` da 142 de 143. Falla `ordenacionInvalidaEnPreguntasDevuelve400` (ordenar `/api/preguntas` por un campo inexistente devuelve 500 en vez de 400).
+- Pendiente: `ia/ia_juan/` no contiene ninguna exportación.
 
 - [ ] Todas las tarjetas `Alta` en `Terminado`.
 - [ ] PR `develop` → `main` con 2 aprobaciones, fusionada.

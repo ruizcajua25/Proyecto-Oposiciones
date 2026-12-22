@@ -1,0 +1,156 @@
+<div class="acceso">
+  <header class="sitio-cabecera">
+    <div class="sitio-barra">
+      <a class="sitio-identidad" routerLink="/">
+        <span class="sitio-monograma" aria-hidden="true"></span>
+        <span class="sitio-nombre">Aula Opositora</span>
+      </a>
+      <div class="sitio-contexto">
+        <span>Preparación para la Junta de Andalucía</span>
+        <span class="sitio-pildora">PRÁCTICA</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="acceso-area">
+    <section class="acceso-presentacion" aria-labelledby="bienvenida">
+      <div>
+        <p class="acceso-sobretitulo acceso-sobretitulo--naranja">
+          CUADERNO DE PRÁCTICA &nbsp;/&nbsp; JUNTA DE ANDALUCÍA
+        </p>
+        <h2 id="bienvenida" class="acceso-lema">Empieza a preparar<br />tu oposición.</h2>
+        <p class="acceso-texto">
+          Crea tu cuenta para elegir un test y practicar a tu ritmo.
+        </p>
+      </div>
+      <div class="acceso-pasos">
+        <ol>
+          <li><span>01</span>Crea tu cuenta</li>
+          <li><span>02</span>Elige un test</li>
+          <li><span>03</span>Practica y revisa</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="acceso-formulario" aria-labelledby="titulo-registro">
+      <div>
+        <p class="acceso-sobretitulo">NUEVA CUENTA</p>
+        <h1 id="titulo-registro" class="acceso-titulo">Crear una cuenta</h1>
+        <p class="acceso-subtitulo">Introduce tus datos para empezar a practicar.</p>
+      </div>
+
+      @if (errorServidor(); as mensaje) {
+        <div class="alert alert-danger mb-0" role="alert">{{ mensaje }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <div class="acceso-campo">
+          <label for="username"><span class="icono icono-usuario" aria-hidden="true"></span>Nombre de usuario</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            placeholder="Tu nombre de usuario"
+            [class.is-invalid]="invalido('username')"
+            [attr.aria-invalid]="invalido('username')"
+            aria-describedby="username-error"
+          />
+          @if (invalido('username')) {
+            <p id="username-error" class="acceso-error">
+              @if (form.controls.username.hasError('required')) {
+                El nombre de usuario es obligatorio.
+              } @else if (form.controls.username.hasError('minlength')) {
+                Debe tener al menos 3 caracteres.
+              } @else if (form.controls.username.hasError('maxlength')) {
+                No puede superar los 50 caracteres.
+              } @else if (form.controls.username.hasError('pattern')) {
+                Solo letras, números, «.», «_» y «-».
+              }
+            </p>
+          }
+        </div>
+
+        <div class="acceso-campo">
+          <label for="email"><span class="icono icono-correo" aria-hidden="true"></span>Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="nombre@ejemplo.com"
+            [class.is-invalid]="invalido('email')"
+            [attr.aria-invalid]="invalido('email')"
+            aria-describedby="email-error"
+          />
+          @if (invalido('email')) {
+            <p id="email-error" class="acceso-error">
+              @if (form.controls.email.hasError('required')) {
+                El correo es obligatorio.
+              } @else if (form.controls.email.hasError('email')) {
+                Introduce un correo válido.
+              } @else if (form.controls.email.hasError('maxlength')) {
+                No puede superar los 120 caracteres.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="acceso-campo">
+          <label for="password"><span class="icono icono-candado" aria-hidden="true"></span>Contraseña</label>
+          <div class="acceso-password" [class.is-invalid]="invalido('password')">
+            <input
+              id="password"
+              [type]="verPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="Crea una contraseña"
+              [attr.aria-invalid]="invalido('password')"
+              aria-describedby="password-ayuda password-error"
+            />
+            <button
+              type="button"
+              (click)="verPassword.set(!verPassword())"
+              [attr.aria-pressed]="verPassword()"
+            >
+              <span class="icono" [class.icono-ojo]="!verPassword()" [class.icono-ojo-cerrado]="verPassword()" aria-hidden="true"></span>{{ verPassword() ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+          <p id="password-ayuda" class="acceso-ayuda">
+            Mínimo 8 caracteres, con al menos una letra y un número.
+          </p>
+          @if (invalido('password')) {
+            <p id="password-error" class="acceso-error">
+              @if (form.controls.password.hasError('required')) {
+                La contraseña es obligatoria.
+              } @else if (form.controls.password.hasError('minlength')) {
+                Debe tener al menos 8 caracteres.
+              } @else if (form.controls.password.hasError('maxlength')) {
+                No puede superar los 72 caracteres.
+              } @else if (form.controls.password.hasError('pattern')) {
+                Debe contener al menos una letra y un número.
+              }
+            </p>
+          }
+        </div>
+
+        <button type="submit" class="acceso-enviar" [disabled]="enviando()">
+          {{ enviando() ? 'Registrando…' : 'Crear cuenta' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="acceso-registro">
+        <hr />
+        <p>¿Ya tienes cuenta? <a routerLink="/login">Iniciar sesión</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie">
+    <div>
+      <span class="sitio-pie-marca">Aula Opositora &nbsp;/&nbsp; Preparación de oposiciones</span>
+      <span>Recurso de práctica no oficial</span>
+    </div>
+  </footer>
+</div>
