@@ -457,3 +457,70 @@ body:has(.shell) {
 
 .etiquetas-lista { gap: 8px; }
 .etiquetas-lista .list-group-item { border: 1px solid #e3d2ca; border-radius: 8px !important; background: #fffdfb; color: #521c0d; font-weight: 600; padding: 12px 16px; }
+
+/* Iconos de texto: máscara SVG que toma el color y el tamaño del texto al que acompañan.
+   Uso: <span class="icono icono-buscar" aria-hidden="true"></span>Buscar */
+.icono,
+.alert::before {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.05em;
+  height: 1.05em;
+  background-color: currentColor;
+  mask: var(--icono) center / contain no-repeat;
+}
+.icono {
+  margin-right: 0.4em;
+  vertical-align: -0.15em;
+}
+/* Que el icono no se quede solo en una línea */
+.btn:has(> .icono) {
+  white-space: nowrap;
+}
+.icono-alerta { --icono: url('/icons/ui/alerta.svg'); }
+.icono-borrar { --icono: url('/icons/ui/borrar.svg'); }
+.icono-buscar { --icono: url('/icons/ui/buscar.svg'); }
+.icono-calendario { --icono: url('/icons/ui/calendario.svg'); }
+.icono-candado { --icono: url('/icons/ui/candado.svg'); }
+.icono-cerrar { --icono: url('/icons/ui/cerrar.svg'); }
+.icono-check { --icono: url('/icons/ui/check.svg'); }
+.icono-correcto { --icono: url('/icons/ui/correcto.svg'); }
+.icono-correo { --icono: url('/icons/ui/correo.svg'); }
+.icono-diana { --icono: url('/icons/ui/diana.svg'); }
+.icono-en-blanco { --icono: url('/icons/ui/en-blanco.svg'); }
+.icono-entrar { --icono: url('/icons/ui/entrar.svg'); }
+.icono-enviar { --icono: url('/icons/ui/enviar.svg'); }
+.icono-etiqueta { --icono: url('/icons/ui/etiqueta.svg'); }
+.icono-fallo { --icono: url('/icons/ui/fallo.svg'); }
+.icono-grafico { --icono: url('/icons/ui/grafico.svg'); }
+.icono-guardar { --icono: url('/icons/ui/guardar.svg'); }
+.icono-info { --icono: url('/icons/ui/info.svg'); }
+.icono-lapiz { --icono: url('/icons/ui/lapiz.svg'); }
+.icono-libro { --icono: url('/icons/ui/libro.svg'); }
+.icono-lista { --icono: url('/icons/ui/lista.svg'); }
+.icono-mas { --icono: url('/icons/ui/mas.svg'); }
+.icono-ojo { --icono: url('/icons/ui/ojo.svg'); }
+.icono-ojo-cerrado { --icono: url('/icons/ui/ojo-cerrado.svg'); }
+.icono-papelera { --icono: url('/icons/ui/papelera.svg'); }
+.icono-reloj { --icono: url('/icons/ui/reloj.svg'); }
+.icono-repetir { --icono: url('/icons/ui/repetir.svg'); }
+.icono-salir { --icono: url('/icons/ui/salir.svg'); }
+.icono-trofeo { --icono: url('/icons/ui/trofeo.svg'); }
+.icono-usuario { --icono: url('/icons/ui/usuario.svg'); }
+.icono-volver { --icono: url('/icons/ui/volver.svg'); }
+
+/* Los avisos llevan siempre el icono de su tipo, sin tocar cada plantilla */
+.alert {
+  --icono: url('/icons/ui/info.svg');
+  position: relative;
+  padding-left: 2.75rem;
+}
+.alert::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: calc(var(--bs-alert-padding-y) + 0.2em);
+}
+.alert-success { --icono: url('/icons/ui/correcto.svg'); }
+.alert-danger,
+.alert-warning { --icono: url('/icons/ui/alerta.svg'); }

@@ -21,13 +21,13 @@
       >
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else {
       @if (bloqueado()) {
         <div class="aula-aviso-peligro mb-3" role="status">
-          <strong>Composición bloqueada.</strong> Este test ya tiene realizaciones, así que sus
+          <span class="icono icono-candado" aria-hidden="true"></span><strong>Composición bloqueada.</strong> Este test ya tiene realizaciones, así que sus
           preguntas, orden y puntuaciones no se pueden cambiar.
         </div>
       }
@@ -97,7 +97,7 @@
                         [disabled]="guardando()"
                         (click)="agregar(pregunta)"
                       >
-                        Añadir
+                        <span class="icono icono-mas" aria-hidden="true"></span>Añadir
                       </button>
                     </li>
                   } @empty {
@@ -123,11 +123,11 @@
                       class="btn btn-sm btn-outline-danger"
                       (click)="reintentarBanco()"
                     >
-                      Reintentar
+                      <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
                     </button>
                   } @else if (bancoHayMas()) {
                     <button type="button" class="btn btn-sm btn-aula-claro" (click)="cargarMasBanco()">
-                      Cargar más preguntas
+                      <span class="icono icono-mas" aria-hidden="true"></span>Cargar más preguntas
                     </button>
                   }
                 </div>
@@ -179,7 +179,7 @@
                           [disabled]="bloqueado() || guardando()"
                           (click)="quitar(i)"
                         >
-                          Quitar
+                          <span class="icono icono-papelera" aria-hidden="true"></span>Quitar
                         </button>
                       </div>
                     </div>
@@ -273,14 +273,14 @@
           }
         </span>
         <span class="d-flex gap-2">
-          <a class="btn btn-aula-claro" routerLink="/tests">Cancelar</a>
+          <a class="btn btn-aula-claro" routerLink="/tests"><span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar</a>
           <button
             type="submit"
             form="form-preguntas"
             class="btn btn-aula"
             [disabled]="bloqueado() || guardando()"
           >
-            {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+            <span class="icono icono-guardar" aria-hidden="true"></span>{{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
           </button>
         </span>
       </div>

@@ -66,8 +66,8 @@
           <option value="menosTests">Menos tests asociados</option>
         </select>
       </div>
-      <button type="submit" class="btn btn-aula">Buscar</button>
-      <button type="button" class="btn btn-aula-claro" (click)="limpiarFiltros()">Limpiar</button>
+      <button type="submit" class="btn btn-aula"><span class="icono icono-buscar" aria-hidden="true"></span>Buscar</button>
+      <button type="button" class="btn btn-aula-claro" (click)="limpiarFiltros()"><span class="icono icono-cerrar" aria-hidden="true"></span>Limpiar</button>
     </form>
     @if (fechasInvalidas()) {
       <p id="filtro-fechas-error" class="text-danger small" role="alert">
@@ -84,7 +84,7 @@
       <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else if (vacio()) {
@@ -148,14 +148,14 @@
                           [disabled]="borrandoId() === pregunta.id"
                           (click)="borrar(pregunta)"
                         >
-                          Confirmar
+                          <span class="icono icono-check" aria-hidden="true"></span>Confirmar
                         </button>
                         <button
                           type="button"
                           class="btn btn-sm btn-aula-claro"
                           (click)="cancelarConfirmacion()"
                         >
-                          Cancelar
+                          <span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar
                         </button>
                       </div>
                     } @else {
@@ -165,7 +165,7 @@
                           [routerLink]="['/preguntas', pregunta.id, 'editar']"
                           [attr.aria-label]="'Editar pregunta ' + pregunta.id"
                         >
-                          Editar
+                          <span class="icono icono-lapiz" aria-hidden="true"></span>Editar
                         </a>
                         <button
                           type="button"
@@ -173,7 +173,7 @@
                           [attr.aria-label]="'Eliminar pregunta ' + pregunta.id"
                           (click)="pedirConfirmacion(pregunta)"
                         >
-                          Eliminar
+                          <span class="icono icono-papelera" aria-hidden="true"></span>Eliminar
                         </button>
                       </div>
                     }

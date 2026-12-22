@@ -44,7 +44,7 @@
     <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
       <span>{{ mensaje }}</span>
       <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-        Reintentar
+        <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
       </button>
     </div>
   } @else if (vacio()) {
@@ -64,14 +64,14 @@
                 [disabled]="borrandoId() === etiqueta.id"
                 (click)="borrar(etiqueta)"
               >
-                Confirmar
+                <span class="icono icono-check" aria-hidden="true"></span>Confirmar
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-outline-secondary"
                 (click)="cancelarConfirmacion()"
               >
-                Cancelar
+                <span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar
               </button>
             </span>
           } @else {
@@ -84,7 +84,7 @@
                   [attr.aria-label]="'Editar ' + etiqueta.nombre"
                   (click)="editar(etiqueta)"
                 >
-                  Editar
+                  <span class="icono icono-lapiz" aria-hidden="true"></span>Editar
                 </button>
                 <button
                   type="button"
@@ -92,7 +92,7 @@
                   [attr.aria-label]="'Eliminar ' + etiqueta.nombre"
                   (click)="pedirConfirmacion(etiqueta)"
                 >
-                  Eliminar
+                  <span class="icono icono-papelera" aria-hidden="true"></span>Eliminar
                 </button>
               </span>
             }

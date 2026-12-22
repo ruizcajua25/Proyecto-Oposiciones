@@ -10,7 +10,7 @@
       </div>
       @if (esAdmin()) {
         <div class="d-flex gap-2">
-          <a class="btn btn-aula-claro" routerLink="/etiquetas">Etiquetas</a>
+          <a class="btn btn-aula-claro" routerLink="/etiquetas"><span class="icono icono-etiqueta" aria-hidden="true"></span>Etiquetas</a>
           <a class="btn btn-aula" routerLink="/tests/nuevo">+ Crear test</a>
         </div>
       }
@@ -80,8 +80,8 @@
             </select>
           </div>
         }
-        <button type="submit" class="btn btn-aula">Buscar</button>
-        <button type="button" class="btn btn-aula-claro" (click)="limpiarFiltros()">Limpiar</button>
+        <button type="submit" class="btn btn-aula"><span class="icono icono-buscar" aria-hidden="true"></span>Buscar</button>
+        <button type="button" class="btn btn-aula-claro" (click)="limpiarFiltros()"><span class="icono icono-cerrar" aria-hidden="true"></span>Limpiar</button>
       </form>
     </div>
 
@@ -97,7 +97,7 @@
       >
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else if (vacio()) {
@@ -182,14 +182,14 @@
                           [routerLink]="['/tests', test.id, 'editar']"
                           [attr.aria-label]="'Editar ' + test.nombre"
                         >
-                          Editar
+                          <span class="icono icono-lapiz" aria-hidden="true"></span>Editar
                         </a>
                         <a
                           class="btn btn-sm btn-aula-claro"
                           [routerLink]="['/admin/tests', test.id, 'preguntas']"
                           [attr.aria-label]="'Preguntas de ' + test.nombre"
                         >
-                          Preguntas
+                          <span class="icono icono-lista" aria-hidden="true"></span>Preguntas
                         </a>
                         @if (test.activo) {
                           <button
@@ -199,7 +199,7 @@
                             [disabled]="borrandoId() === test.id"
                             (click)="pedirConfirmacion(test)"
                           >
-                            Eliminar
+                            <span class="icono icono-papelera" aria-hidden="true"></span>Eliminar
                           </button>
                         }
                       </span>
@@ -257,9 +257,9 @@
       </div>
     }
     <div class="d-flex justify-content-end gap-2">
-      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()">Cancelar</button>
+      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()"><span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar</button>
       <button type="button" class="btn btn-aula-peligro" (click)="modal.close()">
-        Eliminar test
+        <span class="icono icono-papelera" aria-hidden="true"></span>Eliminar test
       </button>
     </div>
   </div>

@@ -14,17 +14,17 @@
 
     <section class="inicio-indicadores" aria-label="Indicadores de gestión">
       <div class="inicio-indicador">
-        <p>TESTS PUBLICADOS</p>
+        <p><span class="icono icono-correcto" aria-hidden="true"></span>TESTS PUBLICADOS</p>
         <strong>{{ estado() ? pad(estado()!.publicados) : '–' }}</strong>
         <span>Disponibles para practicar</span>
       </div>
       <div class="inicio-indicador">
-        <p>BORRADORES</p>
+        <p><span class="icono icono-lapiz" aria-hidden="true"></span>BORRADORES</p>
         <strong>{{ estado() ? pad(estado()!.borradores) : '–' }}</strong>
         <span>Pendientes de publicar</span>
       </div>
       <div class="inicio-indicador">
-        <p>TESTS EN TOTAL</p>
+        <p><span class="icono icono-lista" aria-hidden="true"></span>TESTS EN TOTAL</p>
         <strong>{{ estado() ? pad(estado()!.total) : '–' }}</strong>
         <span>Publicados y borradores</span>
       </div>
@@ -136,7 +136,7 @@
                     [class.btn-aula-claro]="modoDe(test.id) !== 'PRACTICA'"
                     (click)="cambiarModo(test.id, 'PRACTICA')"
                   >
-                    Práctica
+                    <span class="icono icono-libro" aria-hidden="true"></span>Práctica
                   </button>
                   <button
                     type="button"
@@ -145,7 +145,7 @@
                     [class.btn-aula-claro]="modoDe(test.id) !== 'SIMULACRO'"
                     (click)="cambiarModo(test.id, 'SIMULACRO')"
                   >
-                    Simulacro
+                    <span class="icono icono-reloj" aria-hidden="true"></span>Simulacro
                   </button>
                 </div>
                 <div>

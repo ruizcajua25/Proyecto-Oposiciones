@@ -10,8 +10,8 @@
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
       <nav class="d-flex gap-2" aria-label="Mi progreso">
-        <a class="btn btn-aula" routerLink="/estadisticas" aria-current="page">Estadísticas</a>
-        <a class="btn btn-aula-claro" routerLink="/historial">Historial de intentos</a>
+        <a class="btn btn-aula" routerLink="/estadisticas" aria-current="page"><span class="icono icono-grafico" aria-hidden="true"></span>Estadísticas</a>
+        <a class="btn btn-aula-claro" routerLink="/historial"><span class="icono icono-reloj" aria-hidden="true"></span>Historial de intentos</a>
       </nav>
       @if (datos(); as d) {
         @if (!vacio()) {
@@ -38,7 +38,7 @@
       >
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else if (vacio()) {
@@ -61,20 +61,20 @@
           Completa tu primer test y aquí verás la evolución de tus aciertos, tu rendimiento por
           categoría y el reparto de tus respuestas.
         </p>
-        <a class="btn btn-aula btn-lg" routerLink="/tests">Ir al catálogo de tests</a>
+        <a class="btn btn-aula btn-lg" routerLink="/tests"><span class="icono icono-libro" aria-hidden="true"></span>Ir al catálogo de tests</a>
       </section>
     } @else if (datos(); as d) {
       <section class="row g-3 mb-3" aria-label="Resumen">
         <div class="col-12 col-md-4">
           <article class="aula-superficie kpi h-100">
-            <p class="kpi-titulo">Intentos completados</p>
+            <p class="kpi-titulo"><span class="icono icono-lista" aria-hidden="true"></span>Intentos completados</p>
             <p class="kpi-cifra">{{ d.resumen.intentosCompletados }}</p>
             <p class="kpi-detalle">{{ d.resumen.preguntasTotales }} preguntas en total</p>
           </article>
         </div>
         <div class="col-12 col-md-4">
           <article class="aula-superficie kpi h-100">
-            <p class="kpi-titulo">Media de aciertos</p>
+            <p class="kpi-titulo"><span class="icono icono-diana" aria-hidden="true"></span>Media de aciertos</p>
             <p class="kpi-cifra">
               @if (d.resumen.porcentajeAciertos !== null) {
                 {{ d.resumen.porcentajeAciertos | number: '1.0-1' }}&nbsp;%
@@ -89,7 +89,7 @@
         </div>
         <div class="col-12 col-md-4">
           <article class="aula-superficie kpi h-100">
-            <p class="kpi-titulo">Último intento</p>
+            <p class="kpi-titulo"><span class="icono icono-calendario" aria-hidden="true"></span>Último intento</p>
             @if (d.ultimoIntento; as u) {
               <p class="kpi-cifra">
                 @if (u.porcentaje !== null) {

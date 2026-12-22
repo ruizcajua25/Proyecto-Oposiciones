@@ -29,7 +29,7 @@
       >
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargarDatos()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else {
@@ -132,13 +132,13 @@
         >
           <span class="small">El campo título es obligatorio.</span>
           <span class="d-flex gap-2">
-            <a class="btn btn-aula-claro" routerLink="/tests">Cancelar</a>
+            <a class="btn btn-aula-claro" routerLink="/tests"><span class="icono icono-cerrar" aria-hidden="true"></span>Cancelar</a>
             <button type="submit" class="btn btn-aula" [disabled]="guardando()">
               @if (guardando()) {
                 <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
                 Guardando…
               } @else {
-                {{ esEdicion() ? 'Guardar cambios' : 'Crear test' }}
+                <span class="icono icono-guardar" aria-hidden="true"></span>{{ esEdicion() ? 'Guardar cambios' : 'Crear test' }}
               }
             </button>
           </span>

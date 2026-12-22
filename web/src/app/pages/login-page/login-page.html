@@ -50,7 +50,7 @@
 
       <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
         <div class="acceso-campo">
-          <label for="username">Correo electrónico</label>
+          <label for="username"><span class="icono icono-correo" aria-hidden="true"></span>Correo electrónico</label>
           <input
             id="username"
             type="text"
@@ -67,7 +67,7 @@
         </div>
 
         <div class="acceso-campo">
-          <label for="password">Contraseña</label>
+          <label for="password"><span class="icono icono-candado" aria-hidden="true"></span>Contraseña</label>
           <div class="acceso-password" [class.is-invalid]="invalido('password')">
             <input
               id="password"
@@ -83,7 +83,7 @@
               (click)="verPassword.set(!verPassword())"
               [attr.aria-pressed]="verPassword()"
             >
-              {{ verPassword() ? 'Ocultar' : 'Mostrar' }}
+              <span class="icono" [class.icono-ojo]="!verPassword()" [class.icono-ojo-cerrado]="verPassword()" aria-hidden="true"></span>{{ verPassword() ? 'Ocultar' : 'Mostrar' }}
             </button>
           </div>
           @if (invalido('password')) {
