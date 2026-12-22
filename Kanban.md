@@ -36,9 +36,7 @@ Estado a 22-12-2026, según las issues y las PR fusionadas en `develop`. Las cas
 
 ### Por hacer
 
-| ID   | Título                                                      | Asignado | Prioridad | Etiquetas           | Est.  | Hito |
-| ---- | ----------------------------------------------------------- | -------- | --------- | ------------------- | ----- | ---- |
-| T-38 | Congelación, verificación final y tag `v1.0`                | Fran     | Alta      | `devops` `qa`       | 1,5 h | H4   |
+Sin tarjetas.
 
 ### En progreso
 
@@ -50,6 +48,7 @@ Sus issues siguen abiertas.
 | T-35 | Exportar sesiones de IA a `/ia/fran/`                       | Fran     | Alta      | `ia` `docs`         | 0,5 h | H4   |
 | T-36 | Exportar sesiones de IA a `/ia/chema/`                      | Chema    | Alta      | `ia` `docs`         | 0,5 h | H4   |
 | T-37 | Exportar sesiones de IA a `/ia/marta/`                      | Marta    | Alta      | `ia` `docs`         | 0,5 h | H4   |
+| T-38 | Congelación, verificación final y tag `v1.0`                | Fran     | Alta      | `devops` `qa`       | 1,5 h | H4   |
 
 ### En revisión
 
@@ -513,7 +512,7 @@ Cada miembro construye sus funcionalidades completas (entidad → endpoint → v
 **Criterios de aceptación:**
 
 - [ ] `main` arranca limpio en `dev` y `prod`; el front compila en producción.
-- [ ] Checklist de la sección 7 de `Intrucciones_equipo.md` completada.
+- [ ] Checklist de la sección 10 de `Intrucciones_equipo.md` completada.
 - [ ] Tag `v1.0` creado y subido al remoto **antes de las 11:00 del 23-12-2026**.
 
 ### EPIC 9 — Extras opcionales (solo si el núcleo va en plazo)

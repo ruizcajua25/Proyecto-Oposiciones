@@ -30,6 +30,8 @@ Monorepo con una API REST en **Spring Boot** (`/api`) y un cliente **Angular** (
 
 - El tiempo límite del simulacro solo lo controla el navegador; la API no lo comprueba al entregar.
 - No hay penalización por fallo.
+- Las respuestas solo se guardan al entregar. Si sales de un test o recargas la página, puedes continuar la realización, pero hay que volver a marcar las respuestas.
+- Una realización en curso conserva el modo con el que se inició, aunque al volver a entrar se elija otro.
 
 ## 2. Tecnologías
 
@@ -123,7 +125,7 @@ npm ci
 npm run build
 ```
 
-Los estáticos se generan en `web/dist/`. Antes de desplegar, cambia `apiUrl` en `web/src/environments/environment.prod.ts`: ahora contiene una URL de ejemplo.
+Los estáticos se generan en `web/dist/web`. Antes de desplegar, cambia `apiUrl` en `web/src/environments/environment.prod.ts`: ahora contiene una URL de ejemplo.
 
 ### Variables de entorno
 
@@ -172,6 +174,7 @@ Proyecto-Oposiciones/
 │   ├── pages/          # Vistas
 │   ├── services/       # Llamadas a la API
 │   └── shared/         # Modelos y utilidades
+├── AGENTS.md           # Contexto para asistentes de IA (CLAUDE.md lo importa)
 ├── ia/                 # Conversaciones con IA de cada miembro
 ├── .claude/skills/run/ # Skill /run para levantar el proyecto
 └── Entidades.md · Intrucciones_equipo.md · Kanban.md · README.md
