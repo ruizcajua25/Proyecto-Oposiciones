@@ -26,10 +26,10 @@
         />
         @if (textoBusqueda()) {
           <button type="button" class="btn btn-aula-claro" (click)="limpiarBusqueda()">
-            Limpiar
+            <span class="icono icono-cerrar" aria-hidden="true"></span>Limpiar
           </button>
         }
-        <button type="submit" class="btn btn-aula">Buscar</button>
+        <button type="submit" class="btn btn-aula"><span class="icono icono-buscar" aria-hidden="true"></span>Buscar</button>
       </form>
     </div>
 
@@ -72,7 +72,7 @@
     } @else if (errorCarga(); as mensaje) {
       <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
         <span>{{ mensaje }}</span>
-        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">Reintentar</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()"><span class="icono icono-repetir" aria-hidden="true"></span>Reintentar</button>
       </div>
     } @else if (vacio()) {
       <p>No hay tests que coincidan con la búsqueda.</p>
@@ -131,7 +131,7 @@
                       [class.btn-aula-claro]="modoDe(test.id) !== 'PRACTICA'"
                       (click)="cambiarModo(test.id, 'PRACTICA')"
                     >
-                      Práctica
+                      <span class="icono icono-libro" aria-hidden="true"></span>Práctica
                     </button>
                     <button
                       type="button"
@@ -140,7 +140,7 @@
                       [class.btn-aula-claro]="modoDe(test.id) !== 'SIMULACRO'"
                       (click)="cambiarModo(test.id, 'SIMULACRO')"
                     >
-                      Simulacro
+                      <span class="icono icono-reloj" aria-hidden="true"></span>Simulacro
                     </button>
                   </div>
                 }

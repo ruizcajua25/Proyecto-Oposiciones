@@ -18,7 +18,7 @@
       <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-2">
         <div>
           <span class="badge mb-2" [class.text-bg-warning]="esSimulacro()" [class.text-bg-secondary]="esPractica()">
-            {{ esSimulacro() ? 'Modo Simulacro' : 'Modo Práctica' }}
+            <span class="icono" [class.icono-reloj]="esSimulacro()" [class.icono-libro]="!(esSimulacro())" aria-hidden="true"></span>{{ esSimulacro() ? 'Modo Simulacro' : 'Modo Práctica' }}
           </span>
           <h1 class="display-6 fw-semibold mb-0">{{ r.testNombre }}</h1>
         </div>
@@ -29,7 +29,7 @@
             [class.bg-white]="(segundosRestantes() ?? 0) > 60"
             aria-live="off"
           >
-            Tiempo restante: <span class="font-monospace">{{ tiempoFormateado() }}</span>
+            <span class="icono icono-reloj" aria-hidden="true"></span>Tiempo restante: <span class="font-monospace">{{ tiempoFormateado() }}</span>
           </div>
         }
       </div>
@@ -132,7 +132,7 @@
                   [disabled]="!respondidas()[actual()] || !!comprobacionActual()"
                   (click)="limpiarRespuesta(p)"
                 >
-                  Limpiar respuesta
+                  <span class="icono icono-borrar" aria-hidden="true"></span>Limpiar respuesta
                 </button>
               </div>
 
@@ -151,6 +151,8 @@
                     >
                       @if (comprobandoId() === p.id) {
                         <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                      } @else {
+                        <span class="icono icono-check" aria-hidden="true"></span>
                       }
                       Comprobar
                     </button>
@@ -197,7 +199,7 @@
               @if (enviando()) {
                 <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
               }
-              Entregar test
+              <span class="icono icono-enviar" aria-hidden="true"></span>Entregar test
             </button>
           </div>
         </aside>
@@ -212,8 +214,8 @@
     <h2 id="salida-titulo" class="h3">¿Salir sin terminar el test?</h2>
     <p>Si vuelves al listado, no se guardarán tus respuestas ni el progreso de este intento.</p>
     <div class="d-flex justify-content-end gap-2">
-      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()">Seguir con el test</button>
-      <button type="button" class="btn btn-aula-peligro" (click)="modal.close()">Salir sin guardar</button>
+      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()"><span class="icono icono-lapiz" aria-hidden="true"></span>Seguir con el test</button>
+      <button type="button" class="btn btn-aula-peligro" (click)="modal.close()"><span class="icono icono-salir" aria-hidden="true"></span>Salir sin guardar</button>
     </div>
   </div>
 </ng-template>
@@ -225,12 +227,12 @@
     <p>Puedes volver al test para revisar tus respuestas o entregarlo tal como está.</p>
     @if (sinResponder() > 0) {
       <p class="aviso-pendientes" role="alert">
-        {{ sinResponder() }} de {{ preguntas().length }} preguntas sin responder
+        <span class="icono icono-alerta" aria-hidden="true"></span>{{ sinResponder() }} de {{ preguntas().length }} preguntas sin responder
       </p>
     }
     <div class="d-flex justify-content-end gap-2">
-      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()">Revisar respuestas</button>
-      <button type="button" class="btn btn-aula" (click)="modal.close()">Entregar test</button>
+      <button type="button" class="btn btn-aula-claro" (click)="modal.dismiss()"><span class="icono icono-ojo" aria-hidden="true"></span>Revisar respuestas</button>
+      <button type="button" class="btn btn-aula" (click)="modal.close()"><span class="icono icono-enviar" aria-hidden="true"></span>Entregar test</button>
     </div>
   </div>
 </ng-template>

@@ -6,7 +6,7 @@
         <h1>Historial de realizaciones</h1>
         <p>Consulta tus intentos anteriores y revisa tus aciertos.</p>
       </div>
-      <a class="btn btn-aula" routerLink="/repaso">Repasar falladas y en blanco</a>
+      <a class="btn btn-aula" routerLink="/repaso"><span class="icono icono-repetir" aria-hidden="true"></span>Repasar falladas y en blanco</a>
     </header>
 
     @if (cargando()) {
@@ -18,12 +18,12 @@
       <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else if (vacio()) {
       <p>Todavía no has realizado ningún test.</p>
-      <a class="btn btn-aula" routerLink="/tests">Ver tests</a>
+      <a class="btn btn-aula" routerLink="/tests"><span class="icono icono-libro" aria-hidden="true"></span>Ver tests</a>
     } @else {
       <div class="aula-superficie overflow-hidden">
         <div class="table-responsive">
@@ -52,7 +52,7 @@
                       [class.text-bg-warning]="r.modo === 'SIMULACRO'"
                       [class.text-bg-secondary]="r.modo !== 'SIMULACRO'"
                     >
-                      {{ r.modo === 'SIMULACRO' ? 'Simulacro' : 'Práctica' }}
+                      <span class="icono" [class.icono-reloj]="r.modo === 'SIMULACRO'" [class.icono-libro]="!(r.modo === 'SIMULACRO')" aria-hidden="true"></span>{{ r.modo === 'SIMULACRO' ? 'Simulacro' : 'Práctica' }}
                     </span>
                   </td>
                   <td>{{ r.fechaInicio | date: 'd MMM y, HH:mm' }}</td>
@@ -74,7 +74,7 @@
                         [routerLink]="['/historial', r.id]"
                         [attr.aria-label]="'Ver resultado de ' + r.testNombre"
                       >
-                        Ver resultado
+                        <span class="icono icono-ojo" aria-hidden="true"></span>Ver resultado
                       </a>
                     }
                   </td>

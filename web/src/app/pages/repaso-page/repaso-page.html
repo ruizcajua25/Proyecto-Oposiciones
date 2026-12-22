@@ -6,7 +6,7 @@
         <h1>{{ id() === undefined ? 'Repasar falladas y en blanco' : 'Repasar preguntas falladas' }}</h1>
         @if (repaso(); as r) { <p class="mb-0">{{ r.testNombre ?? 'Todos tus tests publicados' }}</p> }
       </div>
-      <span class="badge text-bg-info">Modo repaso</span>
+      <span class="badge text-bg-info"><span class="icono icono-repetir" aria-hidden="true"></span>Modo repaso</span>
     </header>
 
     <div class="alert alert-info" role="status">
@@ -20,11 +20,11 @@
         {{ mensaje }}
         <div class="d-flex gap-2 mt-2">
           @if (id() !== undefined) {
-            <a class="btn btn-sm btn-aula-claro" [routerLink]="['/historial', id()]">Volver al resultado original</a>
+            <a class="btn btn-sm btn-aula-claro" [routerLink]="['/historial', id()]"><span class="icono icono-volver" aria-hidden="true"></span>Volver al resultado original</a>
           } @else {
-            <a class="btn btn-sm btn-aula-claro" routerLink="/historial">Volver al historial</a>
+            <a class="btn btn-sm btn-aula-claro" routerLink="/historial"><span class="icono icono-volver" aria-hidden="true"></span>Volver al historial</a>
           }
-          <a class="btn btn-sm btn-aula-claro" routerLink="/catalogo">Volver al catálogo</a>
+          <a class="btn btn-sm btn-aula-claro" routerLink="/catalogo"><span class="icono icono-volver" aria-hidden="true"></span>Volver al catálogo</a>
         </div>
       </div>
     }
@@ -38,7 +38,7 @@
             <article class="border-top py-3">
               <h3 class="h5">{{ i + 1 }}. {{ p.enunciado }}</h3>
               <p [class.text-success]="p.correcta" [class.text-danger]="!p.correcta" class="fw-semibold">
-                {{ p.correcta ? 'Acierto' : 'Fallo' }}
+                <span class="icono" [class.icono-correcto]="p.correcta" [class.icono-fallo]="!p.correcta" aria-hidden="true"></span>{{ p.correcta ? 'Acierto' : 'Fallo' }}
               </p>
               <ul class="list-unstyled mb-0">
                 @for (o of p.opciones; track o.id) {
@@ -53,11 +53,11 @@
           }
           <div class="d-flex flex-wrap gap-2 mt-3">
             @if (id() !== undefined) {
-              <a class="btn btn-aula" [routerLink]="['/historial', id()]">Volver al resultado original</a>
+              <a class="btn btn-aula" [routerLink]="['/historial', id()]"><span class="icono icono-volver" aria-hidden="true"></span>Volver al resultado original</a>
             } @else {
-              <a class="btn btn-aula" routerLink="/historial">Volver al historial</a>
+              <a class="btn btn-aula" routerLink="/historial"><span class="icono icono-volver" aria-hidden="true"></span>Volver al historial</a>
             }
-            <a class="btn btn-aula-claro" routerLink="/catalogo">Volver al catálogo</a>
+            <a class="btn btn-aula-claro" routerLink="/catalogo"><span class="icono icono-volver" aria-hidden="true"></span>Volver al catálogo</a>
           </div>
         </section>
       } @else if (r.preguntas.length) {
@@ -87,13 +87,13 @@
         </div>
         @if (error(); as mensaje) { <div class="alert alert-danger mt-3">{{ mensaje }}</div> }
         <button class="btn btn-aula mt-3" type="button" [disabled]="enviando()" (click)="corregir()">
-          {{ enviando() ? 'Corrigiendo…' : 'Finalizar repaso' }}
+          <span class="icono icono-check" aria-hidden="true"></span>{{ enviando() ? 'Corrigiendo…' : 'Finalizar repaso' }}
         </button>
       } @else if (id() === undefined) {
         <section class="aula-superficie rounded-4 p-4 text-center">
           <h2 class="h4">No tienes preguntas pendientes de repaso</h2>
           <p>No hay preguntas falladas ni en blanco en tus tests publicados.</p>
-          <a class="btn btn-aula" routerLink="/catalogo">Ir al catálogo</a>
+          <a class="btn btn-aula" routerLink="/catalogo"><span class="icono icono-libro" aria-hidden="true"></span>Ir al catálogo</a>
         </section>
       }
     }

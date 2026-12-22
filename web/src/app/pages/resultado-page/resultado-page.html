@@ -11,24 +11,24 @@
               [class.text-bg-warning]="r.modo === 'SIMULACRO'"
               [class.text-bg-secondary]="r.modo !== 'SIMULACRO'"
             >
-              {{ r.modo === 'SIMULACRO' ? 'Modo Simulacro' : 'Modo Práctica' }}
+              <span class="icono" [class.icono-reloj]="r.modo === 'SIMULACRO'" [class.icono-libro]="!(r.modo === 'SIMULACRO')" aria-hidden="true"></span>{{ r.modo === 'SIMULACRO' ? 'Modo Simulacro' : 'Modo Práctica' }}
             </span>
             <span>
-              Puntuación: <strong>{{ r.puntuacionObtenida | number: '1.0-2' }}</strong> /
+              <span class="icono icono-trofeo" aria-hidden="true"></span>Puntuación: <strong>{{ r.puntuacionObtenida | number: '1.0-2' }}</strong> /
               {{ r.puntuacionMaxima | number: '1.0-2' }}
             </span>
             @if (r.tiempoUtilizadoSegundos !== null) {
-              <span>· Tiempo: <strong>{{ formatearTiempo(r.tiempoUtilizadoSegundos) }}</strong></span>
+              <span><span class="icono icono-reloj" aria-hidden="true"></span>Tiempo: <strong>{{ formatearTiempo(r.tiempoUtilizadoSegundos) }}</strong></span>
             }
             @if (r.fechaFin) {
-              <span>· {{ r.fechaFin | date: 'd MMM y, HH:mm' }}</span>
+              <span><span class="icono icono-calendario" aria-hidden="true"></span>{{ r.fechaFin | date: 'd MMM y, HH:mm' }}</span>
             }
           </p>
         }
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-aula-claro" routerLink="/catalogo">Volver al catálogo</a>
-        <a class="btn btn-aula-claro" routerLink="/historial">Volver al historial</a>
+        <a class="btn btn-aula-claro" routerLink="/catalogo"><span class="icono icono-volver" aria-hidden="true"></span>Volver al catálogo</a>
+        <a class="btn btn-aula-claro" routerLink="/historial"><span class="icono icono-volver" aria-hidden="true"></span>Volver al historial</a>
       </div>
     </header>
 
@@ -41,14 +41,14 @@
       <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
         <span>{{ mensaje }}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" (click)="cargar()">
-          Reintentar
+          <span class="icono icono-repetir" aria-hidden="true"></span>Reintentar
         </button>
       </div>
     } @else if (resultado(); as r) {
       @if (tieneFallos()) {
         <div class="mb-3">
           <a class="btn btn-aula" [routerLink]="['/realizaciones', r.id, 'repaso']">
-            Repasar preguntas falladas
+            <span class="icono icono-repetir" aria-hidden="true"></span>Repasar preguntas falladas
           </a>
         </div>
       }
@@ -58,7 +58,7 @@
             <div class="d-flex justify-content-between gap-3">
               <h2 class="h5 mb-2">{{ i + 1 }}. {{ p.enunciado }}</h2>
               <span class="fw-semibold text-nowrap">
-                {{ p.correcta ? 'Acierto' : p.respuestasSeleccionadas.length === 0 ? 'En blanco' : 'Fallo' }} ·
+                <span class="icono" [class.icono-correcto]="p.correcta" [class.icono-en-blanco]="!p.correcta && p.respuestasSeleccionadas.length === 0" [class.icono-fallo]="!p.correcta && p.respuestasSeleccionadas.length > 0" aria-hidden="true"></span>{{ p.correcta ? 'Acierto' : p.respuestasSeleccionadas.length === 0 ? 'En blanco' : 'Fallo' }} ·
                 {{ p.puntuacionObtenida | number: '1.0-2' }} /
                 {{ p.puntuacionMaxima | number: '1.0-2' }}
               </span>

@@ -26,6 +26,7 @@
 /* Botones en píldora. */
 .landing-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
 .landing-boton { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 0 22px; border: 1px solid transparent; border-radius: 25px; color: var(--aula-marca); font-size: 16px; font-weight: 600; line-height: 22px; text-decoration: none; }
+.landing-boton .icono { margin-right: -4px; }
 .landing-boton--principal { background: var(--aula-naranja); }
 .landing-boton--principal:hover { background: #f08a30; color: var(--aula-marca); }
 .landing-boton--borde { background: var(--aula-superficie); border-color: #dac1b5; }
