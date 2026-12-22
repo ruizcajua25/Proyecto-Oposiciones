@@ -32,7 +32,7 @@ El código vive solo en `/api` y `/web`.
 
 | Rama                             | Uso                                              | Reglas                                                                          |
 | -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `main`                           | Entrega. Solo recibe el merge final de `develop` | Protegida; PR con 2 aprobaciones; aquí se crea el tag `v1.0`                    |
+| `main`                           | Entrega. Solo recibe el merge final de `develop` | PR con 2 aprobaciones por norma del equipo (GitHub no la protege); aquí se crea el tag `v1.0` |
 | `develop`                        | Integración diaria                               | Protegida; PR con **2 aprobaciones mínimas**; el autor no cuenta como aprobador |
 | `feature/<id-tarea>-descripcion` | Trabajo nuevo                                    | Parte de `develop`; se integra siempre con PR contra `develop`                  |
 | `fix/<id-tarea>-descripcion`     | Corrección de errores                            | Igual que `feature`                                                             |
@@ -184,6 +184,14 @@ fix: devolver 400 ante una ordenación inválida (#155)
 **Checklist de entrega (T-38)**
 
 A 22-12-2026 `main` solo tiene la documentación inicial: la PR `develop` → `main` y el tag `v1.0` están pendientes.
+
+Verificación previa del 22-12-2026 sobre `develop` (`fdb47a6`), desde un clon limpio. Hay que repetirla en `main` antes de crear el tag:
+
+- `npm ci` y la compilación de producción de la web terminan sin errores.
+- `dev` arranca con los datos de prueba, y `prod` con una base PostgreSQL vacía y su administrador inicial. Al reiniciar `prod` se conservan los datos.
+- El flujo completo de la API funciona en los dos perfiles.
+- Pendiente: `./mvnw test` da 142 de 143. Falla `ordenacionInvalidaEnPreguntasDevuelve400` (ordenar `/api/preguntas` por un campo inexistente devuelve 500 en vez de 400).
+- Pendiente: `ia/ia_juan/` no contiene ninguna exportación.
 
 - [ ] Todas las tarjetas `Alta` en `Terminado`.
 - [ ] PR `develop` → `main` con 2 aprobaciones, fusionada.
