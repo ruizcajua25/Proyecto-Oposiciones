@@ -8,6 +8,8 @@
 | 16/12/2026, 10:16:23 | develop | 18 | [Entidad Usuario, enum Rol y tarea de registro (T-10)](2026-12-16_09-16_87d9f797.md) |
 | 16/12/2026, 13:44:04 | feature/usuario | 3 | [Análisis de conflicto de merge en SecurityConfig](2026-12-16_12-44_a9e01eb4.md) |
 | 16/12/2026, 13:59:39 | feature/usuario | 2 | [Levantar el proyecto en modo desarrollo](2026-12-16_12-59_1234a303.md) |
+| 16/12/2026, 19:15:42 | develop | 8 | [Levantar el proyecto en Linux](2026-12-16_18-15_a56e6ce2.md) |
+| 16/12/2026, 19:17:10 | feature/T-28-estadisticas-api | 26 | [Login con JWT (T-11), estadísticas (T-28) y exportación de sesiones (T-34)](2026-12-16_18-17_39854866.md) |
 | 17/12/2026, 10:48:43 | feature/usuario | 16 | [Tareas T-10, T-11, T-13 y T-32](2026-12-17_09-48_f58c7529.md) |
 | 17/12/2026, 11:35:24 | feature/T-13-cambio-password | 1 | [Levantar el proyecto con /run](2026-12-17_10-35_816f1d05.md) |
 | 17/12/2026, 11:40:26 | feature/T-13-cambio-password | 3 | [Tareas asignadas y dependencias](2026-12-17_10-40_9f870eef.md) |
